@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-11-28T01:46:09.707Z",
+  "updatedAt": "2026-11-29T01:45:35.225Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-11-29",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261129de83127",
+        "https://news.web.nhk/newsweb/na/nd-20261128de82980",
+        "https://news.web.nhk/newsweb/na/nd-20261128de83087",
+        "https://news.web.nhk/newsweb/na/nd-20261129de83113"
+      ],
+      "newsTitles": [
+        "ウクライナ北部 ロシアの攻撃で7人死亡 応酬続く",
+        "通販「フェリシモ」アドレスなど最大166万件余 漏えいのおそれ",
+        "宮城 山中に2人の遺体 女子高校生と容疑者 SNSで知り合ったか",
+        "辺野古沖転覆事故 同志社国際高で乗船生徒の保護者に説明会"
+      ],
+      "videoIds": [
+        "ZnlJdLur2ys",
+        "PCPAApf1OD8",
+        "MDRvNja_y_Q",
+        "9tuGrjhtdR4",
+        "GMMdVTNcDSQ",
+        "lK3BqvikTc8",
+        "ikBE9uzATeM",
+        "fTiR-98xvmI"
+      ]
+    },
     {
       "date": "2026-11-28",
       "newsLinks": [
