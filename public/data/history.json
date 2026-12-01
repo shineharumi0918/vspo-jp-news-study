@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-11-30T01:53:01.577Z",
+  "updatedAt": "2026-12-01T02:29:12.442Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-01",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261201de84118",
+        "https://news.web.nhk/newsweb/na/nd-20261201de84117",
+        "https://news.web.nhk/newsweb/na/nd-20261201de84089",
+        "https://news.web.nhk/newsweb/na/nd-20261201de84009"
+      ],
+      "newsTitles": [
+        "ICC締約国会議に中曽根外務副大臣派遣へ 日本政府",
+        "アンソロピックのCEO 次世代AIの開発ペース遅らせる考え",
+        "完全失業率 10月は2.4％で横ばい 総務省",
+        "10月の有効求人倍率1.19倍 前月と同水準"
+      ],
+      "videoIds": [
+        "v2UAm2SIZ1M",
+        "FYixffGIqpc",
+        "WvaoNQ0G2mY",
+        "fv3-APcdUd8",
+        "jT5hJD4b0to",
+        "d8mQcDDv9nU",
+        "R4ZaAcNaSDg",
+        "PLslvUIEloc"
+      ]
+    },
     {
       "date": "2026-11-30",
       "newsLinks": [
@@ -146,26 +171,6 @@
         "o7lCXsqOogI",
         "3DagB8aaebg",
         "4mtvdjNHGQE"
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261124de80363",
-        "https://news.web.nhk/newsweb/na/nd-20261124de80352",
-        "https://news.web.nhk/newsweb/na/nd-20261124de80365",
-        "https://news.web.nhk/newsweb/na/nd-20261124de80343"
-      ],
-      "newsTitles": [],
-      "videoIds": [
-        "ktWluahAdt0",
-        "xYrcpCnKmfA",
-        "QfwqFldsaVo",
-        "EXNGnK8OF5Y",
-        "TWyUV5mCvps",
-        "D6tkxx8XjLc",
-        "R2-OAHqm6Ow",
-        "OSABZs44t0I"
       ]
     }
   ]
