@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-01T02:29:12.442Z",
+  "updatedAt": "2026-12-02T02:48:45.368Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-02",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261202de84738",
+        "https://news.web.nhk/newsweb/na/nd-20261202de84790",
+        "https://news.web.nhk/newsweb/na/nd-20261202de84810",
+        "https://news.web.nhk/newsweb/na/nd-20261202de84768"
+      ],
+      "newsTitles": [
+        "防衛費 関連経費あわせて2031年度GDP比3％程度に 調整続く",
+        "円安進行 アメリカ利上げ観測で 協調介入の7月31日以来の水準",
+        "電磁的記録提供命令めぐる令状請求で違法の初判断",
+        "大阪 堺 2階建て集合住宅が全焼する火事 2人死亡 3人けが"
+      ],
+      "videoIds": [
+        "uTzPsgx7aGo",
+        "JgOG-9X1HGA",
+        "IT1FL2qOQfw",
+        "7Bk_QjMCCtc",
+        "dIJ0GxUatoo",
+        "M6FCoVCV2cA",
+        "girWUgOQaoI",
+        "GJnnzEgWJrk"
+      ]
+    },
     {
       "date": "2026-12-01",
       "newsLinks": [
@@ -150,27 +175,6 @@
         "Bd0dj_p4FFA",
         "3-YICcFIUzQ",
         "xUXKOBOInxE"
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261125de80937",
-        "https://news.web.nhk/newsweb/na/nd-20261125de80958",
-        "https://news.web.nhk/newsweb/na/nd-20261124de80866",
-        "https://news.web.nhk/newsweb/na/nd-20261125de80916"
-      ],
-      "newsTitles": [
-        "高市首相動静 2026年11月24日",
-        "株価 一時1600円超の値下がり",
-        "前橋 親グマ行方分からず 地下水路の追加捜索を検討",
-        "広島 庄原 高齢女性殺害事件で55歳会社員を逮捕"
-      ],
-      "videoIds": [
-        "-VGBp9ztKWo",
-        "o7lCXsqOogI",
-        "3DagB8aaebg",
-        "4mtvdjNHGQE"
       ]
     }
   ]
