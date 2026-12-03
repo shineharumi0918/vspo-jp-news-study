@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-02T02:48:45.368Z",
+  "updatedAt": "2026-12-03T02:59:50.385Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-03",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261203de85396",
+        "https://news.web.nhk/newsweb/na/nd-20261203de85393",
+        "https://news.web.nhk/newsweb/na/nd-20261203de85505",
+        "https://news.web.nhk/newsweb/na/nd-20261203de85463"
+      ],
+      "newsTitles": [
+        "ICC 日本として支持の姿勢強調 締約国会議で中曽根外務副大臣",
+        "円相場 一時1ドル＝161円台半ば 市場介入への警戒感も高まる",
+        "前橋 市街地出没のクマ捕獲へ 水路の出口にわなの設置作業",
+        "千葉 柏 夫婦殺人・放火事件 きょう判決 求刑は死刑"
+      ],
+      "videoIds": [
+        "3ObnnTancyg",
+        "e7aykuY09ig",
+        "q5Nlo_0u1pI",
+        "zllSxOBhqbM",
+        "nHWnuF_vRwQ",
+        "eY813pRYzL0",
+        "vX-PS01X2BQ",
+        "99iIcCh4BEA"
+      ]
+    },
     {
       "date": "2026-12-02",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "BaSJKCFs2Ug",
         "oIVYcBjLydc",
         "uc6tYOkbRfA"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261126de81579",
-        "https://news.web.nhk/newsweb/na/nd-20261126de81573",
-        "https://news.web.nhk/newsweb/na/nd-20261125de81527",
-        "https://news.web.nhk/newsweb/na/nd-20261126de81572"
-      ],
-      "newsTitles": [
-        "高市首相動静 2026年11月25日",
-        "アメリカ バンス副大統領「フアン氏は捜査対象ではない」",
-        "クマ対策で環境省がドローンなど技術活用の実証事業",
-        "鹿児島 姶良で住宅火災 住んでいるとみられる3人と連絡取れず"
-      ],
-      "videoIds": [
-        "CCvSmVqm_VE",
-        "gul77M-Whgg",
-        "GE8PCM_Irsc",
-        "J9W9DtV8Oj0",
-        "VTf6jDGYbQM",
-        "Bd0dj_p4FFA",
-        "3-YICcFIUzQ",
-        "xUXKOBOInxE"
       ]
     }
   ]
