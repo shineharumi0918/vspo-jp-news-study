@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-03T02:59:50.385Z",
+  "updatedAt": "2026-12-04T02:48:30.093Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-04",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261204de86086",
+        "https://news.web.nhk/newsweb/na/nd-20261204de86031",
+        "https://news.web.nhk/newsweb/na/nd-20261204de86117",
+        "https://news.web.nhk/newsweb/na/nd-20261204de86081"
+      ],
+      "newsTitles": [
+        "政府 基金ガバナンス強化で方向性決定 “長期滞留資金は返納”",
+        "エヌビディア フアンCEO 中国へ半導体う回輸出の可能性認める",
+        "経営破綻おそれの私立大学 学生募集停止の勧告制度導入へ",
+        "秋篠宮ご夫妻 タイ王太后の葬儀参列へ"
+      ],
+      "videoIds": [
+        "TF-0Q-KvtNY",
+        "CN5MjX2Hmzs",
+        "EvyyiUwiVb0",
+        "DtNQ5yvax6A",
+        "KCD7TZn9g7o",
+        "cIW1sYNftkI",
+        "i9Xhk-VXvlU",
+        "OaCBIN8uk4A"
+      ]
+    },
     {
       "date": "2026-12-03",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "V5-gAu-83dQ",
         "NeaBPJFa6uI",
         "2zkA5tM0_28"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261127de82199",
-        "https://news.web.nhk/newsweb/na/nd-20261127de82195",
-        "https://news.web.nhk/newsweb/na/nd-20261127de82144",
-        "https://news.web.nhk/newsweb/na/nd-20261127de82139"
-      ],
-      "newsTitles": [
-        "高市首相動静 2026年11月26日",
-        "東京23区の11月の消費者物価指数 前年同月比2.9%上昇",
-        "住宅購入の資金 贈与税の非課税措置を延長の方向で調整",
-        "学校のいじめ79万件超で過去最多 「性的いじめ」初調査 文科省"
-      ],
-      "videoIds": [
-        "6luoNbK5rWA",
-        "aYPsBvvmGcY",
-        "OVULeud9H2U",
-        "WpE_oAsibNQ",
-        "tYJllLimgt4",
-        "BaSJKCFs2Ug",
-        "oIVYcBjLydc",
-        "uc6tYOkbRfA"
       ]
     }
   ]
