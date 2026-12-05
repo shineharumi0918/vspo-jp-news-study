@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-04T02:48:30.093Z",
+  "updatedAt": "2026-12-05T01:55:57.999Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-05",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261204de86639",
+        "https://news.web.nhk/newsweb/na/nd-20261205de86664",
+        "https://news.web.nhk/newsweb/na/nd-20261205de86658",
+        "https://news.web.nhk/newsweb/na/nd-20261205de86667"
+      ],
+      "newsTitles": [
+        "福岡県議会 海外活動経費の水増し 少なくとも4年前から",
+        "ナスダック株価指数 2％超下落 AI関連銘柄に売り注文広がる",
+        "核兵器禁止条約再検討会議 「実効性を強化」の政治宣言で閉幕",
+        "アメリカ 特殊詐欺の年間被害額3兆円に 日本などと連携強化を"
+      ],
+      "videoIds": [
+        "_P6X7becR5c",
+        "RMJUiUrsvr4",
+        "gKNQRjfMX9Q",
+        "0qTQGmmW9Yk",
+        "w6H_JKnGks8",
+        "tWKIzZYUvuE",
+        "lBLoPThLm0U",
+        "VOHrMMWttdg"
+      ]
+    },
     {
       "date": "2026-12-04",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "lK3BqvikTc8",
         "ikBE9uzATeM",
         "fTiR-98xvmI"
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "newsLinks": [
-        "https://news.google.com/rss/articles/CBMif0FVX3lxTE15aU5JOFVQWjloVE0zYWJaTUR6anZMODAyYkhjMzZURFFLUnd0NGstOWN1TTdNWm1NTjlOb3FKeWdsN3NDWXhrU1o3cjJkTmlUWlVQbi16VHItdmpSbjUyUFpfb2VOMFYzUmtQaHZWY1ZIR1EtSHNUZ2ZNWXFIREU?oc=5",
-        "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUGFfbkVsV0FkSHp1amZ2TExRWHdsWUxZVktnTGxsNGtrZmhiYnJOR0luN3JRODZxcWQwdGRaSGhWV3Znd1FJQUlEanl2OEo4WG5EUHlCVldtRGxxTWFTTFNQUTRrLW1qTTJQMnd0Mk93dFY3N2o0U1RqdTR1S0YwQ2lmOHlhelN6?oc=5",
-        "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9FTDFjaUVWZVhIQ3pUTXFzOUUydzNYLTBPak5yQWx5dmZBcjBFeXpOV2x0aEx1V1RMbHBJSVZMdVR5V2tmMmlWU2hEZy0xdDNC?oc=5",
-        "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1mdmNEaXRJUzdfNlJQbURicWJnVjVndlZodGF5amczaW5aZmpwU210YzRKWmVtUXczZ3pCRzN1YjcyOW9WRmEya1I1WG95RGFnYWRrVUMzQ2dWcXdqdnFDRUNyVWZsQQ?oc=5"
-      ],
-      "newsTitles": [
-        "禍根残した関芳弘文科相の問責決議案 百田尚樹氏「ほんまにもうクズ」（東スポWEB） - Yahoo!ニュース",
-        "アンソロピックの本当の価値は？たとえジェンスン･フアンがエヌビディアに復帰しても、もう戻ってこない「4つのもの」 - Yahoo!ニュース",
-        "気温変化 暖かい雨から冷たい雨へ - Yahoo!ニュース",
-        "参政党はグーグルに１億円超を支出…２０２５年参院選、新興政党中心に多額の「ＳＮＳ広告費」 - 読売新聞"
-      ],
-      "videoIds": [
-        "0Q-uQPKBmyA",
-        "XXKmO3VZMhc",
-        "cR5ZZdWOLyk",
-        "5URZfXiYjsU",
-        "JhwaBl1oNWw",
-        "V5-gAu-83dQ",
-        "NeaBPJFa6uI",
-        "2zkA5tM0_28"
       ]
     }
   ]
