@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-05T01:55:57.999Z",
+  "updatedAt": "2026-12-06T01:45:08.430Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-06",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261205de86868",
+        "https://news.web.nhk/newsweb/na/nd-20261206de86910",
+        "https://news.web.nhk/newsweb/na/nd-20261206de86942",
+        "https://news.web.nhk/newsweb/na/nd-20261205de86898"
+      ],
+      "newsTitles": [
+        "福岡 県議会「スポーツ議連」が補助金を飲食費などに充当",
+        "フアンCEO 疑惑の女性と一緒の部屋にパソコン放置 議事録公開",
+        "前橋 クマが地下水路から逃げ出す 周辺で相次ぎ2人襲われけが",
+        "子どもの救急現場 居合わせた人が人工呼吸行う割合 大幅に減少"
+      ],
+      "videoIds": [
+        "K9t4biKkDbg",
+        "jG0-Rn8Ol3Q",
+        "PYY_aaol32A",
+        "NmfcsLFl3BU",
+        "Ij_2zx3vt2s",
+        "Ta4ATgG88o8",
+        "102RQ5hgD_g",
+        "2MumdasJbBE"
+      ]
+    },
     {
       "date": "2026-12-05",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "6NPAF-n90Wo",
         "nYFLGiTa_V0",
         "f8N6jm6S_G8"
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261129de83127",
-        "https://news.web.nhk/newsweb/na/nd-20261128de82980",
-        "https://news.web.nhk/newsweb/na/nd-20261128de83087",
-        "https://news.web.nhk/newsweb/na/nd-20261129de83113"
-      ],
-      "newsTitles": [
-        "ウクライナ北部 ロシアの攻撃で7人死亡 応酬続く",
-        "通販「フェリシモ」アドレスなど最大166万件余 漏えいのおそれ",
-        "宮城 山中に2人の遺体 女子高校生と容疑者 SNSで知り合ったか",
-        "辺野古沖転覆事故 同志社国際高で乗船生徒の保護者に説明会"
-      ],
-      "videoIds": [
-        "ZnlJdLur2ys",
-        "PCPAApf1OD8",
-        "MDRvNja_y_Q",
-        "9tuGrjhtdR4",
-        "GMMdVTNcDSQ",
-        "lK3BqvikTc8",
-        "ikBE9uzATeM",
-        "fTiR-98xvmI"
       ]
     }
   ]
