@@ -1,1007 +1,1009 @@
 {
   "meta": {
-    "date": "2026-12-06",
-    "generatedAt": "2026-12-06T01:45:08.429Z",
+    "date": "2026-12-07",
+    "generatedAt": "2026-12-07T01:50:10.990Z",
     "mode": "live",
     "note": "由 GitHub Actions 自動抓取 NHK/Google News RSS 與 24h VSPO! 切り抜き，並經 Gemini API 解析生成。"
   },
   "news": [
     {
-      "id": "news-20261206-01",
+      "id": "news-20261207-01",
       "category": "政治",
       "categoryKey": "politics",
       "source": "NHK NEWS WEB",
-      "publishedAt": "2026-12-05 19:07 JST",
-      "titleJa": "福岡 県議会「スポーツ議連」が補助金を飲食費などに充当",
-      "titleReading": "ふくおか けんぎかい すぽーつぎれん が ほじょきん を いんしょくひ など に じゅうとう",
-      "titleZh": "福岡縣議會「體育議員聯盟」將補助金挪用於餐飲費等支出",
-      "summaryZh": "福岡縣議會近期接連爆出不當支出醜聞。由議員組成的任意團體「體育議員聯盟」，在去年訪問中東卡達期間，竟將公款補助金挪用於理應由個人負擔的餐飲費等項目。此事件經由議會事務局的採訪揭露後，引發外界對於議員公款使用透明度與道德標準的強烈質疑，相關單位正進一步釐清資金流向與違規細節。",
-      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261205de86868",
+      "publishedAt": "2026-12-07 05:05 JST",
+      "titleJa": "安保3文書改定の防衛費めぐる調整 今週大詰めを迎える見通し",
+      "titleReading": "あんぽ さんぶんしょ かいてい の ぼうえいひ めぐる ちょうせい こんしゅう おおづめ を むかえる みとおし",
+      "titleZh": "安保三文件修訂之防衛預算調整，本週進入最後關鍵階段",
+      "summaryZh": "針對安全保障相關三文件的修訂，執政黨與防衛省主張必須確保充足的防衛預算。為了達成目標，政府內部正研擬擴大防衛經費的適用範圍。關於防衛預算的編列與調整，政府與執政黨內部的協商已進入最後關鍵階段，預計本週將會做出最終定案。此舉旨在因應日益嚴峻的國際安全環境，並確保日本在國防能力上的實質提升與資源分配的合理性。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261206de87372",
       "vocabulary": [
         {
-          "word": "充当",
-          "reading": "じゅうとう",
-          "jlpt": "N1",
+          "word": "改定",
+          "reading": "かいてい",
+          "jlpt": "N2",
           "pos": "名詞・サ変",
-          "meaningZh": "挪用、充當",
-          "exampleJa": "補助金を本来の目的以外に充当することは許されない。",
-          "exampleZh": "將補助金挪用於原本目的以外的用途是不被允許的。",
-          "usageNote": "常與「費用」、「予算」搭配，指將資金分配到特定用途，帶有挪用或填補之意。"
+          "meaningZh": "修訂、改訂",
+          "exampleJa": "政府は安全保障関連の3文書を改定する方針を固めた。",
+          "exampleZh": "政府已確定修訂安保相關三文件的方針。",
+          "usageNote": "常用於法律、條約、計畫或文件的正式修訂。"
         },
         {
-          "word": "不適正",
-          "reading": "ふてきせい",
-          "jlpt": "N1",
-          "pos": "形容動詞",
-          "meaningZh": "不適當、不合規",
-          "exampleJa": "会計処理に不適正な点が見つかり、調査が行われた。",
-          "exampleZh": "會計處理中發現了不合規之處，隨即展開了調查。",
-          "usageNote": "常用於公務、會計或行政程序中，指違反規定或不符合標準的行為。"
-        },
-        {
-          "word": "任意団体",
-          "reading": "にんいだいだんたい",
+          "word": "防衛費",
+          "reading": "ぼうえいひ",
           "jlpt": "N2",
           "pos": "名詞",
-          "meaningZh": "任意團體（非法人組織）",
-          "exampleJa": "このスポーツ議員連盟は、法的な縛りがない任意団体である。",
-          "exampleZh": "這個體育議員聯盟是一個沒有法律約束力的任意團體。",
-          "usageNote": "指未經法人登記的組織，在新聞中常指議員私下組成的交流團體。"
+          "meaningZh": "防衛預算、國防經費",
+          "exampleJa": "防衛費の増額をめぐり、与党内でも意見が割れている。",
+          "exampleZh": "關於增加防衛預算一事，執政黨內部意見分歧。",
+          "usageNote": "新聞中常與「増額」、「確保」、「予算」等詞搭配。"
+        },
+        {
+          "word": "大詰め",
+          "reading": "おおづめ",
+          "jlpt": "N1",
+          "pos": "名詞",
+          "meaningZh": "最後階段、關鍵時刻",
+          "exampleJa": "予算案の調整は今週、大詰めを迎える見通しだ。",
+          "exampleZh": "預算案的調整預計本週進入最後關鍵階段。",
+          "usageNote": "常用於談判、計畫或賽事的最後衝刺階段。"
+        },
+        {
+          "word": "与党",
+          "reading": "よとう",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "執政黨",
+          "exampleJa": "与党は野党の反対を押し切って法案を可決した。",
+          "exampleZh": "執政黨不顧在野黨反對，強行通過法案。",
+          "usageNote": "與「野党（やとう）」相對，是政治新聞中的高頻詞。"
+        },
+        {
+          "word": "経費",
+          "reading": "けいひ",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "經費、費用",
+          "exampleJa": "政府は関連経費の対象を拡大することを検討している。",
+          "exampleZh": "政府正在研擬擴大相關經費的適用範圍。",
+          "usageNote": "指為了執行某項事業或目的所花費的成本。"
+        },
+        {
+          "word": "見通し",
+          "reading": "みとおし",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "預測、展望、前景",
+          "exampleJa": "景気の回復には時間がかかるという見通しが強い。",
+          "exampleZh": "普遍認為經濟復甦仍需一段時間。",
+          "usageNote": "常用於對未來情勢的預判，常接「～という見通しだ」。"
+        }
+      ]
+    },
+    {
+      "id": "news-20261207-02",
+      "category": "經濟",
+      "categoryKey": "economy",
+      "source": "NHK NEWS WEB",
+      "publishedAt": "2026-12-07 06:15 JST",
+      "titleJa": "“次世代の車”見据え商社でも関連ビジネス強化の動き",
+      "titleReading": "じせだい の くるま みすえ しょうしゃ でも かんれん ビジネス きょうか の うごき",
+      "titleZh": "放眼「次世代車」，大型商社紛紛強化相關業務",
+      "summaryZh": "隨著被稱為「SDV（軟體定義汽車）」的車款普及，這類車輛能透過軟體更新來升級性能。在這樣的趨勢下，不僅是傳統汽車製造商，連大型商社也紛紛採取行動，積極強化與次世代汽車相關的商業佈局。商社正試圖透過投資軟體開發、供應鏈整合等方式，在汽車產業轉型過程中搶佔先機，以因應未來移動載具市場的巨大變革。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261206de87275",
+      "vocabulary": [
+        {
+          "word": "次世代",
+          "reading": "じせだい",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "次世代、下一代",
+          "exampleJa": "次世代の通信技術として注目を集めている。",
+          "exampleZh": "作為次世代通訊技術而備受矚目。",
+          "usageNote": "常用於科技、產業領域，指未來的發展方向。"
+        },
+        {
+          "word": "見据える",
+          "reading": "みすえる",
+          "jlpt": "N1",
+          "pos": "他動詞",
+          "meaningZh": "注視、放眼、著眼於",
+          "exampleJa": "世界市場を見据えた戦略を立てる必要がある。",
+          "exampleZh": "必須制定放眼全球市場的策略。",
+          "usageNote": "常用於「～を見据えて」的句型，表示將目光放在未來的目標上。"
+        },
+        {
+          "word": "商社",
+          "reading": "しょうしゃ",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "商社、貿易公司",
+          "exampleJa": "大手商社が新しいビジネスモデルを構築している。",
+          "exampleZh": "大型商社正在建構新的商業模式。",
+          "usageNote": "日本特有的企業型態，涵蓋進出口與多元投資。"
+        },
+        {
+          "word": "普及",
+          "reading": "ふきゅう",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "普及",
+          "exampleJa": "電気自動車の普及には充電インフラの整備が不可欠だ。",
+          "exampleZh": "電動車的普及，充電基礎設施的完善不可或缺。",
+          "usageNote": "指某項事物廣泛傳播或被大眾使用。"
+        },
+        {
+          "word": "見込まれる",
+          "reading": "みこまれる",
+          "jlpt": "N2",
+          "pos": "自動詞",
+          "meaningZh": "被預期、被看好",
+          "exampleJa": "来年度は売上が増加すると見込まれている。",
+          "exampleZh": "預期明年度銷售額將會增加。",
+          "usageNote": "常用於對未來趨勢或數據的預測。"
         },
         {
           "word": "相次ぐ",
           "reading": "あいつぐ",
-          "jlpt": "N2",
-          "pos": "自動詞",
-          "meaningZh": "接連發生",
-          "exampleJa": "不祥事が相次いで発覚し、議会の信頼が揺らいでいる。",
-          "exampleZh": "醜聞接連被揭發，議會的信譽正受到動搖。",
-          "usageNote": "常用於負面事件（如事故、醜聞、辭職）接連不斷地發生。"
-        },
-        {
-          "word": "負担",
-          "reading": "ふたん",
-          "jlpt": "N3",
-          "pos": "名詞・サ変",
-          "meaningZh": "負擔",
-          "exampleJa": "個人の飲食費は、各自が負担するのが原則だ。",
-          "exampleZh": "個人的餐飲費原則上由各自負擔。",
-          "usageNote": "在公務語境中，常與「自己負担」搭配，指應由個人支付而非公款支付。"
-        },
-        {
-          "word": "取材",
-          "reading": "しゅざい",
-          "jlpt": "N3",
-          "pos": "名詞・サ変",
-          "meaningZh": "採訪",
-          "exampleJa": "議会事務局への取材で、事実関係が明らかになった。",
-          "exampleZh": "透過對議會事務局的採訪，事實真相得以釐清。",
-          "usageNote": "新聞用語，指記者為了報導而進行的調查或訪問。"
-        }
-      ]
-    },
-    {
-      "id": "news-20261206-02",
-      "category": "經濟",
-      "categoryKey": "economy",
-      "source": "NHK NEWS WEB",
-      "publishedAt": "2026-12-06 05:03 JST",
-      "titleJa": "フアンCEO 疑惑の女性と一緒の部屋にパソコン放置 議事録公開",
-      "titleReading": "ふあん ＣＥＯ ぎわく の じょせい と いっしょ の へや に ぱそこん ほうち ぎじろく こうかい",
-      "titleZh": "輝達執行長黃仁勳將電腦留置於疑涉間諜女性房內，聽證會紀錄公開",
-      "summaryZh": "美國眾議院委員會公開了針對半導體巨頭輝達（NVIDIA）執行長黃仁勳進行非公開聽證會的紀錄。紀錄顯示，黃仁勳曾與一名被懷疑與中國情報機構有關聯的女性共處，並將個人電腦留置於該女性房內。此事件引發美國國會對於高科技企業執行長資安防護意識，以及國家安全風險的高度關注。",
-      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261206de86910",
-      "vocabulary": [
-        {
-          "word": "疑惑",
-          "reading": "ぎわく",
-          "jlpt": "N2",
-          "pos": "名詞",
-          "meaningZh": "疑惑、嫌疑",
-          "exampleJa": "汚職の疑惑が浮上し、世間を騒がせている。",
-          "exampleZh": "貪汙嫌疑浮上檯面，引起社會騷動。",
-          "usageNote": "常用於「疑惑が浮上する」（嫌疑浮現）或「疑惑を否定する」（否認嫌疑）。"
-        },
-        {
-          "word": "放置",
-          "reading": "ほうち",
-          "jlpt": "N2",
-          "pos": "名詞・サ変",
-          "meaningZh": "放置、置之不理",
-          "exampleJa": "重要な機密情報を放置したことは、重大な過失である。",
-          "exampleZh": "將重要機密資訊隨意放置，是重大的過失。",
-          "usageNote": "指不加管理或隨意丟棄，在安全議題中常指未妥善保管物品。"
-        },
-        {
-          "word": "議事録",
-          "reading": "ぎじろく",
-          "jlpt": "N2",
-          "pos": "名詞",
-          "meaningZh": "會議紀錄",
-          "exampleJa": "非公開で行われた会議の議事録が公開された。",
-          "exampleZh": "非公開進行的會議紀錄已被公開。",
-          "usageNote": "正式場合的會議記錄，常用於國會、董事會等正式會議。"
-        },
-        {
-          "word": "情報機関",
-          "reading": "じょうほうきかん",
           "jlpt": "N1",
-          "pos": "名詞",
-          "meaningZh": "情報機構、情報單位",
-          "exampleJa": "各国の情報機関が、サイバー攻撃の監視を強化している。",
-          "exampleZh": "各國情報機構正加強對網路攻擊的監控。",
-          "usageNote": "指負責蒐集情報的政府單位，如CIA、國安局等。"
-        },
-        {
-          "word": "つながり",
-          "reading": "つながり",
-          "jlpt": "N3",
-          "pos": "名詞",
-          "meaningZh": "關聯、連結",
-          "exampleJa": "その女性と中国の情報機関とのつながりが疑われている。",
-          "exampleZh": "該女性與中國情報機構之間的關聯正受到懷疑。",
-          "usageNote": "指人與人、組織與組織之間的關係或聯繫。"
-        },
-        {
-          "word": "非公開",
-          "reading": "ひこうかい",
-          "jlpt": "N2",
-          "pos": "名詞",
-          "meaningZh": "不公開、非公開",
-          "exampleJa": "この聞き取り調査は非公開で行われた。",
-          "exampleZh": "這次聽證調查是以非公開形式進行的。",
-          "usageNote": "指不對外開放或不對大眾公開的狀態。"
+          "pos": "自動詞",
+          "meaningZh": "接連發生、相繼出現",
+          "exampleJa": "最近、大手企業による買収の動きが相次いでいる。",
+          "exampleZh": "最近，大型企業的收購行動接連不斷。",
+          "usageNote": "常用於描述某種現象或事件連續發生。"
         }
       ]
     },
     {
-      "id": "news-20261206-03",
+      "id": "news-20261207-03",
       "category": "民生・社會",
       "categoryKey": "society",
       "source": "NHK NEWS WEB",
-      "publishedAt": "2026-12-06 08:58 JST",
-      "titleJa": "前橋 クマが地下水路から逃げ出す 周辺で相次ぎ2人襲われけが",
-      "titleReading": "まえばし くま が ちかすいろ から にげだす しゅうへん で あいつぎ ２ にん おそわれ けが",
-      "titleZh": "前橋市熊隻從地下水道逃脫，周邊接連兩人遭襲受傷",
-      "summaryZh": "據前橋市消息，先前確認躲藏在地下水道的一隻熊，因未成功進入陷阱，已於6日清晨逃脫至外部。該熊隻在逃脫後，於周邊地區接連襲擊兩名民眾，導致兩人受傷。目前市府已發布緊急警報，呼籲周邊居民提高警覺，避免前往山區或草叢茂密處，並加強防範措施以確保安全。",
-      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261206de86942",
+      "publishedAt": "2026-12-07 05:38 JST",
+      "titleJa": "福岡 駐輪場刺殺事件 強盗殺人の疑いで再逮捕へ",
+      "titleReading": "ふくおか ちゅうりんじょう さしさつじけん ごうとうさつじん の うたがい で さい たいほ へ",
+      "titleZh": "福岡停車場刺殺案，警方將以強盜殺人嫌疑再次逮捕嫌犯",
+      "summaryZh": "福岡市西區一處車站的腳踏車停車場發生刺殺事件，導致一名70歲男性死亡。根據調查人員透露，案發現場遺失了現金。警方先前已因另一起暴行事件逮捕了一名49歲的嫌疑人，經深入調查後，懷疑該嫌犯在殺害男性後奪取了現金，目前正準備以強盜殺人罪嫌將其再次逮捕，以釐清案情真相。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261207de87406",
       "vocabulary": [
         {
-          "word": "相次ぎ",
-          "reading": "あいつぎ",
-          "jlpt": "N2",
-          "pos": "動詞連用形",
-          "meaningZh": "接連地",
-          "exampleJa": "周辺でクマによる被害が相次いで報告されている。",
-          "exampleZh": "周邊接連傳出熊隻造成的受害報告。",
-          "usageNote": "動詞「相次ぐ」的連用形，用於連接兩個句子或修飾後續動作。"
-        },
-        {
-          "word": "襲われる",
-          "reading": "おそわれる",
+          "word": "駐輪場",
+          "reading": "ちゅうりんじょう",
           "jlpt": "N3",
-          "pos": "受身動詞",
-          "meaningZh": "被襲擊",
-          "exampleJa": "山道で突然クマに襲われた。",
-          "exampleZh": "在山路上突然被熊襲擊了。",
-          "usageNote": "「襲う」的被動態，常用於災害、野獸攻擊或犯罪受害。"
-        },
-        {
-          "word": "呼びかける",
-          "reading": "よびかける",
-          "jlpt": "N3",
-          "pos": "他動詞",
-          "meaningZh": "呼籲、號召",
-          "exampleJa": "市は住民に対して、外出を控えるよう呼びかけている。",
-          "exampleZh": "市府呼籲居民盡量減少外出。",
-          "usageNote": "指向大眾傳達訊息，請求配合或注意，常用於行政公告。"
-        },
-        {
-          "word": "地下水路",
-          "reading": "ちかすいろ",
-          "jlpt": "N1",
           "pos": "名詞",
-          "meaningZh": "地下水道、地下水路",
-          "exampleJa": "クマが地下水路に潜んでいることが確認された。",
-          "exampleZh": "確認到熊隻潛伏在地下水道中。",
-          "usageNote": "專有名詞，指地下的排水或導水通道。"
+          "meaningZh": "腳踏車停車場",
+          "exampleJa": "駅の駐輪場で不審な人物が目撃された。",
+          "exampleZh": "在車站的腳踏車停車場目擊到可疑人物。",
+          "usageNote": "指停放自行車或機車的場所。"
         },
         {
-          "word": "わな",
-          "reading": "わな",
+          "word": "強盗殺人",
+          "reading": "ごうとうさつじん",
           "jlpt": "N2",
           "pos": "名詞",
-          "meaningZh": "陷阱",
-          "exampleJa": "市が設置したわなに、クマはかからなかった。",
-          "exampleZh": "熊隻沒有進入市府設置的陷阱。",
-          "usageNote": "指捕捉動物的器具，或比喻為陷害人的圈套。"
+          "meaningZh": "強盜殺人罪",
+          "exampleJa": "容疑者は強盗殺人の疑いで再逮捕された。",
+          "exampleZh": "嫌犯因強盜殺人嫌疑被再次逮捕。",
+          "usageNote": "刑事案件中的重罪名詞。"
         },
         {
-          "word": "けが",
-          "reading": "けが",
+          "word": "疑い",
+          "reading": "うたがい",
           "jlpt": "N3",
           "pos": "名詞",
-          "meaningZh": "受傷",
-          "exampleJa": "今回の事故で、2人がけがをした。",
-          "exampleZh": "這次事故造成兩人受傷。",
-          "usageNote": "指身體受到的外傷，常用於事故報導。"
+          "meaningZh": "嫌疑、懷疑",
+          "exampleJa": "警察は殺人事件の疑いで捜査を進めている。",
+          "exampleZh": "警方正以殺人事件嫌疑進行偵辦。",
+          "usageNote": "新聞中常用於「～の疑いで」表示犯罪嫌疑。"
+        },
+        {
+          "word": "再逮捕",
+          "reading": "さいたいほ",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "再次逮捕",
+          "exampleJa": "証拠が見つかり、警察は容疑者を再逮捕した。",
+          "exampleZh": "證據確鑿，警方將嫌犯再次逮捕。",
+          "usageNote": "指在已逮捕的基礎上，因發現新罪行而再次執行逮捕。"
+        },
+        {
+          "word": "捜査",
+          "reading": "そうさ",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "搜查、偵辦",
+          "exampleJa": "警察は事件の真相を解明するために捜査を続けている。",
+          "exampleZh": "警方為了釐清事件真相，持續進行搜查。",
+          "usageNote": "專指警方對犯罪行為的調查。"
+        },
+        {
+          "word": "容疑者",
+          "reading": "ようぎしゃ",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "嫌疑犯",
+          "exampleJa": "警察は男を殺人容疑者として指名手配した。",
+          "exampleZh": "警方將該男子列為殺人嫌疑犯進行通緝。",
+          "usageNote": "指被懷疑犯罪的人，新聞報導中常用。"
         }
       ]
     },
     {
-      "id": "news-20261206-04",
+      "id": "news-20261207-04",
       "category": "民生・社會",
       "categoryKey": "society",
       "source": "NHK NEWS WEB",
-      "publishedAt": "2026-12-06 06:58 JST",
-      "titleJa": "子どもの救急現場 居合わせた人が人工呼吸行う割合 大幅に減少",
-      "titleReading": "こども の きゅうきゅう げんば いあわせた ひと が じんこうこきゅう おこなう わりあい だいはば に げんしょう",
-      "titleZh": "兒童急救現場，旁觀者進行人工呼吸比例大幅下降",
-      "summaryZh": "熊本大學等研究小組發表研究結果指出，過去20年間，在兒童急救現場，旁觀者同時進行心臟按摩與人工呼吸的比例大幅下降。研究小組強調，人工呼吸的有無對患者後續的存活率與預後有顯著影響，呼籲大眾在急救時不應省略人工呼吸，以提升兒童急救的成功率。",
-      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261205de86898",
+      "publishedAt": "2026-12-07 05:10 JST",
+      "titleJa": "前橋 緊急銃猟でクマ1頭を駆除 専門家「他自治体も対策を」",
+      "titleReading": "まえばし きんきゅうじゅうりょう で くま いっとう を くじょ せんもんか ほか じちたい も たいさく を",
+      "titleZh": "前橋市緊急獵捕並撲殺一頭熊，專家呼籲其他自治體加強對策",
+      "summaryZh": "前橋市市區先前出現一頭熊，並確認其藏匿於地下水路中。該頭熊於6日從地下水路逃出，隨後市府採取「緊急獵捕」行動將其撲殺。針對此次事件，市府表示將針對熊隻逃脫的經過，以及一連串的應對措施進行檢討與驗證。專家則呼籲，其他自治體應引以為戒，儘速研擬相關防範措施，以確保居民安全。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261206de87329",
       "vocabulary": [
         {
-          "word": "居合わせる",
-          "reading": "いあわせる",
-          "jlpt": "N2",
-          "pos": "自動詞",
-          "meaningZh": "剛好在場",
-          "exampleJa": "事故現場に居合わせた人が、すぐに救急車を呼んだ。",
-          "exampleZh": "剛好在事故現場的人立刻叫了救護車。",
-          "usageNote": "指偶然在某個地點遇到某事，常用於意外現場的目擊者。"
+          "word": "出没",
+          "reading": "しゅつぼつ",
+          "jlpt": "N1",
+          "pos": "名詞・サ変",
+          "meaningZh": "出沒",
+          "exampleJa": "住宅街でクマの出没が相次いでいる。",
+          "exampleZh": "住宅區接連出現熊出沒的報告。",
+          "usageNote": "常用於動物（特別是野生動物）在人類居住區出現。"
         },
         {
-          "word": "人工呼吸",
-          "reading": "じんこうこきゅう",
+          "word": "駆除",
+          "reading": "くじょ",
+          "jlpt": "N1",
+          "pos": "名詞・サ変",
+          "meaningZh": "撲殺、消滅（害蟲或害獸）",
+          "exampleJa": "市は有害な動物を駆除する方針を決めた。",
+          "exampleZh": "市府決定採取撲殺有害動物的方針。",
+          "usageNote": "指為了防治危害而進行的撲殺或清除行動。"
+        },
+        {
+          "word": "自治体",
+          "reading": "じちたい",
           "jlpt": "N2",
           "pos": "名詞",
-          "meaningZh": "人工呼吸",
-          "exampleJa": "心肺停止の患者に対して、人工呼吸を行う必要がある。",
-          "exampleZh": "對於心肺停止的患者，有必要進行人工呼吸。",
-          "usageNote": "急救術語，常與「心臓マッサージ」（心臟按摩）搭配使用。"
+          "meaningZh": "地方自治體（如縣、市、町、村）",
+          "exampleJa": "各自治体は住民の安全を守るための対策を強化している。",
+          "exampleZh": "各地方自治體正加強保障居民安全的對策。",
+          "usageNote": "指日本的地方政府機構。"
         },
         {
-          "word": "大幅",
-          "reading": "おおはば",
+          "word": "経緯",
+          "reading": "けいい",
           "jlpt": "N2",
-          "pos": "形容動詞",
-          "meaningZh": "大幅度",
-          "exampleJa": "この20年で、その割合は大幅に減少した。",
-          "exampleZh": "這20年來，該比例大幅度下降。",
-          "usageNote": "常用於數值、比例或價格的顯著變動。"
+          "pos": "名詞",
+          "meaningZh": "經過、緣由",
+          "exampleJa": "事件に至った経緯を詳しく説明する必要がある。",
+          "exampleZh": "有必要詳細說明導致事件發生的經過。",
+          "usageNote": "指事情發展的過程或前因後果。"
         },
         {
-          "word": "減少",
-          "reading": "げんしょう",
+          "word": "検証",
+          "reading": "けんしょう",
+          "jlpt": "N1",
+          "pos": "名詞・サ変",
+          "meaningZh": "驗證、檢討、審查",
+          "exampleJa": "事故の原因を検証し、再発防止策を講じる。",
+          "exampleZh": "驗證事故原因，並採取防止再次發生的對策。",
+          "usageNote": "常用於對政策、事故或事件進行事後檢討與分析。"
+        },
+        {
+          "word": "対応",
+          "reading": "たいおう",
           "jlpt": "N3",
           "pos": "名詞・サ変",
-          "meaningZh": "減少",
-          "exampleJa": "若者の人口が減少していることが課題だ。",
-          "exampleZh": "年輕人口減少是一個課題。",
-          "usageNote": "指數量或程度的下降，與「増加」相對。"
-        },
-        {
-          "word": "有無",
-          "reading": "うむ",
-          "jlpt": "N2",
-          "pos": "名詞",
-          "meaningZh": "有無、存在與否",
-          "exampleJa": "人工呼吸の有無が、救命率に大きく関わっている。",
-          "exampleZh": "有無進行人工呼吸，與救命率有很大的關聯。",
-          "usageNote": "指某事物是否存在，常用於條件設定或影響因素分析。"
-        },
-        {
-          "word": "救急",
-          "reading": "きゅうきゅう",
-          "jlpt": "N3",
-          "pos": "名詞",
-          "meaningZh": "急救、緊急醫療",
-          "exampleJa": "救急現場での初期対応が、患者の命を左右する。",
-          "exampleZh": "急救現場的初期處置左右了患者的性命。",
-          "usageNote": "指緊急醫療服務，如「救急車」、「救急外来」。"
+          "meaningZh": "對應、處理",
+          "exampleJa": "緊急時の対応が遅れたことが問題視されている。",
+          "exampleZh": "緊急時的處理延誤被視為一個問題。",
+          "usageNote": "指針對某種情況所採取的行動或措施。"
         }
       ]
     }
   ],
   "clipCandidates": [
     {
-      "id": "clip-20261206-01",
-      "youtubeId": "K9t4biKkDbg",
-      "titleJa": "ぶいすぽメンバー『グイグイ』８選【ぶいすぽ/まとめ】",
-      "titleZh": "ぶいすぽ成員的「積極進攻」精選 8 選",
-      "channelName": "ぶいすぽ伝記",
+      "id": "clip-20261207-01",
+      "youtubeId": "hHy1Rk5yHFY",
+      "titleJa": "麻辣湯が好きすぎる夢野あかり【英リサ/夢野あかり】 #ぶいすぽ切り抜き #切り抜き #ぶいすぽ #vtuber",
+      "titleZh": "超愛麻辣湯的夢野あかり【英リサ/夢野あかり】",
+      "channelName": "しゃち【切り抜き】",
       "publishedHoursAgo": 1,
-      "duration": "01:31",
+      "duration": "01:08",
       "memberIds": [
-        "kaga-nazuna",
-        "nekota-tsuna",
-        "tatsumaki-chise"
+        "hanabusa-lisa",
+        "yumeno-akari"
       ],
-      "gameOrTopic": "FPS / 雑談・コラボ",
-      "contextSummaryZh": "這部精華剪輯收錄了ぶいすぽ成員在遊戲中展現「グイグイ」（積極、強勢、主動）風格的精彩瞬間。無論是在《WARZONE》或《APEX》等高壓 FPS 戰場，還是與同期進行協力遊戲時，成員們那種不畏懼、勇往直前的衝勁與互動，展現了她們獨特的遊戲魅力與團隊默契，讓觀眾看了熱血沸騰。",
+      "gameOrTopic": "Minecraft / 雑談",
+      "contextSummaryZh": "這段剪輯記錄了英リサ與夢野あかり在麥塊中進行互動的過程。兩人圍繞著夢野あかり對麻辣湯的狂熱喜愛展開對話，あかり分享了她對麻辣湯的執著，而英リサ則以溫柔又帶點吐槽的語氣回應。整段對話充滿了ぶいすぽ成員間輕鬆且自然的日常感，展現了兩人在遊戲中邊作業邊聊天的溫馨氛圍。",
       "slangVocab": [
         {
-          "term": "グイグイ",
-          "reading": "ぐいぐい",
-          "tag": "日常口語",
-          "meaningZh": "積極、強勢、主動地向前推進",
-          "timestamp": "00:10",
-          "exampleJa": "もっとグイグイ行こうよ！",
-          "exampleZh": "再更積極地進攻吧！"
+          "term": "ガチ恋",
+          "reading": "がちこい",
+          "tag": "VTuber常用語",
+          "meaningZh": "認真地愛上某人（對偶像或實況主）",
+          "timestamp": "00:25",
+          "exampleJa": "麻辣湯にガチ恋してるレベルだね。",
+          "exampleZh": "妳簡直是對麻辣湯愛得深沉（ガチ恋）了呢。"
         },
         {
-          "term": "息ぴったり",
-          "reading": "いきぴったり",
-          "tag": "日常口語",
-          "meaningZh": "默契十足、步調一致",
-          "timestamp": "01:20",
-          "exampleJa": "さすが同期、息ぴったりだね。",
-          "exampleZh": "不愧是同期，默契真好。"
+          "term": "神回",
+          "reading": "かみかい",
+          "tag": "VTuber常用語",
+          "meaningZh": "神級的一集，指內容非常精彩的直播",
+          "timestamp": "01:10",
+          "exampleJa": "今日の雑談は神回だったな。",
+          "exampleZh": "今天的雜談直播簡直是神回啊。"
         },
         {
-          "term": "ラッシュ",
-          "reading": "らっしゅ",
-          "tag": "FPS術語",
-          "meaningZh": "一波流、快速進攻",
+          "term": "作業用",
+          "reading": "さぎょうよう",
+          "tag": "日常口語",
+          "meaningZh": "適合邊做其他事邊聽的內容",
           "timestamp": "02:05",
-          "exampleJa": "今だ、ラッシュかけよう！",
-          "exampleZh": "就是現在，發動一波流進攻！"
+          "exampleJa": "この配信、作業用にぴったりだよ。",
+          "exampleZh": "這場直播非常適合當作作業背景音。"
         },
         {
-          "term": "同期",
-          "reading": "どうき",
+          "term": "推し",
+          "reading": "おし",
           "tag": "VTuber常用語",
-          "meaningZh": "同期出道的成員",
+          "meaningZh": "自己支持、喜愛的對象",
+          "timestamp": "03:15",
+          "exampleJa": "私の推しが麻辣湯食べてる！",
+          "exampleZh": "我推正在吃麻辣湯耶！"
+        },
+        {
+          "term": "草",
+          "reading": "くさ",
+          "tag": "網路略語",
+          "meaningZh": "笑，源自於w的形狀像草",
+          "timestamp": "04:00",
+          "exampleJa": "それ面白すぎて草。",
+          "exampleZh": "那樣太好笑了吧（草）。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜すぎる",
+          "connection": "動詞ます形去ます / い形容詞去い / な形容詞詞幹 + すぎる",
+          "nuance": "過度、太過於",
+          "explanationZh": "用來強調程度超過了正常範圍，在實況中常聽到用來誇張地表達情緒。",
+          "exampleJa": "麻辣湯が好きすぎる！",
+          "exampleZh": "太喜歡麻辣湯了！"
+        },
+        {
+          "pattern": "〜じゃん",
+          "connection": "名詞 / 形容詞 / 動詞普通形 + じゃん",
+          "nuance": "不是嗎？（語氣較隨意）",
+          "explanationZh": "用於確認對方是否同意自己的看法，語氣比「じゃないですか」更親近。",
+          "exampleJa": "これ、美味しいじゃん。",
+          "exampleZh": "這個不是很好吃嗎。"
+        },
+        {
+          "pattern": "〜てか",
+          "connection": "句首連接詞",
+          "nuance": "話說回來、其實",
+          "explanationZh": "用來轉換話題，或是補充說明自己想說的重點。",
+          "exampleJa": "てか、お腹空いてきた。",
+          "exampleZh": "話說回來，我肚子餓了。"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261207-02",
+      "youtubeId": "knEmWtpS4es",
+      "titleJa": "VALOをすると断末魔が長くなるうひ【千燈ゆうひ/龍巻ちせ/Ajaka/心白てと/鈴木ノリアキ/ぶいすぽっ！/VALORANT/切り抜き】#shorts",
+      "titleZh": "玩VALORANT時斷末魔會變長的千燈ゆうひ",
+      "channelName": "切り抜きだもの",
+      "publishedHoursAgo": 1,
+      "duration": "01:07",
+      "memberIds": [
+        "sendo-yuuhi",
+        "tatsumaki-chise"
+      ],
+      "gameOrTopic": "VALORANT",
+      "contextSummaryZh": "千燈ゆうひ在VALORANT實況中，因為遊戲表現或突發狀況，發出了極具特色的慘叫聲（斷末魔）。剪輯中捕捉到她與龍巻ちせ等人的互動，當她被擊殺時，那種拉長音的哀嚎讓隊友們忍俊不禁。整段影片節奏明快，充分展現了ぶいすぽ成員在FPS遊戲中既認真又充滿綜藝感的反差魅力。",
+      "slangVocab": [
+        {
+          "term": "断末魔",
+          "reading": "だんまつま",
+          "tag": "遊戲用語",
+          "meaningZh": "臨終前的慘叫，實況中指被擊殺時的哀號",
+          "timestamp": "00:10",
+          "exampleJa": "ゆうひの断末魔が長すぎるよ。",
+          "exampleZh": "ゆうひ的慘叫聲也太長了吧。"
+        },
+        {
+          "term": "フルパ",
+          "reading": "ふるぱ",
+          "tag": "FPS術語",
+          "meaningZh": "五人滿編隊（Full Party）",
+          "timestamp": "00:45",
+          "exampleJa": "今日はフルパでランク行く？",
+          "exampleZh": "今天要五排打積分嗎？"
+        },
+        {
+          "term": "ナイス",
+          "reading": "ないす",
+          "tag": "FPS術語",
+          "meaningZh": "Nice，稱讚隊友的好表現",
+          "timestamp": "01:20",
+          "exampleJa": "今のキル、ナイス！",
+          "exampleZh": "剛剛那個擊殺，Nice！"
+        },
+        {
+          "term": "詰め",
+          "reading": "つめ",
+          "tag": "FPS術語",
+          "meaningZh": "推進、壓制對手",
+          "timestamp": "02:00",
+          "exampleJa": "敵が詰めてきてる！",
+          "exampleZh": "敵人壓過來了！"
+        },
+        {
+          "term": "GG",
+          "reading": "じーじー",
+          "tag": "FPS術語",
+          "meaningZh": "Good Game，對局結束時的禮貌用語",
+          "timestamp": "02:50",
+          "exampleJa": "GG！お疲れ様でした。",
+          "exampleZh": "GG！辛苦了。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜ちゃう",
+          "connection": "動詞て形 + ちゃう",
+          "nuance": "不小心做了某事 / 完成了某事",
+          "explanationZh": "表示遺憾或動作完成的語氣，在遊戲中常聽到「死んじゃった（死掉了）」。",
+          "exampleJa": "やられちゃった！",
+          "exampleZh": "不小心被幹掉了！"
+        },
+        {
+          "pattern": "〜ってば",
+          "connection": "名詞 + ってば",
+          "nuance": "強調對方（帶點撒嬌或不耐煩）",
+          "explanationZh": "用來強調對方，常在被隊友吐槽時使用，帶有可愛的抗議感。",
+          "exampleJa": "もう、私だってば！",
+          "exampleZh": "吼，就是我啦！"
+        },
+        {
+          "pattern": "〜かなって",
+          "connection": "動詞普通形 + かなって",
+          "nuance": "我想大概是...吧",
+          "explanationZh": "表達自己的猜測或想法，語氣較為委婉，常接在句尾省略後面的動詞。",
+          "exampleJa": "ここに来るかなって思って。",
+          "exampleZh": "我想說他大概會來這裡吧。"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261207-03",
+      "youtubeId": "jFwVfsOz7gQ",
+      "titleJa": "【#ぶいすぽGG】お互いの呼び方を話し合ってただけなのめちゃくちゃ盛り上がる女子会会場はこちらです【#にじさんじ切り抜き #早乙女ベリー #胡桃のあ #藍沢エマ】",
+      "titleZh": "討論彼此稱呼就能聊得這麼嗨的女子會【胡桃のあ/藍沢エマ】",
+      "channelName": "はぶちーずch【VTuber切り抜き】",
+      "publishedHoursAgo": 5,
+      "duration": "01:33",
+      "memberIds": [
+        "kurumi-noa",
+        "aizawa-ema"
+      ],
+      "gameOrTopic": "Apex Legends / 雑談",
+      "contextSummaryZh": "這段影片記錄了胡桃のあ與藍沢エマ在APEX練習賽期間的閒聊。兩人單純因為討論「該怎麼稱呼對方」這個簡單話題，就聊得非常熱絡，展現了兩人之間絕佳的默契與可愛的互動。這種在緊張練習中的放鬆時刻，讓粉絲們感受到了她們私底下真實且充滿少女心的一面。",
+      "slangVocab": [
+        {
+          "term": "女子会",
+          "reading": "じょしかい",
+          "tag": "日常口語",
+          "meaningZh": "女子聚會",
+          "timestamp": "00:30",
+          "exampleJa": "ここから女子会スタートです。",
+          "exampleZh": "女子聚會現在開始囉。"
+        },
+        {
+          "term": "盛り上がる",
+          "reading": "もりあがる",
+          "tag": "日常口語",
+          "meaningZh": "氣氛熱烈、嗨起來",
+          "timestamp": "01:15",
+          "exampleJa": "話が盛り上がっちゃったね。",
+          "exampleZh": "話題變得好熱烈呢。"
+        },
+        {
+          "term": "スクリム",
+          "reading": "すくりむ",
+          "tag": "FPS術語",
+          "meaningZh": "練習賽",
+          "timestamp": "02:00",
+          "exampleJa": "今日のスクリム、頑張ろう！",
+          "exampleZh": "今天的練習賽，一起加油吧！"
+        },
+        {
+          "term": "呼び方",
+          "reading": "よびかた",
+          "tag": "日常口語",
+          "meaningZh": "稱呼方式",
           "timestamp": "02:45",
-          "exampleJa": "同期と遊ぶと楽しい。",
-          "exampleZh": "跟同期一起玩很開心。"
+          "exampleJa": "お互いの呼び方を決めよう。",
+          "exampleZh": "來決定彼此的稱呼吧。"
         },
         {
-          "term": "元配信",
-          "reading": "もとはいしん",
-          "tag": "VTuber常用語",
-          "meaningZh": "原始直播存檔",
+          "term": "初めまして",
+          "reading": "はじめまして",
+          "tag": "日常口語",
+          "meaningZh": "初次見面",
+          "timestamp": "03:30",
+          "exampleJa": "今日は初めましてだね。",
+          "exampleZh": "今天算是初次見面呢。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜だけなの",
+          "connection": "名詞 / 動詞普通形 + だけなの",
+          "nuance": "僅僅是...而已",
+          "explanationZh": "用來強調事情的單純性，帶有解釋或撒嬌的語氣。",
+          "exampleJa": "話してただけなの！",
+          "exampleZh": "我只是在聊天而已啦！"
+        },
+        {
+          "pattern": "〜めちゃくちゃ",
+          "connection": "副詞",
+          "nuance": "非常、超級",
+          "explanationZh": "口語中極高頻的強調詞，用來形容程度非常高。",
+          "exampleJa": "めちゃくちゃ面白い！",
+          "exampleZh": "超級有趣的！"
+        },
+        {
+          "pattern": "〜かな",
+          "connection": "動詞普通形 + かな",
+          "nuance": "吧？（自我詢問或徵求意見）",
+          "explanationZh": "用於表達自己的疑問或不確定，在對話中很常用來緩和語氣。",
+          "exampleJa": "これでいいかな？",
+          "exampleZh": "這樣可以嗎？"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261207-04",
+      "youtubeId": "ElrzgkPMLc4",
+      "titleJa": "ナイフがかっこいいと嬉しそうに話すも、流されてしまい怒るのせさん、カゲツ君に女心分かんなそうと言う二人、トラウマを植え付けるらむち【Apex/一ノ瀬うるは/白波らむね/叢雲カゲツ/ぶいすぽ/切り抜き】",
+      "titleZh": "聊刀子很帥卻被無視而生氣的のせ，以及被說不懂女人心的兩人",
+      "channelName": "ぶいすぽ倶楽部【切り抜き】",
+      "publishedHoursAgo": 5,
+      "duration": "25:42",
+      "memberIds": [
+        "ichinose-uruha",
+        "shiranami-ramune"
+      ],
+      "gameOrTopic": "Apex Legends",
+      "contextSummaryZh": "這段剪輯充滿了ぶいすぽ成員間的日常鬥嘴。一ノ瀬うる和白波らむね在Apex對局中，因為話題無法對接而產生了許多爆笑互動。從討論刀子造型到對叢雲カゲツ的吐槽，兩人展現了極高的綜藝天賦。特別是關於「女人心」的討論，讓整個對話充滿了歡樂且帶點無奈的吐槽氛圍。",
+      "slangVocab": [
+        {
+          "term": "ナイフ",
+          "reading": "ないふ",
+          "tag": "遊戲用語",
+          "meaningZh": "近戰武器（傳家寶）",
+          "timestamp": "00:20",
+          "exampleJa": "このナイフ、かっこいいでしょ？",
+          "exampleZh": "這把刀子很帥吧？"
+        },
+        {
+          "term": "女心",
+          "reading": "おんなごころ",
+          "tag": "日常口語",
+          "meaningZh": "女人心",
+          "timestamp": "01:45",
+          "exampleJa": "カゲツ君、女心わかってない！",
+          "exampleZh": "カゲツ君，完全不懂女人心！"
+        },
+        {
+          "term": "トラウマ",
+          "reading": "とらうま",
+          "tag": "日常口語",
+          "meaningZh": "心理創傷",
+          "timestamp": "02:30",
+          "exampleJa": "トラウマ植え付けないでよ！",
+          "exampleZh": "不要給我留下心理創傷啦！"
+        },
+        {
+          "term": "ランク詐欺",
+          "reading": "らんくさぎ",
+          "tag": "FPS術語",
+          "meaningZh": "實力與牌位不符（通常指太強）",
           "timestamp": "03:10",
-          "exampleJa": "詳細は元配信を見てね。",
-          "exampleZh": "詳情請去看原始直播存檔。"
+          "exampleJa": "うるはちゃん、ランク詐欺でしょ。",
+          "exampleZh": "うるは醬，妳這牌位是詐欺吧（太強了）。"
+        },
+        {
+          "term": "噛み合わない",
+          "reading": "かみあわない",
+          "tag": "日常口語",
+          "meaningZh": "對話接不上、沒默契",
+          "timestamp": "04:00",
+          "exampleJa": "話が全然噛み合ってないよ。",
+          "exampleZh": "話題完全對不上耶。"
         }
       ],
       "grammarPoints": [
         {
           "pattern": "〜てか",
-          "connection": "句首或句中連接詞",
-          "nuance": "轉換話題或補充說明",
-          "explanationZh": "「というか」的口語縮略，用於補充或修正前一句話，實況中常用來轉換話題。",
-          "exampleJa": "てか、今のエイムすごくない？",
-          "exampleZh": "話說回來，剛才那槍法不厲害嗎？"
+          "connection": "句首連接詞",
+          "nuance": "話說、其實",
+          "explanationZh": "用於中斷當前話題並轉向另一個重點，非常口語且隨性。",
+          "exampleJa": "てか、それ違うくない？",
+          "exampleZh": "話說，那樣不對吧？"
         },
         {
-          "pattern": "〜ちゃう",
-          "connection": "動詞て形 + ちゃう",
-          "nuance": "不小心做了某事、或是徹底完成",
-          "explanationZh": "「〜てしまう」的口語，表達遺憾或動作完成的語感，在遊戲失誤時極為常用。",
-          "exampleJa": "あ、やっちゃった！",
-          "exampleZh": "啊，搞砸了！"
+          "pattern": "〜そう",
+          "connection": "動詞ます形去ます / 形容詞詞幹 + そう",
+          "nuance": "看起來好像...",
+          "explanationZh": "用來根據外觀或行為進行推測，在吐槽時非常實用。",
+          "exampleJa": "分かんなそう。",
+          "exampleZh": "看起來好像不懂耶。"
         },
         {
-          "pattern": "〜じゃん",
-          "connection": "名詞/形容詞/動詞普通形 + じゃん",
-          "nuance": "尋求共鳴或反問",
-          "explanationZh": "「〜ではないか」的口語，用於確認對方是否同意自己的看法，語氣較隨意。",
-          "exampleJa": "これ、強いじゃん！",
-          "exampleZh": "這東西很強吧！"
+          "pattern": "〜てば",
+          "connection": "名詞 + てば",
+          "nuance": "喂！（強調語氣）",
+          "explanationZh": "在對方沒聽進去時使用，帶有強烈的情緒表達，常見於吵架或鬥嘴。",
+          "exampleJa": "聞いてるってば！",
+          "exampleZh": "我有在聽啦！"
         }
       ]
     },
     {
-      "id": "clip-20261206-02",
-      "youtubeId": "jG0-Rn8Ol3Q",
-      "titleJa": "マイクラ内で三蔵法師をやった経験があるあかりんに混乱する英リサw【英リサ/切り抜き/ぶいすぽ】",
-      "titleZh": "英莉沙對曾在 Minecraft 裡扮演三藏法師的夢野明感到困惑",
-      "channelName": "近所の切り抜き屋",
-      "publishedHoursAgo": 1,
-      "duration": "01:02",
+      "id": "clip-20261207-05",
+      "youtubeId": "YZ484t64J5Q",
+      "titleJa": "顔かお金どっちを選ぶか聞かれてもちろん『お金』を選ぶ小森めと【ぶいすぽっ！/ニチアサ/雑談】",
+      "titleZh": "被問到選臉還是選錢，小森めと毫不猶豫選擇了「錢」",
+      "channelName": "舎弟の日常【ぶいすぽっ ! 切り抜き】",
+      "publishedHoursAgo": 10,
+      "duration": "05:15",
       "memberIds": [
-        "hanabusa-lisa",
-        "yumeno-akari"
+        "komori-met"
       ],
-      "gameOrTopic": "Minecraft",
-      "contextSummaryZh": "英莉沙在與夢野明進行 Minecraft 實況時，意外得知對方過去竟然有過「扮演三藏法師」的奇特經歷。英莉沙對此感到一頭霧水，兩人針對這段荒謬的往事展開了有趣的對話，展現了兩人之間輕鬆又帶點吐槽的互動氛圍。",
+      "gameOrTopic": "雑談",
+      "contextSummaryZh": "小森めと在雜談中被觀眾問到極具挑戰性的二選一問題：若要在「臉」與「錢」之間做選擇，她會選哪一個？面對這種常見的靈魂拷問，めと展現了她一貫直率且現實的個性，毫不猶豫地選擇了金錢，這段充滿吐槽與真實感的發言讓觀眾們紛紛笑稱這就是めと風格。",
       "slangVocab": [
+        {
+          "term": "雑談",
+          "reading": "ざつだん",
+          "tag": "VTuber常用語",
+          "meaningZh": "閒聊、雜談直播",
+          "timestamp": "00:10",
+          "exampleJa": "今日はまったり雑談するよ。",
+          "exampleZh": "今天來悠閒地開個雜談吧。"
+        },
         {
           "term": "切り抜き",
           "reading": "きりぬき",
           "tag": "VTuber常用語",
           "meaningZh": "精華剪輯",
           "timestamp": "00:05",
-          "exampleJa": "切り抜き動画を作りました。",
-          "exampleZh": "我製作了精華剪輯影片。"
+          "exampleJa": "この切り抜き面白いね。",
+          "exampleZh": "這個精華剪輯很有趣呢。"
         },
         {
-          "term": "ハードコア",
-          "reading": "はーどこあ",
-          "tag": "遊戲用語",
-          "meaningZh": "極限模式（死亡即刪檔）",
+          "term": "ぶっちゃけ",
+          "reading": "ぶっちゃけ",
+          "tag": "日常口語",
+          "meaningZh": "老實說、坦白說",
           "timestamp": "00:30",
-          "exampleJa": "ハードコアは緊張するね。",
-          "exampleZh": "極限模式真讓人緊張呢。"
+          "exampleJa": "ぶっちゃけ、お金の方が大事でしょ。",
+          "exampleZh": "老實說，錢比較重要吧。"
         },
         {
-          "term": "助手",
-          "reading": "じょしゅ",
-          "tag": "日常口語",
-          "meaningZh": "助手、幫手",
-          "timestamp": "00:45",
-          "exampleJa": "今日は助手として頑張ります。",
-          "exampleZh": "今天我會以助手的身分努力的。"
-        },
-        {
-          "term": "混乱する",
-          "reading": "こんらんする",
-          "tag": "日常口語",
-          "meaningZh": "感到困惑、混亂",
-          "timestamp": "01:15",
-          "exampleJa": "話が理解できなくて混乱する。",
-          "exampleZh": "聽不懂對話內容，感到很困惑。"
-        },
-        {
-          "term": "アーカイブ",
-          "reading": "あーかいぶ",
-          "tag": "VTuber常用語",
-          "meaningZh": "直播存檔",
-          "timestamp": "02:00",
-          "exampleJa": "アーカイブ残ってるよ。",
-          "exampleZh": "直播存檔還留著喔。"
-        }
-      ],
-      "grammarPoints": [
-        {
-          "pattern": "〜ってば",
-          "connection": "名詞/動詞普通形 + ってば",
-          "nuance": "強調語氣或表示不耐煩",
-          "explanationZh": "用於重複對方的話或強調自己的主張，帶有撒嬌或稍微不耐煩的語氣。",
-          "exampleJa": "だから、違うってば！",
-          "exampleZh": "所以我說不是那樣啦！"
-        },
-        {
-          "pattern": "〜んだけど",
-          "connection": "動詞/形容詞普通形 + んだけど",
-          "nuance": "鋪陳背景或提出疑問",
-          "explanationZh": "用於說明情況後，引出後續的問題或請求，是實況中非常萬用的連接詞。",
-          "exampleJa": "これやってみたんだけど、難しいね。",
-          "exampleZh": "我有試著做這個，但真的很難呢。"
-        },
-        {
-          "pattern": "〜かなって",
-          "connection": "動詞/形容詞普通形 + かなって",
-          "nuance": "委婉地表達想法",
-          "explanationZh": "「〜かなと思って」的省略，用於委婉地表達自己的猜測或想法，語氣較柔軟。",
-          "exampleJa": "面白いかなって思って。",
-          "exampleZh": "我想說這樣應該會很有趣。"
-        }
-      ]
-    },
-    {
-      "id": "clip-20261206-03",
-      "youtubeId": "PYY_aaol32A",
-      "titleJa": "【Potato Please】「運営さん誰がクリぼっちか分かるじゃん」クリスマスのASMR配信を渋る空澄セナ【ぶいすぽっ！切り抜き/空澄セナ】",
-      "titleZh": "「營運方一眼就看穿誰是聖誕邊緣人」空澄賽娜對聖誕 ASMR 實況感到猶豫",
-      "channelName": "ひとくち【ぶいすぽ切り抜き】",
-      "publishedHoursAgo": 2,
-      "duration": "11:51",
-      "memberIds": [
-        "asumi-sena"
-      ],
-      "gameOrTopic": "雑談",
-      "contextSummaryZh": "空澄賽娜在《Potato Please》實況中，針對是否要在聖誕節進行 ASMR 直播進行了討論。她開玩笑地表示，如果真的開了直播，營運方肯定會一眼看穿誰是「クリぼっち」（聖誕節單身狗），這種自嘲且帶有真實感的發言，讓觀眾感到既好笑又心疼。",
-      "slangVocab": [
-        {
-          "term": "クリぼっち",
-          "reading": "くりぼっち",
+          "term": "草",
+          "reading": "くさ",
           "tag": "網路略語",
-          "meaningZh": "聖誕節一個人過的人",
-          "timestamp": "01:55",
-          "exampleJa": "今年はクリぼっち確定だ。",
-          "exampleZh": "今年確定是聖誕邊緣人了。"
+          "meaningZh": "笑（源自笑的拼音 w 的形狀像草）",
+          "timestamp": "00:45",
+          "exampleJa": "今の発言は草。",
+          "exampleZh": "剛才那段發言太好笑了。"
         },
         {
-          "term": "ASMR",
-          "reading": "えーえすえむあーる",
-          "tag": "VTuber常用語",
-          "meaningZh": "自發性知覺經絡反應（聽覺療癒）",
-          "timestamp": "00:00",
-          "exampleJa": "ASMR配信をやってみる。",
-          "exampleZh": "試著做一次ASMR直播。"
-        },
-        {
-          "term": "チル",
-          "reading": "ちる",
+          "term": "ガチ",
+          "reading": "がち",
           "tag": "日常口語",
-          "meaningZh": "放鬆、Chill",
-          "timestamp": "00:00",
-          "exampleJa": "今日はチルな気分だ。",
-          "exampleZh": "今天心情很放鬆。"
-        },
-        {
-          "term": "運営",
-          "reading": "うんえい",
-          "tag": "VTuber常用語",
-          "meaningZh": "營運團隊",
-          "timestamp": "01:55",
-          "exampleJa": "運営さんに相談してみる。",
-          "exampleZh": "去跟營運團隊商量看看。"
-        },
-        {
-          "term": "渋る",
-          "reading": "しぶる",
-          "tag": "日常口語",
-          "meaningZh": "猶豫、不情願",
-          "timestamp": "00:00",
-          "exampleJa": "参加を渋っている。",
-          "exampleZh": "對參加感到猶豫。"
+          "meaningZh": "認真的、真的",
+          "timestamp": "01:00",
+          "exampleJa": "ガチで言ってる？",
+          "exampleZh": "你是認真的嗎？"
         }
       ],
       "grammarPoints": [
         {
           "pattern": "〜じゃん",
           "connection": "名詞/形容詞/動詞普通形 + じゃん",
-          "nuance": "理所當然的語氣",
-          "explanationZh": "在此處強調「這不是顯而易見嗎」的語氣，用來吐槽狀況。",
-          "exampleJa": "見ればわかるじゃん。",
-          "exampleZh": "看了就知道了吧。"
-        },
-        {
-          "pattern": "〜てば",
-          "connection": "動詞て形 + ば",
-          "nuance": "假設條件",
-          "explanationZh": "用於假設某種情況，在實況中常用來進行情境模擬。",
-          "exampleJa": "もし開かなければ、大丈夫。",
-          "exampleZh": "如果不打開的話，就沒事。"
-        },
-        {
-          "pattern": "〜かな",
-          "connection": "動詞/形容詞普通形 + かな",
-          "nuance": "自言自語或輕微疑問",
-          "explanationZh": "用於表達自己的猶豫或不確定，語氣非常口語化。",
-          "exampleJa": "どうしようかな。",
-          "exampleZh": "該怎麼辦好呢。"
-        }
-      ]
-    },
-    {
-      "id": "clip-20261206-04",
-      "youtubeId": "NmfcsLFl3BU",
-      "titleJa": "好きなアニメの良さを伝えるらむち【 #英リサ #白波らむね #ぶいすぽっ #Apex #切り抜き #shorts 】",
-      "titleZh": "努力傳達喜愛動畫魅力的 Ramuchi",
-      "channelName": "ぶいりおっ!",
-      "publishedHoursAgo": 2,
-      "duration": "01:00",
-      "memberIds": [
-        "hanabusa-lisa",
-        "shiranami-ramune"
-      ],
-      "gameOrTopic": "Apex Legends / 雑談",
-      "contextSummaryZh": "在《Apex Legends》的等待時間中，白波らむね（Ramuchi）試圖向英莉沙分享自己喜歡的動畫魅力。雖然她很努力地說明，但似乎不太能精準傳達給對方，兩人之間那種「雞同鴨講」卻又充滿溫馨感的對話，展現了兩人可愛的互動節奏。",
-      "slangVocab": [
-        {
-          "term": "良さ",
-          "reading": "よさ",
-          "tag": "日常口語",
-          "meaningZh": "優點、魅力之處",
-          "timestamp": "00:00",
-          "exampleJa": "このアニメの良さを伝えたい。",
-          "exampleZh": "我想傳達這部動畫的魅力。"
-        },
-        {
-          "term": "伝わる",
-          "reading": "つたわる",
-          "tag": "日常口語",
-          "meaningZh": "傳達、傳開",
-          "timestamp": "00:10",
-          "exampleJa": "気持ちが伝わるといいな。",
-          "exampleZh": "希望心意能傳達過去。"
-        },
-        {
-          "term": "参加者",
-          "reading": "さんかしゃ",
-          "tag": "遊戲用語",
-          "meaningZh": "參加者（指觀眾參與型直播）",
-          "timestamp": "00:00",
-          "exampleJa": "参加者は誰一人来なかった。",
-          "exampleZh": "參加者一個人都沒來。"
-        },
-        {
-          "term": "脳みそ",
-          "reading": "のうみそ",
-          "tag": "日常口語",
-          "meaningZh": "腦袋",
-          "timestamp": "00:00",
-          "exampleJa": "脳みそが固まる。",
-          "exampleZh": "腦袋僵住了。"
-        },
-        {
-          "term": "クレジット",
-          "reading": "くれじっと",
-          "tag": "VTuber常用語",
-          "meaningZh": "製作人員名單、來源標示",
-          "timestamp": "00:00",
-          "exampleJa": "クレジットを確認してね。",
-          "exampleZh": "請確認來源標示喔。"
-        }
-      ],
-      "grammarPoints": [
-        {
-          "pattern": "〜かもしれない",
-          "connection": "普通形 + かもしれない",
-          "nuance": "表示可能性",
-          "explanationZh": "用於表達「或許」、「可能」，在實況中常用來對自己的表現進行反思。",
-          "exampleJa": "伝わらなかったかもしれない。",
-          "exampleZh": "或許沒能傳達過去吧。"
-        },
-        {
-          "pattern": "〜てば",
-          "connection": "動詞て形 + ば",
-          "nuance": "強調動作的持續或結果",
-          "explanationZh": "在口語中用於強調某個動作的狀態，帶有強烈的個人情緒。",
-          "exampleJa": "説明してばっかりだ。",
-          "exampleZh": "一直在那邊解釋。"
-        },
-        {
-          "pattern": "〜かな",
-          "connection": "普通形 + かな",
-          "nuance": "自我懷疑",
-          "explanationZh": "用於對自己的說明能力感到懷疑，是實況中常見的語氣助詞。",
-          "exampleJa": "うまく言えたかな？",
-          "exampleZh": "我有說清楚嗎？"
-        }
-      ]
-    },
-    {
-      "id": "clip-20261206-05",
-      "youtubeId": "Ij_2zx3vt2s",
-      "titleJa": "【 ２視点】ギミックで声が変化して爆笑するみみたやとのあ、声がディズニのとあるキャラの声に似てる声になる【兎咲ミミ/胡桃のあ/ぶいすぽ切り抜き/コメント付き】",
-      "titleZh": "【雙視點】因機關導致聲音變調而爆笑的咪咪與Noa，聲音變得像迪士尼某角色！",
-      "channelName": "ぶいすぽ推し活 / バタフライ[切り抜き]",
-      "publishedHoursAgo": 2,
-      "duration": "09:25",
-      "memberIds": [
-        "kurumi-noa",
-        "tosaki-mimi"
-      ],
-      "gameOrTopic": "We Were Here Tomorrow",
-      "contextSummaryZh": "在合作遊玩《We Were Here Tomorrow》時，胡桃Noa與兎咲咪咪因為遊戲內的特殊機關導致語音變調。兩人聽到彼此變得像迪士尼角色般的滑稽聲音後，忍不住瘋狂爆笑。隨後咪咪展現了驚人的遊戲天賦，兩人互動充滿了歡樂與吐槽，展現了ぶいすぽ成員間絕佳的默契與可愛的實況氛圍。",
-      "slangVocab": [
-        {
-          "term": "爆笑",
-          "reading": "ばくしょう",
-          "tag": "日常口語",
-          "meaningZh": "爆笑，形容笑得非常厲害",
-          "timestamp": "01:07",
-          "exampleJa": "のあさんの声が面白すぎて爆笑しちゃった！",
-          "exampleZh": "Noa桑的聲音太好笑，我直接爆笑出來！"
-        },
-        {
-          "term": "謎解き",
-          "reading": "なぞとき",
-          "tag": "遊戲用語",
-          "meaningZh": "解謎",
-          "timestamp": "04:49",
-          "exampleJa": "このゲームの謎解き、結構難しいね。",
-          "exampleZh": "這款遊戲的解謎環節還挺難的呢。"
-        },
-        {
-          "term": "交代",
-          "reading": "こうたい",
-          "tag": "日常口語",
-          "meaningZh": "輪替、交換",
-          "timestamp": "04:49",
-          "exampleJa": "次は私がやるから交代しよう！",
-          "exampleZh": "接下來換我玩，我們交換吧！"
-        },
-        {
-          "term": "才能",
-          "reading": "さいのう",
-          "tag": "日常口語",
-          "meaningZh": "才能、天賦",
-          "timestamp": "05:46",
-          "exampleJa": "みみたや、スロットの才能あるよ！",
-          "exampleZh": "咪咪，妳在拉霸機方面很有天賦耶！"
-        },
-        {
-          "term": "切り抜き",
-          "reading": "きりぬき",
-          "tag": "VTuber常用語",
-          "meaningZh": "精華剪輯",
-          "timestamp": "00:00",
-          "exampleJa": "この切り抜き、面白かったから共有するね。",
-          "exampleZh": "這支精華剪輯很有趣，分享給你們。"
-        }
-      ],
-      "grammarPoints": [
-        {
-          "pattern": "〜しちゃう",
-          "connection": "動詞て形 + しまう的口語縮約",
-          "nuance": "表示動作完成，或帶有遺憾、驚訝、無法控制的情緒",
-          "explanationZh": "實況中常用來強調「不小心」或「忍不住」做了某事，聽起來更自然隨性。",
-          "exampleJa": "笑っちゃうよ！",
-          "exampleZh": "忍不住要笑出來了啦！"
+          "nuance": "反問、確認對方同意",
+          "explanationZh": "「〜ではないか」的口語縮寫，常用於強調自己的觀點並尋求共鳴，語氣較為隨意。",
+          "exampleJa": "お金の方がいいじゃん。",
+          "exampleZh": "選錢比較好吧。"
         },
         {
           "pattern": "〜ってば",
-          "connection": "名詞/動詞終止形 + ってば",
-          "nuance": "帶有撒嬌、不耐煩或強調對方注意力的語氣",
-          "explanationZh": "當對方沒聽清楚或反應慢半拍時，用來加強語氣，類似「我說啊...」。",
-          "exampleJa": "もう、聞いてるってば！",
-          "exampleZh": "吼，我說你有在聽嗎！"
+          "connection": "名詞/動詞引用 + ってば",
+          "nuance": "強調、帶點不耐煩",
+          "explanationZh": "用於重複自己說過的話或強調某個重點，帶有一種「我都說了...」的語氣。",
+          "exampleJa": "だからお金ってば！",
+          "exampleZh": "我都說了是錢啦！"
         },
-        {
-          "pattern": "〜じゃん",
-          "connection": "名詞/形容詞/動詞 + じゃん",
-          "nuance": "表示確認、反問或尋求共鳴",
-          "explanationZh": "相當於「不是嗎？」，是實況中最常見的語尾，用來拉近與觀眾或夥伴的距離。",
-          "exampleJa": "これ、面白いじゃん！",
-          "exampleZh": "這個不是很有趣嗎！"
-        }
-      ]
-    },
-    {
-      "id": "clip-20261206-06",
-      "youtubeId": "Ta4ATgG88o8",
-      "titleJa": "先輩のあだ名を使い回したり着火したりと、自由すぎる千燈さんw【千燈ゆうひ/切り抜き/ぶいすぽ】",
-      "titleZh": "隨意使用前輩綽號還點火，太過自由奔放的千燈優日w",
-      "channelName": "近所の切り抜き屋",
-      "publishedHoursAgo": 7,
-      "duration": "01:27",
-      "memberIds": [
-        "sendo-yuuhi"
-      ],
-      "gameOrTopic": "LoL",
-      "contextSummaryZh": "千燈優日在遊玩《英雄聯盟》的實況中，展現了極度自由的性格。她不僅隨意使用前輩們的綽號，甚至在遊戲中做出各種搞怪行為，讓觀眾與同伴哭笑不得。影片捕捉了她那種不受拘束、想到什麼就做什麼的天然呆與調皮特質，充分體現了她獨特的實況魅力。",
-      "slangVocab": [
-        {
-          "term": "あだ名",
-          "reading": "あだな",
-          "tag": "日常口語",
-          "meaningZh": "綽號、暱稱",
-          "timestamp": "00:00",
-          "exampleJa": "先輩のあだ名を勝手に作っちゃった。",
-          "exampleZh": "我不小心擅自幫前輩取了綽號。"
-        },
-        {
-          "term": "自由すぎる",
-          "reading": "じゆうすぎる",
-          "tag": "日常口語",
-          "meaningZh": "太過自由、隨心所欲",
-          "timestamp": "00:00",
-          "exampleJa": "千燈さんは本当に自由すぎるよね。",
-          "exampleZh": "千燈桑真的太自由奔放了呢。"
-        },
-        {
-          "term": "使い回す",
-          "reading": "つかいまわす",
-          "tag": "日常口語",
-          "meaningZh": "重複使用、輪流使用",
-          "timestamp": "00:00",
-          "exampleJa": "そのあだ名、使い回さないでよ！",
-          "exampleZh": "不要一直重複用那個綽號啦！"
-        },
-        {
-          "term": "着火",
-          "reading": "ちゃっか",
-          "tag": "遊戲用語",
-          "meaningZh": "點火、引燃（遊戲中指挑起事端或造成混亂）",
-          "timestamp": "00:00",
-          "exampleJa": "また変なところで着火したね。",
-          "exampleZh": "又在奇怪的地方點火（搞事）了呢。"
-        },
-        {
-          "term": "配信",
-          "reading": "はいしん",
-          "tag": "VTuber常用語",
-          "meaningZh": "直播",
-          "timestamp": "00:00",
-          "exampleJa": "今日の配信、すごく楽しかった！",
-          "exampleZh": "今天的直播超級開心！"
-        }
-      ],
-      "grammarPoints": [
-        {
-          "pattern": "〜たり〜たり",
-          "connection": "動詞過去式 + たり",
-          "nuance": "列舉動作，暗示還有其他類似行為",
-          "explanationZh": "用來描述實況中一連串的搞怪行為，聽起來動作感很強。",
-          "exampleJa": "あだ名を使ったり、着火したりして大変だった。",
-          "exampleZh": "又是用綽號又是點火，真是搞得一團亂。"
-        },
-        {
-          "pattern": "〜って",
-          "connection": "引用句 + って",
-          "nuance": "口語中的「と」，用來轉述或強調內容",
-          "explanationZh": "實況中非常頻繁，用來簡化引述，聽起來更口語化。",
-          "exampleJa": "先輩がダメだって言ってたよ。",
-          "exampleZh": "前輩說那樣不行喔。"
-        },
-        {
-          "pattern": "〜だよね",
-          "connection": "名詞/形容詞/動詞 + だよね",
-          "nuance": "尋求對方同意，語氣柔和",
-          "explanationZh": "用來確認觀眾是否也有同感，是實況主與觀眾互動的必備語法。",
-          "exampleJa": "これ、面白いだよね？",
-          "exampleZh": "這個很有趣對吧？"
-        }
-      ]
-    },
-    {
-      "id": "clip-20261206-07",
-      "youtubeId": "102RQ5hgD_g",
-      "titleJa": "【スト6】ヴァイパーで中足の時だけJP意識でやろうとしたらそれぞれの派閥の稲葉とりゅうせいからとがめられるれんくん【如月れん/ぶいすぽ切り抜き】",
-      "titleZh": "【快打6】如月蓮想在用Viper時意識JP卻被稻葉與龍聖吐槽",
-      "channelName": "シフォンのぶいすぽ更新ch",
-      "publishedHoursAgo": 7,
-      "duration": "19:57",
-      "memberIds": [
-        "kisaragi-ren"
-      ],
-      "gameOrTopic": "Street Fighter 6",
-      "contextSummaryZh": "如月蓮在《快打6》實況中，試圖在操作Viper時加入對JP的意識，結果被同為格鬥遊戲派系的稻葉與龍聖吐槽。影片中充滿了格鬥遊戲玩家間的術語交流與情緒起伏，蓮君對於自己情緒被看穿感到困惑，與前輩們的互動既專業又充滿笑點，展現了格鬥遊戲社群的獨特氛圍。",
-      "slangVocab": [
-        {
-          "term": "中足",
-          "reading": "ちゅうあし",
-          "tag": "格鬥遊戲術語",
-          "meaningZh": "中足（蹲中踢），格鬥遊戲中常用的牽制技",
-          "timestamp": "13:30",
-          "exampleJa": "中足からコンボにいけるかな？",
-          "exampleZh": "從中足可以接連段嗎？"
-        },
-        {
-          "term": "意識",
-          "reading": "いしき",
-          "tag": "格鬥遊戲術語",
-          "meaningZh": "意識（指對對手招式或角色的警戒與預判）",
-          "timestamp": "00:00",
-          "exampleJa": "JPの動きを意識して立ち回る。",
-          "exampleZh": "意識著JP的動作來進行牽制。"
-        },
-        {
-          "term": "ツボる",
-          "reading": "つぼる",
-          "tag": "網路略語",
-          "meaningZh": "戳中笑點",
-          "timestamp": "01:02",
-          "exampleJa": "今のコメント、完全にツボったわ。",
-          "exampleZh": "剛剛那則留言完全戳中我的笑點了。"
-        },
-        {
-          "term": "情緒",
-          "reading": "じょうちょ",
-          "tag": "日常口語",
-          "meaningZh": "情緒（VTuber圈常用來形容某人的反應或狀態難以捉摸）",
-          "timestamp": "02:38",
-          "exampleJa": "れんくんの情緒が分からないよ。",
-          "exampleZh": "蓮君的情緒（反應）真的讓人搞不懂耶。"
-        },
-        {
-          "term": "派閥",
-          "reading": "はばつ",
-          "tag": "日常口語",
-          "meaningZh": "派系",
-          "timestamp": "13:30",
-          "exampleJa": "格ゲーの派閥争いは激しいね。",
-          "exampleZh": "格鬥遊戲的派系之爭很激烈呢。"
-        }
-      ],
-      "grammarPoints": [
         {
           "pattern": "〜かなって",
-          "connection": "動詞/形容詞 + かな + って",
-          "nuance": "表示「我在想是不是...」",
-          "explanationZh": "用來表達自己的想法或推測，語氣比較委婉，常用於實況中解釋自己的操作意圖。",
-          "exampleJa": "勝てるかなって思ったんだけど。",
-          "exampleZh": "我原本在想說是不是能贏的說。"
+          "connection": "動詞/形容詞普通形 + かなって",
+          "nuance": "委婉表達想法",
+          "explanationZh": "「〜かなと思って」的縮略，常用於說出自己的猜測或想法，語氣較為軟性。",
+          "exampleJa": "お金がいいかなって。",
+          "exampleZh": "我想說選錢比較好啦。"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261207-06",
+      "youtubeId": "9jygEV8VSeI",
+      "titleJa": "スト6奮闘記その3「やばい。マスター来た」銀城サイネがマスター到達、八雲べにはゴールドに【ぶいすぽっ！切り抜き】",
+      "titleZh": "快打旋風6奮鬥記：銀城サイネ晉升大師，八雲べに奮戰黃金段位",
+      "channelName": "ぶいすぽ十人十色【切り抜き】",
+      "publishedHoursAgo": 17,
+      "duration": "13:52",
+      "memberIds": [
+        "yakumo-beni",
+        "ginjou-saine"
+      ],
+      "gameOrTopic": "Street Fighter 6",
+      "contextSummaryZh": "這段精華記錄了ぶいすぽ成員們在《快打旋風6》中的排位賽挑戰。銀城サイネ展現了驚人的進步，在短短五個月內成功衝上大師段位；而八雲べに則在對空防禦與排位賽中不斷磨練，雖然過程充滿挫折與情緒起伏，但成員們互相激勵的氛圍非常熱血。",
+      "slangVocab": [
+        {
+          "term": "ランクマ",
+          "reading": "らんくま",
+          "tag": "遊戲用語",
+          "meaningZh": "排位賽 (Rank Match)",
+          "timestamp": "00:20",
+          "exampleJa": "ランクマ潜るぞ！",
+          "exampleZh": "要去打排位賽了！"
+        },
+        {
+          "term": "対空",
+          "reading": "たいくう",
+          "tag": "格鬥遊戲術語",
+          "meaningZh": "對空攻擊（攔截跳躍攻擊）",
+          "timestamp": "00:10",
+          "exampleJa": "対空が出ない！",
+          "exampleZh": "對空沒按出來！"
+        },
+        {
+          "term": "ダイヤ",
+          "reading": "だいや",
+          "tag": "遊戲用語",
+          "meaningZh": "鑽石段位",
+          "timestamp": "01:50",
+          "exampleJa": "やっとダイヤ帯に来た。",
+          "exampleZh": "終於來到鑽石區間了。"
+        },
+        {
+          "term": "マスター",
+          "reading": "ますたー",
+          "tag": "遊戲用語",
+          "meaningZh": "大師段位",
+          "timestamp": "02:10",
+          "exampleJa": "マスター到達おめでとう！",
+          "exampleZh": "恭喜到達大師段位！"
+        },
+        {
+          "term": "萎える",
+          "reading": "なえる",
+          "tag": "日常口語",
+          "meaningZh": "感到洩氣、沒勁",
+          "timestamp": "03:45",
+          "exampleJa": "負けすぎて萎えるわ。",
+          "exampleZh": "輸太多了，好洩氣喔。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜ちゃう",
+          "connection": "動詞て形 + ちゃう",
+          "nuance": "遺憾、動作完成",
+          "explanationZh": "「〜てしまう」的口語縮寫，表示不小心做了某事或動作已經結束，帶有情緒色彩。",
+          "exampleJa": "負けちゃった。",
+          "exampleZh": "輸掉了啦。"
         },
         {
           "pattern": "〜んだけど",
-          "connection": "句尾 + んだけど",
-          "nuance": "鋪陳背景或表示轉折，語氣較軟",
-          "explanationZh": "在實況中常用來引出後續的吐槽或解釋，聽起來比較不那麼強硬。",
-          "exampleJa": "練習してるんだけど、難しいね。",
-          "exampleZh": "雖然我有在練習，但真的很難呢。"
+          "connection": "動詞/形容詞普通形 + んだけど",
+          "nuance": "鋪陳背景、尋求建議",
+          "explanationZh": "在句尾加上「んだけど」來引出話題，通常後面會接續自己的困擾或請求。",
+          "exampleJa": "対空が出ないんだけど、どうすればいい？",
+          "exampleZh": "對空按不出來，該怎麼辦才好？"
         },
         {
-          "pattern": "〜てか",
-          "connection": "句首/連接詞",
-          "nuance": "「話說」、「或者說」，用來轉換話題或修正說法",
-          "explanationZh": "實況中非常高頻的連接詞，用來切換話題或補充說明。",
-          "exampleJa": "てか、さっきの動き見た？",
-          "exampleZh": "話說，你有看到剛剛那個動作嗎？"
+          "pattern": "〜ってば",
+          "connection": "名詞/動詞引用 + ってば",
+          "nuance": "強調、帶點不耐煩",
+          "explanationZh": "用於重複自己說過的話或強調某個重點，帶有一種「我都說了...」的語氣。",
+          "exampleJa": "対空のベニってば！",
+          "exampleZh": "我可是對空之べに啊！"
         }
       ]
     },
     {
-      "id": "clip-20261206-08",
-      "youtubeId": "2MumdasJbBE",
-      "titleJa": "包み隠さずハッキリと言うバーチャルゴリラに爆笑するひなーのw【橘ひなの/切り抜き/ぶいすぽ】",
-      "titleZh": "對毫不隱瞞、有話直說的虛擬大猩猩爆笑的雛乃w",
-      "channelName": "近所の切り抜き屋",
-      "publishedHoursAgo": 9,
-      "duration": "01:12",
+      "id": "clip-20261207-07",
+      "youtubeId": "fFyX7lPSUAA",
+      "titleJa": "【スト６】初大会初優勝の感想と今後を語るべに【八雲べに/如月れん/キズナアイ/ぶいすぽ/切り抜き】",
+      "titleZh": "八雲べに談初次大賽奪冠的感想與未來展望",
+      "channelName": "eすぽっ【VTuber_SF6切り抜き】",
+      "publishedHoursAgo": 20,
+      "duration": "09:12",
       "memberIds": [
-        "tachibana-hinano"
+        "kisaragi-ren",
+        "yakumo-beni"
       ],
-      "gameOrTopic": "Apex Legends",
-      "contextSummaryZh": "橘雛乃與虛擬大猩猩（バーチャルゴリラ）以及rpr進行《Apex Legends》連線。虛擬大猩猩那種直率、毫不修飾的發言風格，讓雛乃笑得停不下來。影片呈現了三人之間輕鬆愉快的互動，特別是雛乃被大猩猩的直白言論逗得大笑的模樣，展現了跨界合作的獨特化學反應。",
+      "gameOrTopic": "Street Fighter 6",
+      "contextSummaryZh": "在《快打旋風6》的社群大賽中，八雲べに展現了驚人的實力並成功奪冠。這段影片中，她與如月れん回顧了比賽過程中的心路歷程，分享了從緊張到獲勝的真實感受，並談論了未來在格鬥遊戲領域的目標與挑戰，展現了她對遊戲的熱情與競技精神。",
       "slangVocab": [
         {
-          "term": "包み隠さず",
-          "reading": "つつみかくさず",
+          "term": "優勝",
+          "reading": "ゆうしょう",
+          "tag": "遊戲用語",
+          "meaningZh": "奪冠",
+          "timestamp": "00:30",
+          "exampleJa": "初大会で優勝できた！",
+          "exampleZh": "第一次參加大賽就奪冠了！"
+        },
+        {
+          "term": "格ゲー",
+          "reading": "かくげー",
+          "tag": "格鬥遊戲術語",
+          "meaningZh": "格鬥遊戲",
+          "timestamp": "01:15",
+          "exampleJa": "格ゲーは奥が深いね。",
+          "exampleZh": "格鬥遊戲真的很深奧呢。"
+        },
+        {
+          "term": "神プレイ",
+          "reading": "かみぷれい",
+          "tag": "遊戲用語",
+          "meaningZh": "神操作",
+          "timestamp": "02:00",
+          "exampleJa": "今の神プレイだった！",
+          "exampleZh": "剛才那是神操作！"
+        },
+        {
+          "term": "緊張する",
+          "reading": "きんちょうする",
           "tag": "日常口語",
-          "meaningZh": "毫不隱瞞、直言不諱",
-          "timestamp": "00:00",
-          "exampleJa": "包み隠さず全部言っちゃうね。",
-          "exampleZh": "我會毫不隱瞞地全部說出來喔。"
+          "meaningZh": "緊張",
+          "timestamp": "00:45",
+          "exampleJa": "大会は緊張するよ。",
+          "exampleZh": "比賽會很緊張喔。"
         },
         {
-          "term": "ハッキリ",
-          "reading": "はっきり",
-          "tag": "擬態詞",
-          "meaningZh": "明確地、清楚地",
-          "timestamp": "00:00",
-          "exampleJa": "ハッキリ言ってくれて助かるよ。",
-          "exampleZh": "你直說出來幫了我大忙呢。"
-        },
-        {
-          "term": "爆笑",
-          "reading": "ばくしょう",
+          "term": "最高",
+          "reading": "さいこう",
           "tag": "日常口語",
-          "meaningZh": "爆笑",
-          "timestamp": "00:00",
-          "exampleJa": "ひなーのが爆笑してるの可愛い。",
-          "exampleZh": "雛乃爆笑的樣子好可愛。"
-        },
-        {
-          "term": "久々",
-          "reading": "ひさびさ",
-          "tag": "日常口語",
-          "meaningZh": "久違",
-          "timestamp": "00:00",
-          "exampleJa": "久々にこのメンバーで遊ぶね。",
-          "exampleZh": "這組成員久違地聚在一起玩呢。"
-        },
-        {
-          "term": "コラボ",
-          "reading": "コラボ",
-          "tag": "VTuber常用語",
-          "meaningZh": "合作、連線",
-          "timestamp": "00:00",
-          "exampleJa": "今日のコラボ、最高だった！",
-          "exampleZh": "今天的合作直播太棒了！"
+          "meaningZh": "最棒",
+          "timestamp": "02:30",
+          "exampleJa": "最高の気分だ！",
+          "exampleZh": "心情真是太棒了！"
         }
       ],
       "grammarPoints": [
         {
-          "pattern": "〜てば",
-          "connection": "動詞て形 + ば",
-          "nuance": "強調動作的持續或結果",
-          "explanationZh": "在口語中常帶有「真是的」這種無奈又好笑的語氣，適合用在被對方的發言逗笑時。",
-          "exampleJa": "もう、笑わせてばっかり！",
-          "exampleZh": "真是的，一直把我逗笑！"
+          "pattern": "〜てか",
+          "connection": "句子 + てか",
+          "nuance": "轉換話題、修正說法",
+          "explanationZh": "「というか」的口語縮寫，用於補充說明或轉換話題，在實況中非常頻繁出現。",
+          "exampleJa": "優勝したよ。てか、まだ信じられない。",
+          "exampleZh": "奪冠了喔。話說，我到現在還不敢相信。"
+        },
+        {
+          "pattern": "〜かなって",
+          "connection": "動詞/形容詞普通形 + かなって",
+          "nuance": "委婉表達想法",
+          "explanationZh": "「〜かなと思って」的縮略，常用於說出自己的猜測或想法，語氣較為軟性。",
+          "exampleJa": "もっと強くなりたいかなって。",
+          "exampleZh": "我想說我還想變得更強。"
+        },
+        {
+          "pattern": "〜じゃん",
+          "connection": "名詞/形容詞/動詞普通形 + じゃん",
+          "nuance": "反問、確認對方同意",
+          "explanationZh": "「〜ではないか」的口語縮寫，常用於強調自己的觀點並尋求共鳴，語氣較為隨意。",
+          "exampleJa": "すごいじゃん！",
+          "exampleZh": "太厲害了吧！"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261207-08",
+      "youtubeId": "hryWYgab_wQ",
+      "titleJa": "【スト6】100万賭けてカゲツと魂の1v2をするらむちとのせさん【一ノ瀬うるは/白波らむね/叢雲カゲツ/ぶいすぽ/切り抜き】",
+      "titleZh": "一ノ瀬うる和白波らむね，賭上百萬的靈魂 1v2 對決",
+      "channelName": "ぶいすぽ暮らし",
+      "publishedHoursAgo": 8,
+      "duration": "10:27",
+      "memberIds": [
+        "ichinose-uruha",
+        "shiranami-ramune"
+      ],
+      "gameOrTopic": "Street Fighter 6",
+      "contextSummaryZh": "這是一場充滿火藥味與娛樂效果的對決，一ノ瀬うるは與白波らむね在《快打旋風6》中與叢雲カゲツ進行了一場賭上百萬（遊戲內貨幣或賭注）的 1v2 挑戰。兩人展現了絕佳的默契與搞笑互動，讓整場對決充滿了歡笑與緊張感，是ぶいすぽ成員間互動的經典場面。",
+      "slangVocab": [
+        {
+          "term": "魂の",
+          "reading": "たましいの",
+          "tag": "遊戲用語",
+          "meaningZh": "靈魂的（形容拼盡全力、賭上一切）",
+          "timestamp": "00:10",
+          "exampleJa": "魂の1v2を見せる！",
+          "exampleZh": "讓你們看看靈魂的 1v2！"
+        },
+        {
+          "term": "賭ける",
+          "reading": "かける",
+          "tag": "日常口語",
+          "meaningZh": "賭注、下注",
+          "timestamp": "00:20",
+          "exampleJa": "100万賭けようぜ。",
+          "exampleZh": "來賭個 100 萬吧。"
+        },
+        {
+          "term": "煽り",
+          "reading": "あおり",
+          "tag": "遊戲用語",
+          "meaningZh": "挑釁",
+          "timestamp": "01:30",
+          "exampleJa": "煽り合いが面白い。",
+          "exampleZh": "互相挑釁很有趣。"
+        },
+        {
+          "term": "連携",
+          "reading": "れんけい",
+          "tag": "遊戲用語",
+          "meaningZh": "配合、聯動",
+          "timestamp": "02:00",
+          "exampleJa": "連携が完璧だ。",
+          "exampleZh": "配合得太完美了。"
+        },
+        {
+          "term": "詰む",
+          "reading": "つむ",
+          "tag": "遊戲用語",
+          "meaningZh": "死局、沒救了",
+          "timestamp": "02:45",
+          "exampleJa": "これ詰んだわ。",
+          "exampleZh": "這下死局了。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜じゃん",
+          "connection": "名詞/形容詞/動詞普通形 + じゃん",
+          "nuance": "反問、確認對方同意",
+          "explanationZh": "「〜ではないか」的口語縮寫，常用於強調自己的觀點並尋求共鳴，語氣較為隨意。",
+          "exampleJa": "勝てるじゃん！",
+          "exampleZh": "這不是贏定了吧！"
         },
         {
           "pattern": "〜ちゃう",
           "connection": "動詞て形 + ちゃう",
-          "nuance": "表示「不小心」或「徹底完成」",
-          "explanationZh": "實況主常用來表達情緒的宣洩，例如「不小心笑出來」、「不小心說溜嘴」。",
-          "exampleJa": "面白すぎて笑っちゃう。",
-          "exampleZh": "太好笑，忍不住笑出來了。"
+          "nuance": "遺憾、動作完成",
+          "explanationZh": "「〜てしまう」的口語縮寫，表示不小心做了某事或動作已經結束，帶有情緒色彩。",
+          "exampleJa": "負けちゃうよ！",
+          "exampleZh": "會輸掉的喔！"
         },
         {
-          "pattern": "〜って",
-          "connection": "句尾 + って",
-          "nuance": "強調語氣，類似「我說啊...」",
-          "explanationZh": "在對話中用來強調自己的觀點，或是引用對方的發言，非常口語且生動。",
-          "exampleJa": "面白いって言ってるじゃん！",
-          "exampleZh": "我不是說了很有趣嗎！"
+          "pattern": "〜んだけど",
+          "connection": "動詞/形容詞普通形 + んだけど",
+          "nuance": "鋪陳背景、尋求建議",
+          "explanationZh": "在句尾加上「んだけど」來引出話題，通常後面會接續自己的困擾或請求。",
+          "exampleJa": "100万賭けてるんだけど、勝てるかな？",
+          "exampleZh": "我賭了 100 萬，不知道贏不贏得了？"
         }
       ]
     }
