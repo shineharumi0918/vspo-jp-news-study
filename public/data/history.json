@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-07T01:50:10.990Z",
+  "updatedAt": "2026-12-08T01:49:45.883Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-08",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261207de88024",
+        "https://news.web.nhk/newsweb/na/nd-20261208de88127",
+        "https://news.web.nhk/newsweb/na/nd-20261207de88005",
+        "https://news.web.nhk/newsweb/na/nd-20261208de88072"
+      ],
+      "newsTitles": [
+        "70歳以上窓口負担 3割負担対象拡大の方向 所得基準など焦点に",
+        "10月経常収支 1兆9034億円の黒字 黒字額は前年同月比で縮小",
+        "10月の実質賃金 前年同月比0.9％増 10か月連続のプラス",
+        "「急に具合が悪くなる」 「ゴジラ-0.0」 米GG賞 候補作に"
+      ],
+      "videoIds": [
+        "APOgaXKZD0Q",
+        "20tYkmrxt0k",
+        "9jAYA6sRCuM",
+        "G7SITfiqet4",
+        "KSIQwLdJoAM",
+        "eyJhi-SjDAY",
+        "A03IKa7b0PU",
+        "QV4IPvMcHHU"
+      ]
+    },
     {
       "date": "2026-12-07",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "M6FCoVCV2cA",
         "girWUgOQaoI",
         "GJnnzEgWJrk"
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261201de84118",
-        "https://news.web.nhk/newsweb/na/nd-20261201de84117",
-        "https://news.web.nhk/newsweb/na/nd-20261201de84089",
-        "https://news.web.nhk/newsweb/na/nd-20261201de84009"
-      ],
-      "newsTitles": [
-        "ICC締約国会議に中曽根外務副大臣派遣へ 日本政府",
-        "アンソロピックのCEO 次世代AIの開発ペース遅らせる考え",
-        "完全失業率 10月は2.4％で横ばい 総務省",
-        "10月の有効求人倍率1.19倍 前月と同水準"
-      ],
-      "videoIds": [
-        "v2UAm2SIZ1M",
-        "FYixffGIqpc",
-        "WvaoNQ0G2mY",
-        "fv3-APcdUd8",
-        "jT5hJD4b0to",
-        "d8mQcDDv9nU",
-        "R4ZaAcNaSDg",
-        "PLslvUIEloc"
       ]
     }
   ]
