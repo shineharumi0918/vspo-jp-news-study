@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-08T01:49:45.883Z",
+  "updatedAt": "2026-12-09T01:50:34.729Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-09",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261208de88698",
+        "https://news.web.nhk/newsweb/na/nd-20261209de88704",
+        "https://news.web.nhk/newsweb/na/nd-20261209de88760",
+        "https://news.web.nhk/newsweb/na/nd-20261209de88750"
+      ],
+      "newsTitles": [
+        "防衛費の財源 当面は増税せず見通しつける案 政府検討",
+        "EVやHVで使用の電池 国内リサイクル体制を2035年までに構築へ",
+        "広島 安佐南区 「拳銃で撃たれた」と通報 2人けが",
+        "日刊スポーツに不正アクセスか 各紙でテレビ欄などに影響"
+      ],
+      "videoIds": [
+        "lHntGC5dcws",
+        "-0V3IjKnCI8",
+        "bZbGmA_4lHE",
+        "Ff_9clZRh-I",
+        "OUHJg2gBCu0",
+        "5S7zOXgkAHA",
+        "xShzHneRLFc",
+        "Vmd67FWVEnU"
+      ]
+    },
     {
       "date": "2026-12-08",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "eY813pRYzL0",
         "vX-PS01X2BQ",
         "99iIcCh4BEA"
-      ]
-    },
-    {
-      "date": "2026-12-02",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261202de84738",
-        "https://news.web.nhk/newsweb/na/nd-20261202de84790",
-        "https://news.web.nhk/newsweb/na/nd-20261202de84810",
-        "https://news.web.nhk/newsweb/na/nd-20261202de84768"
-      ],
-      "newsTitles": [
-        "防衛費 関連経費あわせて2031年度GDP比3％程度に 調整続く",
-        "円安進行 アメリカ利上げ観測で 協調介入の7月31日以来の水準",
-        "電磁的記録提供命令めぐる令状請求で違法の初判断",
-        "大阪 堺 2階建て集合住宅が全焼する火事 2人死亡 3人けが"
-      ],
-      "videoIds": [
-        "uTzPsgx7aGo",
-        "JgOG-9X1HGA",
-        "IT1FL2qOQfw",
-        "7Bk_QjMCCtc",
-        "dIJ0GxUatoo",
-        "M6FCoVCV2cA",
-        "girWUgOQaoI",
-        "GJnnzEgWJrk"
       ]
     }
   ]
