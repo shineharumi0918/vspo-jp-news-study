@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-09T01:50:34.729Z",
+  "updatedAt": "2026-12-10T02:16:43.397Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-10",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261210de89377",
+        "https://news.web.nhk/newsweb/na/nd-20261210de89367",
+        "https://news.web.nhk/newsweb/na/nd-20261210de89334",
+        "https://news.web.nhk/newsweb/na/nd-20261210de89332"
+      ],
+      "newsTitles": [
+        "国家公務員の冬のボーナス 平均78万円で5年連続増加",
+        "ホンダ 新社長に49歳で技術者の四竈真人氏の昇格を発表",
+        "広島 歯科医院で院長と患者死亡 患者は治療方針に不満か",
+        "“私的訓練”自衛官死亡 各地の駐屯地から隊員参加 実態を捜査"
+      ],
+      "videoIds": [
+        "kiBBJYyr4I0",
+        "7CqibNtH__Y",
+        "-KOVzF0-IIM",
+        "mUVSLF89zj4",
+        "F62KNSTinaE",
+        "Vmdv4UMg2Eg",
+        "r8S0-IE8ZeE",
+        "RWqkKtw7xj0"
+      ]
+    },
     {
       "date": "2026-12-09",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "cIW1sYNftkI",
         "i9Xhk-VXvlU",
         "OaCBIN8uk4A"
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261203de85396",
-        "https://news.web.nhk/newsweb/na/nd-20261203de85393",
-        "https://news.web.nhk/newsweb/na/nd-20261203de85505",
-        "https://news.web.nhk/newsweb/na/nd-20261203de85463"
-      ],
-      "newsTitles": [
-        "ICC 日本として支持の姿勢強調 締約国会議で中曽根外務副大臣",
-        "円相場 一時1ドル＝161円台半ば 市場介入への警戒感も高まる",
-        "前橋 市街地出没のクマ捕獲へ 水路の出口にわなの設置作業",
-        "千葉 柏 夫婦殺人・放火事件 きょう判決 求刑は死刑"
-      ],
-      "videoIds": [
-        "3ObnnTancyg",
-        "e7aykuY09ig",
-        "q5Nlo_0u1pI",
-        "zllSxOBhqbM",
-        "nHWnuF_vRwQ",
-        "eY813pRYzL0",
-        "vX-PS01X2BQ",
-        "99iIcCh4BEA"
       ]
     }
   ]
