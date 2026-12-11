@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-10T02:16:43.397Z",
+  "updatedAt": "2026-12-11T02:12:22.922Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-11",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261211de89909",
+        "https://news.web.nhk/newsweb/na/nd-20261211de89948",
+        "https://news.web.nhk/newsweb/na/nd-20261211de89960",
+        "https://news.web.nhk/newsweb/na/nd-20261211de89953"
+      ],
+      "newsTitles": [
+        "自民と維新「賃上げ促進税制」について隔たりも 調整活発に",
+        "サントリー システム障害はサイバー攻撃 きょうは出荷できず",
+        "宮城 山中で女性2人遺体 身元不明の1人は静岡県の大学生と判明",
+        "コカイン密輸疑い ペルー国籍容疑者逮捕 7億8000万円相当押収"
+      ],
+      "videoIds": [
+        "Tk9l6T_YWYY",
+        "9tq6RhxuOjE",
+        "1JI_i2_Txlk",
+        "PO8SCFriMRU",
+        "pryNqv2NFVA",
+        "vIrzK5ozx8s",
+        "Vz8-bwRv2BU",
+        "VsqJuVbNWdU"
+      ]
+    },
     {
       "date": "2026-12-10",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "tWKIzZYUvuE",
         "lBLoPThLm0U",
         "VOHrMMWttdg"
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261204de86086",
-        "https://news.web.nhk/newsweb/na/nd-20261204de86031",
-        "https://news.web.nhk/newsweb/na/nd-20261204de86117",
-        "https://news.web.nhk/newsweb/na/nd-20261204de86081"
-      ],
-      "newsTitles": [
-        "政府 基金ガバナンス強化で方向性決定 “長期滞留資金は返納”",
-        "エヌビディア フアンCEO 中国へ半導体う回輸出の可能性認める",
-        "経営破綻おそれの私立大学 学生募集停止の勧告制度導入へ",
-        "秋篠宮ご夫妻 タイ王太后の葬儀参列へ"
-      ],
-      "videoIds": [
-        "TF-0Q-KvtNY",
-        "CN5MjX2Hmzs",
-        "EvyyiUwiVb0",
-        "DtNQ5yvax6A",
-        "KCD7TZn9g7o",
-        "cIW1sYNftkI",
-        "i9Xhk-VXvlU",
-        "OaCBIN8uk4A"
       ]
     }
   ]
