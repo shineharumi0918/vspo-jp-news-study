@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-11T02:12:22.922Z",
+  "updatedAt": "2026-12-12T02:09:35.881Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-12",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261212de90493",
+        "https://news.web.nhk/newsweb/na/nd-20261212de90513",
+        "https://news.web.nhk/newsweb/na/nd-20261212de90501",
+        "https://news.web.nhk/newsweb/na/nd-20261211de90483"
+      ],
+      "newsTitles": [
+        "防衛費5年間で66.3兆円 3文書改定に向け検討急ぐ 政府与党",
+        "WTI原油先物1バレル75ドル台 約4か月ぶり水準に下落",
+        "北海道新聞記者の勾留期限延長に国際報道団体などが抗議",
+        "楽天証券 情報漏えい 管理体制不備で経営陣の責任も焦点に"
+      ],
+      "videoIds": [
+        "6_XIcwnnKWQ",
+        "QD5GZPYj8xs",
+        "T7ouHV3MHhI",
+        "4lL_e7Pfpoo",
+        "QN1zMVn9WFY",
+        "15kZ7C5EQDQ",
+        "Too1eNLH9iA",
+        "lpogI_1cECo"
+      ]
+    },
     {
       "date": "2026-12-11",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "Ta4ATgG88o8",
         "102RQ5hgD_g",
         "2MumdasJbBE"
-      ]
-    },
-    {
-      "date": "2026-12-05",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261204de86639",
-        "https://news.web.nhk/newsweb/na/nd-20261205de86664",
-        "https://news.web.nhk/newsweb/na/nd-20261205de86658",
-        "https://news.web.nhk/newsweb/na/nd-20261205de86667"
-      ],
-      "newsTitles": [
-        "福岡県議会 海外活動経費の水増し 少なくとも4年前から",
-        "ナスダック株価指数 2％超下落 AI関連銘柄に売り注文広がる",
-        "核兵器禁止条約再検討会議 「実効性を強化」の政治宣言で閉幕",
-        "アメリカ 特殊詐欺の年間被害額3兆円に 日本などと連携強化を"
-      ],
-      "videoIds": [
-        "_P6X7becR5c",
-        "RMJUiUrsvr4",
-        "gKNQRjfMX9Q",
-        "0qTQGmmW9Yk",
-        "w6H_JKnGks8",
-        "tWKIzZYUvuE",
-        "lBLoPThLm0U",
-        "VOHrMMWttdg"
       ]
     }
   ]
