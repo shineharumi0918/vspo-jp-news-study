@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-12T02:09:35.881Z",
+  "updatedAt": "2026-12-13T02:13:18.204Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-13",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261212de90688",
+        "https://news.web.nhk/newsweb/na/nd-20261213de90770",
+        "https://news.web.nhk/newsweb/na/nd-20261213de90766",
+        "https://news.web.nhk/newsweb/na/nd-20261213de90761"
+      ],
+      "newsTitles": [
+        "高市首相 EU委員長と会談へ“EV優遇措置念頭に協議開始調整”",
+        "全日空 会員向けサービス不正アクセスで停止 情報流出は調査中",
+        "富山 砺波 車に3人はねられ2人意識不明",
+        "兵庫 佐用町 養鶏場で火事 ひな約2万羽焼ける"
+      ],
+      "videoIds": [
+        "0wx_o2IhCa8",
+        "M4YDhXw4Ny0",
+        "JFV6hp1R6NI",
+        "uOvYTYCO_74",
+        "9gmQXNBwE1s",
+        "ji5N3RHGcLY",
+        "nCBuH3oVBh0",
+        "xx0dd5fW9Mk"
+      ]
+    },
     {
       "date": "2026-12-12",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "9jygEV8VSeI",
         "fFyX7lPSUAA",
         "hryWYgab_wQ"
-      ]
-    },
-    {
-      "date": "2026-12-06",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261205de86868",
-        "https://news.web.nhk/newsweb/na/nd-20261206de86910",
-        "https://news.web.nhk/newsweb/na/nd-20261206de86942",
-        "https://news.web.nhk/newsweb/na/nd-20261205de86898"
-      ],
-      "newsTitles": [
-        "福岡 県議会「スポーツ議連」が補助金を飲食費などに充当",
-        "フアンCEO 疑惑の女性と一緒の部屋にパソコン放置 議事録公開",
-        "前橋 クマが地下水路から逃げ出す 周辺で相次ぎ2人襲われけが",
-        "子どもの救急現場 居合わせた人が人工呼吸行う割合 大幅に減少"
-      ],
-      "videoIds": [
-        "K9t4biKkDbg",
-        "jG0-Rn8Ol3Q",
-        "PYY_aaol32A",
-        "NmfcsLFl3BU",
-        "Ij_2zx3vt2s",
-        "Ta4ATgG88o8",
-        "102RQ5hgD_g",
-        "2MumdasJbBE"
       ]
     }
   ]
