@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-13T02:13:18.204Z",
+  "updatedAt": "2026-12-14T02:16:39.192Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-14",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261213de90970",
+        "https://news.web.nhk/newsweb/na/nd-20261214de91033",
+        "https://news.web.nhk/newsweb/na/nd-20261214de91045",
+        "https://news.web.nhk/newsweb/na/nd-20261213de90946"
+      ],
+      "newsTitles": [
+        "安保3文書 与党議論本格化の見通し 非核三原則など集約焦点に",
+        "日銀短観 大企業の製造業は7期連続の改善",
+        "熊本 九州道下り宮原SA付近で車6台の事故 5人搬送",
+        "「ルフィ」広域強盗事件 詐欺グループトップにきょう判決"
+      ],
+      "videoIds": [
+        "IjiX_QY6uSg",
+        "-s8E5S-F7-Q",
+        "ESM1nWOpokc",
+        "WxTFUe9eb44",
+        "_5Td7pWB02E",
+        "btB0Xm4VZAk",
+        "8V-E_9OMJqw",
+        "3XI1Y8sfN5I"
+      ]
+    },
     {
       "date": "2026-12-13",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "eyJhi-SjDAY",
         "A03IKa7b0PU",
         "QV4IPvMcHHU"
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261206de87372",
-        "https://news.web.nhk/newsweb/na/nd-20261206de87275",
-        "https://news.web.nhk/newsweb/na/nd-20261207de87406",
-        "https://news.web.nhk/newsweb/na/nd-20261206de87329"
-      ],
-      "newsTitles": [
-        "安保3文書改定の防衛費めぐる調整 今週大詰めを迎える見通し",
-        "“次世代の車”見据え商社でも関連ビジネス強化の動き",
-        "福岡 駐輪場刺殺事件 強盗殺人の疑いで再逮捕へ",
-        "前橋 緊急銃猟でクマ1頭を駆除 専門家「他自治体も対策を」"
-      ],
-      "videoIds": [
-        "hHy1Rk5yHFY",
-        "knEmWtpS4es",
-        "jFwVfsOz7gQ",
-        "ElrzgkPMLc4",
-        "YZ484t64J5Q",
-        "9jygEV8VSeI",
-        "fFyX7lPSUAA",
-        "hryWYgab_wQ"
       ]
     }
   ]
