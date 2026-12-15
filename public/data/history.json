@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-14T02:16:39.192Z",
+  "updatedAt": "2026-12-15T02:09:50.400Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-15",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261215de91607",
+        "https://news.web.nhk/newsweb/na/nd-20261215de91608",
+        "https://news.web.nhk/newsweb/na/nd-20261215de91576",
+        "https://news.web.nhk/newsweb/na/nd-20261215de91578"
+      ],
+      "newsTitles": [
+        "外国人材 病院などの給食業務で受け入れ再開へ 運用方針決定",
+        "全日空 不正アクセスで停止の会員向けサービスを再開",
+        "リード切れた犬が女性かみ大けが 飼い主逮捕 去年も通行人かむ",
+        "新潟市の神社全焼の火事は放火か 警察が防犯カメラ映像を公開"
+      ],
+      "videoIds": [
+        "W5_mHo5t1yM",
+        "xinLwvrf0H0",
+        "IusRTlW_pkY",
+        "rhPhIzMsmW8",
+        "RKDOLrpueTM",
+        "L22zMV57iDM",
+        "A7_6Rvw4omk",
+        "YIZiG71GDiw"
+      ]
+    },
     {
       "date": "2026-12-14",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "5S7zOXgkAHA",
         "xShzHneRLFc",
         "Vmd67FWVEnU"
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261207de88024",
-        "https://news.web.nhk/newsweb/na/nd-20261208de88127",
-        "https://news.web.nhk/newsweb/na/nd-20261207de88005",
-        "https://news.web.nhk/newsweb/na/nd-20261208de88072"
-      ],
-      "newsTitles": [
-        "70歳以上窓口負担 3割負担対象拡大の方向 所得基準など焦点に",
-        "10月経常収支 1兆9034億円の黒字 黒字額は前年同月比で縮小",
-        "10月の実質賃金 前年同月比0.9％増 10か月連続のプラス",
-        "「急に具合が悪くなる」 「ゴジラ-0.0」 米GG賞 候補作に"
-      ],
-      "videoIds": [
-        "APOgaXKZD0Q",
-        "20tYkmrxt0k",
-        "9jAYA6sRCuM",
-        "G7SITfiqet4",
-        "KSIQwLdJoAM",
-        "eyJhi-SjDAY",
-        "A03IKa7b0PU",
-        "QV4IPvMcHHU"
       ]
     }
   ]
