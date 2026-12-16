@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-15T02:09:50.400Z",
+  "updatedAt": "2026-12-16T01:37:13.146Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-16",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261216de92208",
+        "https://news.web.nhk/newsweb/na/nd-20261216de92212",
+        "https://news.web.nhk/newsweb/na/nd-20261216de92177",
+        "https://news.web.nhk/newsweb/na/nd-20261215de92140"
+      ],
+      "newsTitles": [
+        "高市首相 日米首脳会談で\"国家安保戦略近く発表\"伝える",
+        "11月の貿易収支 1兆2166億円の赤字 赤字は7か月連続",
+        "陸自隊員死亡 もう1人の「受講者」にも むちのような多数の傷",
+        "宗教法人の不正利用 見極める判断項目をガイドライン案で明示"
+      ],
+      "videoIds": [
+        "WdHZQ5ZKefw",
+        "WUAN86qXvJo",
+        "vHB-5-6zyGM",
+        "ovgAeYkN-dQ",
+        "xuh85UQ3smg",
+        "xAVknbCvLes",
+        "2xNTbDRElZ4",
+        "PAqw8T2anCY"
+      ]
+    },
     {
       "date": "2026-12-15",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "Vmdv4UMg2Eg",
         "r8S0-IE8ZeE",
         "RWqkKtw7xj0"
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261208de88698",
-        "https://news.web.nhk/newsweb/na/nd-20261209de88704",
-        "https://news.web.nhk/newsweb/na/nd-20261209de88760",
-        "https://news.web.nhk/newsweb/na/nd-20261209de88750"
-      ],
-      "newsTitles": [
-        "防衛費の財源 当面は増税せず見通しつける案 政府検討",
-        "EVやHVで使用の電池 国内リサイクル体制を2035年までに構築へ",
-        "広島 安佐南区 「拳銃で撃たれた」と通報 2人けが",
-        "日刊スポーツに不正アクセスか 各紙でテレビ欄などに影響"
-      ],
-      "videoIds": [
-        "lHntGC5dcws",
-        "-0V3IjKnCI8",
-        "bZbGmA_4lHE",
-        "Ff_9clZRh-I",
-        "OUHJg2gBCu0",
-        "5S7zOXgkAHA",
-        "xShzHneRLFc",
-        "Vmd67FWVEnU"
       ]
     }
   ]
