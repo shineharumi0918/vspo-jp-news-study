@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-16T01:37:13.146Z",
+  "updatedAt": "2026-12-17T01:29:26.944Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-17",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261217de92770",
+        "https://news.web.nhk/newsweb/na/nd-20261217de92804",
+        "https://news.web.nhk/newsweb/na/nd-20261217de92788",
+        "https://news.web.nhk/newsweb/na/nd-20261217de92785"
+      ],
+      "newsTitles": [
+        "東京と地方の税収格差 高市首相と小池知事が会談 調整大詰め",
+        "日台の窓口機関が技術革新や防災など協力へ対話枠組みを設置",
+        "IHI 航空機エンジン部品試験で社内ルール違反 一部の製造停止",
+        "大阪 浪速区 多重事故で11人けが ひき逃げで捜査"
+      ],
+      "videoIds": [
+        "pXr3KLzxvLs",
+        "050t5kSB46Y",
+        "h71Z1OEkqxE",
+        "QIKdzEDnX8U",
+        "xMwDbCvtyd8",
+        "AFlk6LGu26Q",
+        "IFn_JumRPhQ",
+        "c0IRIMV-D0s"
+      ]
+    },
     {
       "date": "2026-12-16",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "vIrzK5ozx8s",
         "Vz8-bwRv2BU",
         "VsqJuVbNWdU"
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261210de89377",
-        "https://news.web.nhk/newsweb/na/nd-20261210de89367",
-        "https://news.web.nhk/newsweb/na/nd-20261210de89334",
-        "https://news.web.nhk/newsweb/na/nd-20261210de89332"
-      ],
-      "newsTitles": [
-        "国家公務員の冬のボーナス 平均78万円で5年連続増加",
-        "ホンダ 新社長に49歳で技術者の四竈真人氏の昇格を発表",
-        "広島 歯科医院で院長と患者死亡 患者は治療方針に不満か",
-        "“私的訓練”自衛官死亡 各地の駐屯地から隊員参加 実態を捜査"
-      ],
-      "videoIds": [
-        "kiBBJYyr4I0",
-        "7CqibNtH__Y",
-        "-KOVzF0-IIM",
-        "mUVSLF89zj4",
-        "F62KNSTinaE",
-        "Vmdv4UMg2Eg",
-        "r8S0-IE8ZeE",
-        "RWqkKtw7xj0"
       ]
     }
   ]
