@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-17T01:29:26.944Z",
+  "updatedAt": "2026-12-18T01:30:25.420Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-18",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261217de93401",
+        "https://news.web.nhk/newsweb/na/nd-20261218de93457",
+        "https://news.web.nhk/newsweb/na/nd-20261218de93462",
+        "https://news.web.nhk/newsweb/na/nd-20261218de93436"
+      ],
+      "newsTitles": [
+        "薬価改定 革新的新薬を高く設定できるよう見直しへ詰めの調整",
+        "トランプ大統領 FRBは利下げすべき ウォーシュ議長に失望",
+        "東関東道でバスと乗用車の事故 4人搬送 このうち2人意識なしか",
+        "「おせち」「おでん」にも影響？ 練り物に“緊急事態”"
+      ],
+      "videoIds": [
+        "BBP3OAKZF1w",
+        "X5WhGua1wJA",
+        "rWc02rwfUls",
+        "QBXrnM4KMKQ",
+        "y9z8BXTnCQQ",
+        "SKIQ4y_FMFQ",
+        "x5ThibqfUwU",
+        "PQuetu3p74I"
+      ]
+    },
     {
       "date": "2026-12-17",
       "newsLinks": [
@@ -150,31 +175,6 @@
         "15kZ7C5EQDQ",
         "Too1eNLH9iA",
         "lpogI_1cECo"
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261211de89909",
-        "https://news.web.nhk/newsweb/na/nd-20261211de89948",
-        "https://news.web.nhk/newsweb/na/nd-20261211de89960",
-        "https://news.web.nhk/newsweb/na/nd-20261211de89953"
-      ],
-      "newsTitles": [
-        "自民と維新「賃上げ促進税制」について隔たりも 調整活発に",
-        "サントリー システム障害はサイバー攻撃 きょうは出荷できず",
-        "宮城 山中で女性2人遺体 身元不明の1人は静岡県の大学生と判明",
-        "コカイン密輸疑い ペルー国籍容疑者逮捕 7億8000万円相当押収"
-      ],
-      "videoIds": [
-        "Tk9l6T_YWYY",
-        "9tq6RhxuOjE",
-        "1JI_i2_Txlk",
-        "PO8SCFriMRU",
-        "pryNqv2NFVA",
-        "vIrzK5ozx8s",
-        "Vz8-bwRv2BU",
-        "VsqJuVbNWdU"
       ]
     }
   ]
