@@ -7,12 +7,18 @@ import { parseRssFeed, decodeHtmlEntities, formatJstTimestamp } from './lib/rssP
 import { matchVspoMembers, parseIsoDuration, formatSecondsDuration } from './lib/vspoMatcher.mjs';
 import { analyzeNewsBatch, analyzeVspoClipsBatch } from './lib/geminiClient.mjs';
 import {
+  clampTimestampToDuration,
+  fetchYouTubeTranscriptData,
+  isYouTubeShortClip,
+} from './lib/youtubeTranscript.mjs';
+import {
   buildUpdatedHistory,
   extractHistorySeenIds,
   isExcludedNewsTitle,
   normalizeNewsTitle,
   normalizeNewsUrl,
   pickCategoryNewsItems,
+  pruneArchiveDates,
   selectDiverseClipPool,
 } from './lib/deduplicator.mjs';
 
@@ -20,6 +26,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const OUTPUT_PATH = path.join(ROOT_DIR, 'public', 'data', 'daily-content.json');
 const HISTORY_PATH = path.join(ROOT_DIR, 'public', 'data', 'history.json');
+const ARCHIVE_DIR = path.join(ROOT_DIR, 'public', 'data', 'archive');
 
 const NEWS_FEED_CONFIGS = [
   {
@@ -112,7 +119,12 @@ async function fetchArticleExcerpt(url) {
     const html = await fetchTextWithTimeout(url, {}, 8000);
     const paragraphs = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
       .map((m) => decodeHtmlEntities(m[1]))
-      .filter((p) => p.length >= 25 && !p.includes('NHK'));
+      .filter(
+        (p) =>
+          p.length >= 25 &&
+          !/^(?:NHK\s*NEWS|©\s*NHK|関連ニュース|あわせて読みたい|シェアする|トップページ)/.test(p) &&
+          !p.includes('無断転載')
+      );
     return paragraphs.slice(0, 6).join(' ').slice(0, 1200);
   } catch {
     return '';
@@ -213,7 +225,9 @@ async function fetchHolodexVspoClips(apiKey, cutoffMs) {
   for (const v of videos) {
     const publishedTime = new Date(v.available_at || v.published_at || 0).getTime();
     if (!publishedTime || publishedTime < cutoffMs) continue;
-    if ((v.duration || 0) < 60 || (v.duration || 0) > 1800) continue;
+    const durationSec = Number(v.duration) || 0;
+    if (durationSec < 60 || durationSec > 1800) continue;
+    if (isYouTubeShortClip({ title: v.title || '', durationSeconds: durationSec })) continue;
 
     const memberIds = matchVspoMembers({
       title: v.title || '',
@@ -226,8 +240,10 @@ async function fetchHolodexVspoClips(apiKey, cutoffMs) {
       description: '',
       channelName: v.channel?.name || 'VSPO! 切り抜き',
       publishedAtMs: publishedTime,
+      publishedAt: new Date(publishedTime).toISOString(),
       publishedHoursAgo: Math.max(1, Math.round((Date.now() - publishedTime) / 3600000)),
-      duration: formatSecondsDuration(v.duration),
+      duration: formatSecondsDuration(durationSec),
+      durationSeconds: durationSec,
       memberIds,
     });
   }
@@ -293,6 +309,7 @@ async function fetchYouTubeVspoClips(apiKey, cutoffIso, cutoffMs) {
 
     const { formatted, seconds } = parseIsoDuration(v.contentDetails?.duration || '');
     if (seconds < 60 || seconds > 1800) continue; // 排除 Shorts (<60s) 與完整直播檔 (>30m)
+    if (isYouTubeShortClip({ title: titleJa, description, durationSeconds: seconds })) continue;
 
     const memberIds = matchVspoMembers({ title: titleJa, description });
     // 確保影片與ぶいすぽっ！相關
@@ -307,8 +324,10 @@ async function fetchYouTubeVspoClips(apiKey, cutoffIso, cutoffMs) {
       description,
       channelName: snippet.channelTitle || 'YouTube 切り抜き',
       publishedAtMs: publishedTime,
+      publishedAt: new Date(publishedTime).toISOString(),
       publishedHoursAgo: Math.max(1, Math.round((Date.now() - publishedTime) / 3600000)),
       duration: formatted,
+      durationSeconds: seconds,
       memberIds,
     });
   }
@@ -350,38 +369,9 @@ async function main() {
     `[去重檢查] 載入近 7 日紀錄：新聞連結 ${previousSeen.newsLinks.size} 筆、YouTube 影片 ${previousSeen.videoIds.size} 部`
   );
 
-  console.log(`[1/4] 抓取 ${todayJst} 日本時事新聞 RSS...`);
-  const rawNews = await fetchDailyNewsItems(previousSeen.newsLinks, previousSeen.newsTitles);
-  if (rawNews.length === 0) {
-    throw new Error('無法從 RSS 取得任何日本新聞');
-  }
-
-  console.log(`[2/4] 使用 Gemini 批次分析 ${rawNews.length} 篇新聞（生成摘要與 N3–N1 生詞）...`);
-  const { data: newsBatch, model: newsModel } = await analyzeNewsBatch(geminiKey, rawNews);
-  const newsByIndex = new Map((newsBatch.items || []).map((x) => [x.index, x]));
-  const analyzedNews = rawNews.map((item, i) => {
-    const analyzed = newsByIndex.get(i) || newsBatch.items?.[i];
-    if (!analyzed) {
-      throw new Error(`Gemini 新聞回傳缺少第 ${i + 1} 篇解析`);
-    }
-    return {
-      id: `news-${compactDate}-${String(i + 1).padStart(2, '0')}`,
-      category: item.category,
-      categoryKey: item.categoryKey,
-      source: item.source,
-      publishedAt: item.publishedAt,
-      titleJa: item.titleJa,
-      titleReading: analyzed.titleReading,
-      titleZh: analyzed.titleZh,
-      summaryZh: analyzed.summaryZh,
-      sourceUrl: item.sourceUrl,
-      vocabulary: analyzed.vocabulary,
-    };
-  });
-  console.log(`  - ${analyzedNews.length} 篇新聞解析完成 [${newsModel}]`);
-
-  console.log('[3/4] 搜尋過去 24 小時 ぶいすぽっ！日文切り抜き...');
-  const [holodexClips, youtubeClips] = await Promise.all([
+  console.log(`[1/4] 並行抓取 ${todayJst} 日本時事新聞 RSS 與 24 小時 ぶいすぽっ！日文切り抜き...`);
+  const [rawNews, holodexClips, youtubeClips] = await Promise.all([
+    fetchDailyNewsItems(previousSeen.newsLinks, previousSeen.newsTitles),
     fetchHolodexVspoClips(holodexKey, cutoffMs).catch((err) => {
       console.warn(`[Holodex] 抓取警告: ${err.message}`);
       return [];
@@ -391,6 +381,9 @@ async function main() {
       return [];
     }),
   ]);
+  if (rawNews.length === 0) {
+    throw new Error('無法從 RSS 取得任何日本新聞');
+  }
 
   const {
     pool: clipPool,
@@ -407,46 +400,99 @@ async function main() {
     throw new Error('過去 24 小時內找不到符合條件且已標記成員的 ぶいすぽっ！切り抜き影片');
   }
 
-  console.log(`[4/4] 使用 Gemini 批次生成 ${clipPool.length} 部切り抜き候選池的口語單字與文法解析...`);
+  console.log(`[2/4] 並行執行 Gemini 新聞解析（${rawNews.length} 篇）與 ${clipPool.length} 部剪輯日文字幕擷取...`);
+  const [{ data: newsBatch, model: newsModel }, clipTranscripts] = await Promise.all([
+    analyzeNewsBatch(geminiKey, rawNews),
+    Promise.all(clipPool.map((clip) => fetchYouTubeTranscriptData(clip.youtubeId))),
+  ]);
+
+  const newsByIndex = new Map((newsBatch.items || []).map((x) => [x.index, x]));
+  const analyzedNews = rawNews.map((item, i) => {
+    const analyzed = newsByIndex.get(i) || newsBatch.items?.[i];
+    if (!analyzed) {
+      throw new Error(`Gemini 新聞回傳缺少第 ${i + 1} 篇解析`);
+    }
+    return {
+      id: `news-${compactDate}-${String(i + 1).padStart(2, '0')}`,
+      category: item.category,
+      categoryKey: item.categoryKey,
+      source: item.source,
+      publishedAt: item.publishedAt,
+      titleJa: item.titleJa,
+      titleReading: analyzed.titleReading,
+      titleRuby: analyzed.titleRuby || '',
+      titleZh: analyzed.titleZh,
+      keySentenceJa: analyzed.keySentenceJa || '',
+      keySentenceRuby: analyzed.keySentenceRuby || '',
+      keySentenceZh: analyzed.keySentenceZh || '',
+      summaryZh: analyzed.summaryZh,
+      sourceUrl: item.sourceUrl,
+      vocabulary: analyzed.vocabulary,
+    };
+  });
+  const transcriptHits = clipTranscripts.filter((t) => Boolean(t?.excerpt)).length;
+  console.log(
+    `  - ${analyzedNews.length} 篇新聞解析完成 [${newsModel}]；成功擷取 ${transcriptHits}/${clipPool.length} 部日文字幕`
+  );
+
+  console.log(`[3/4] 使用 Gemini 批次生成 ${clipPool.length} 部切り抜き候選池的口語單字與文法解析...`);
   const analyzedClips = [];
   const chunkSize = 4;
   for (let start = 0; start < clipPool.length; start += chunkSize) {
-    const slice = clipPool.slice(start, start + chunkSize).map((clip) => ({
+    const slice = clipPool.slice(start, start + chunkSize).map((clip, offset) => ({
       ...clip,
+      transcriptExcerpt: clipTranscripts[start + offset]?.excerpt || '',
+      transcriptLines: clipTranscripts[start + offset]?.lines || [],
       memberNames: clip.memberIds.map((id) => VSPO_MEMBER_MAP[id]?.name || id),
     }));
-    const { data: clipBatch, model: clipModel } = await analyzeVspoClipsBatch(geminiKey, slice);
-    const clipByIndex = new Map((clipBatch.items || []).map((x) => [x.index, x]));
+    try {
+      const { data: clipBatch, model: clipModel } = await analyzeVspoClipsBatch(geminiKey, slice);
+      const clipByIndex = new Map((clipBatch.items || []).map((x) => [x.index, x]));
 
-    slice.forEach((clip, localIdx) => {
-      const analyzed = clipByIndex.get(localIdx) || clipBatch.items?.[localIdx];
-      if (!analyzed) {
-        throw new Error(`Gemini 剪輯回傳缺少第 ${start + localIdx + 1} 部解析`);
-      }
-      analyzedClips.push({
-        id: `clip-${compactDate}-${String(start + localIdx + 1).padStart(2, '0')}`,
-        youtubeId: clip.youtubeId,
-        titleJa: clip.titleJa,
-        titleZh: analyzed.titleZh,
-        channelName: clip.channelName,
-        publishedHoursAgo: clip.publishedHoursAgo,
-        duration: clip.duration,
-        memberIds: clip.memberIds,
-        gameOrTopic: analyzed.gameOrTopic,
-        contextSummaryZh: analyzed.contextSummaryZh,
-        slangVocab: analyzed.slangVocab,
-        grammarPoints: analyzed.grammarPoints,
+      slice.forEach((clip, localIdx) => {
+        const analyzed = clipByIndex.get(localIdx) || clipBatch.items?.[localIdx];
+        if (!analyzed) return;
+        const sanitizedSlang = (analyzed.slangVocab || []).map((sv) => ({
+          ...sv,
+          timestamp: clampTimestampToDuration(sv.timestamp, clip.durationSeconds),
+        }));
+        analyzedClips.push({
+          id: `clip-${compactDate}-${String(analyzedClips.length + 1).padStart(2, '0')}`,
+          youtubeId: clip.youtubeId,
+          titleJa: clip.titleJa,
+          titleZh: analyzed.titleZh,
+          channelName: clip.channelName,
+          publishedAt: clip.publishedAt || '',
+          publishedHoursAgo: clip.publishedHoursAgo,
+          duration: clip.duration,
+          durationSeconds: clip.durationSeconds || 0,
+          hasTranscript: Boolean(clip.transcriptExcerpt),
+          transcriptLines: clip.transcriptLines,
+          memberIds: clip.memberIds,
+          gameOrTopic: analyzed.gameOrTopic,
+          contextSummaryZh: analyzed.contextSummaryZh,
+          slangVocab: sanitizedSlang,
+          grammarPoints: analyzed.grammarPoints,
+        });
       });
-    });
 
-    console.log(
-      `  - 剪輯 ${start + 1}–${start + slice.length}/${clipPool.length} 解析完成 [${clipModel}]`
-    );
+      console.log(
+        `  - 剪輯 ${start + 1}–${start + slice.length}/${clipPool.length} 解析完成 [${clipModel}]`
+      );
+    } catch (err) {
+      console.warn(
+        `  - [部分容錯] 剪輯批次 ${start + 1}–${start + slice.length} 解析失敗，保留已成功批次: ${err.message}`
+      );
+    }
     if (start + chunkSize < clipPool.length) {
       await new Promise((r) => setTimeout(r, 800));
     }
   }
+  if (analyzedClips.length === 0) {
+    throw new Error('所有剪輯批次 Gemini 解析皆失敗');
+  }
 
+  console.log('[4/4] 寫入 daily-content.json、history.json 與近 7 日歷史存檔...');
   const output = {
     meta: {
       date: todayJst,
@@ -466,10 +512,29 @@ async function main() {
   });
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
+  await fs.mkdir(ARCHIVE_DIR, { recursive: true });
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(output, null, 2), 'utf8');
   await fs.writeFile(HISTORY_PATH, JSON.stringify(updatedHistory, null, 2), 'utf8');
+
+  const archiveTarget = path.join(ARCHIVE_DIR, `${todayJst}.json`);
+  await fs.writeFile(archiveTarget, JSON.stringify(output, null, 2), 'utf8');
+  const existingFiles = await fs.readdir(ARCHIVE_DIR);
+  const dateFiles = existingFiles.filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name));
+  const retainedDates = pruneArchiveDates(dateFiles, todayJst);
+  const retainedSet = new Set(retainedDates.map((d) => `${d}.json`));
+  await Promise.all(
+    dateFiles
+      .filter((name) => !retainedSet.has(name))
+      .map((name) => fs.unlink(path.join(ARCHIVE_DIR, name)).catch(() => {}))
+  );
+  await fs.writeFile(
+    path.join(ARCHIVE_DIR, 'index.json'),
+    JSON.stringify({ latest: todayJst, dates: retainedDates }, null, 2),
+    'utf8'
+  );
+
   console.log(
-    `完成！已更新 ${OUTPUT_PATH} 與 ${HISTORY_PATH}（新聞 ${analyzedNews.length} 篇、切り抜き候選 ${analyzedClips.length} 部）`
+    `完成！已更新 ${OUTPUT_PATH}、${HISTORY_PATH} 與 archive（共保留 ${retainedDates.length} 天）`
   );
 }
 

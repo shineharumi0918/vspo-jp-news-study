@@ -9,8 +9,15 @@ import {
   isExcludedNewsTitle,
   normalizeNewsUrl,
   pickCategoryNewsItems,
+  pruneArchiveDates,
   selectDiverseClipPool,
 } from '../scripts/lib/deduplicator.mjs';
+import {
+  clampTimestampToDuration,
+  formatTranscriptExcerpt,
+  isYouTubeShortClip,
+  parseTimedTextXml,
+} from '../scripts/lib/youtubeTranscript.mjs';
 
 test('parseRssFeed extracts RSS 2.0 items and decodes CDATA/entities', () => {
   const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -33,10 +40,15 @@ test('parseRssFeed extracts RSS 2.0 items and decodes CDATA/entities', () => {
 });
 
 test('decodeHtmlEntities decodes numeric character references cleanly', () => {
-  assert.equal(decodeHtmlEntities('&#26085;&#26412; &quot;NHK&quot;'), '日本 "NHK"');
+  assert.equal(decodeHtmlEntities('&#26085;&#26412; &quot;NHK&quot; &#128293;'), '日本 "NHK" 🔥');
 });
 
-test('matchVspoMembers identifies full names, safe nicknames, and ignores boilerplate full-roster descriptions', () => {
+test('matchVspoMembers identifies full names, English aliases, safe nicknames, and ignores boilerplate full-roster descriptions', () => {
+  const englishOnly = matchVspoMembers({
+    title: 'Crazy Clutch Highlight',
+    mentions: [{ english_name: 'Tachibana Hinano' }],
+  });
+  assert.deepEqual(englishOnly, ['tachibana-hinano']);
   const matched = matchVspoMembers({
     title: '【切り抜き】花芽すみれとひなーのの爆笑VALORANT',
     description:
@@ -212,4 +224,38 @@ test('normalizeNewsUrl strips tracking params and pickCategoryNewsItems deduplic
   assert.equal(res.chosen.length, 1);
   assert.equal(res.chosen[0].title, '全新ニュース');
   assert.equal(res.skippedCount, 2);
+});
+
+test('youtubeTranscript parses TimedText XML, clamps out-of-range timestamps, and filters #shorts', () => {
+  const xml = `<?xml version="1.0" encoding="utf-8"?>
+    <transcript>
+      <text start="12.4" dur="2.1">マジで&amp;神エイムだった</text>
+      <text start="65.9" dur="3.0">それは裏切者じゃん&#39;w</text>
+    </transcript>`;
+  const segs = parseTimedTextXml(xml);
+  assert.equal(segs.length, 2);
+  assert.deepEqual(segs[0], { startSec: 12, text: 'マジで&神エイムだった' });
+  assert.equal(segs[1].text, "それは裏切者じゃん'w");
+
+  const excerpt = formatTranscriptExcerpt(segs, { maxChars: 200 });
+  assert.ok(excerpt.includes('[00:12] マジで&神エイムだった'));
+  assert.ok(excerpt.includes("[01:05] それは裏切者じゃん'w"));
+
+  // 片長 79 秒（01:19）時，越界的 02:00 必須被修正進合理片長內
+  assert.equal(clampTimestampToDuration('02:00', 79), '01:09');
+  assert.equal(clampTimestampToDuration('00:45', 79), '00:45');
+  assert.equal(clampTimestampToDuration('invalid', 79), '00:00');
+
+  assert.equal(isYouTubeShortClip({ title: '雑談切り抜き #shorts', durationSeconds: 79 }), true);
+  assert.equal(isYouTubeShortClip({ title: '神プレイ集', durationSeconds: 45 }), true);
+  assert.equal(isYouTubeShortClip({ title: '爆笑VALORANT切り抜き', durationSeconds: 320 }), false);
+});
+
+test('pruneArchiveDates retains only valid dates within the rolling window', () => {
+  const kept = pruneArchiveDates(
+    ['2026-12-01.json', '2026-12-13.json', '2026-12-18.json', '2026-12-20.json', 'index.json'],
+    '2026-12-19',
+    7
+  );
+  assert.deepEqual(kept, ['2026-12-19', '2026-12-18', '2026-12-13']);
 });

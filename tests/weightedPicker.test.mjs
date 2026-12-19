@@ -38,3 +38,20 @@ test('pickWeightedClip returns zero-weight fallback flag when all candidates sum
   assert.equal(result.isZeroWeightFallback, true);
   assert.ok(result.selected);
 });
+
+test('computeClipWeights max mode prevents multi-member collab clips from inflating above a maxed oshi solo clip', () => {
+  const clips = [
+    { id: 'solo-oshi', memberIds: ['a'] },
+    { id: 'collab-6', memberIds: ['b', 'c', 'd', 'e', 'f', 'g'] },
+  ];
+  const weights = { a: 10, b: 5, c: 5, d: 5, e: 5, f: 5, g: 5 };
+
+  const sumScored = computeClipWeights(clips, weights, { mode: 'sum' });
+  assert.equal(sumScored[0].rawScore, 10);
+  assert.equal(sumScored[1].rawScore, 30);
+
+  const maxScored = computeClipWeights(clips, weights, { mode: 'max' });
+  assert.equal(maxScored[0].rawScore, 10);
+  assert.equal(maxScored[1].rawScore, 8.75);
+  assert.ok(maxScored[0].probability > maxScored[1].probability);
+});

@@ -15,14 +15,24 @@ let cachedVoices = [];
 let listenerAttached = false;
 const statusSubscribers = new Set();
 let activeSpeakingId = null;
+let activeQueueId = null;
 let activeUtteranceSeq = 0;
 const speakingSubscribers = new Set();
+const queueSubscribers = new Set();
 
 function setActiveSpeakingId(nextId) {
   if (activeSpeakingId === nextId) return;
   activeSpeakingId = nextId;
   for (const cb of speakingSubscribers) {
     cb(activeSpeakingId);
+  }
+}
+
+function setActiveQueueId(nextId) {
+  if (activeQueueId === nextId) return;
+  activeQueueId = nextId;
+  for (const cb of queueSubscribers) {
+    cb(activeQueueId);
   }
 }
 
@@ -34,6 +44,17 @@ export function subscribeActiveSpeakingId(listener) {
   speakingSubscribers.add(listener);
   return () => {
     speakingSubscribers.delete(listener);
+  };
+}
+
+export function getActiveQueueId() {
+  return activeQueueId;
+}
+
+export function subscribeActiveQueueId(listener) {
+  queueSubscribers.add(listener);
+  return () => {
+    queueSubscribers.delete(listener);
   };
 }
 
@@ -162,6 +183,7 @@ export function ensureJapaneseVoice(timeoutMs = 700) {
 export function stopSpeaking() {
   activeUtteranceSeq += 1;
   setActiveSpeakingId(null);
+  setActiveQueueId(null);
   if (!isTtsSupported()) return;
   try {
     window.speechSynthesis.cancel();
@@ -170,13 +192,23 @@ export function stopSpeaking() {
   }
 }
 
-export async function speakJapanese(text, { id = null, rate = 1.0, onStart, onEnd, onNoVoice } = {}) {
+function clampVolume(vol) {
+  const num = Number(vol);
+  if (Number.isNaN(num)) return 1.0;
+  return Math.max(0, Math.min(1, num));
+}
+
+export async function speakJapanese(
+  text,
+  { id = null, rate = 1.0, volume = 1.0, onStart, onEnd, onNoVoice } = {}
+) {
   if (!isTtsSupported() || !text) {
     if (onEnd) onEnd();
     return { ok: false, reason: 'unsupported' };
   }
 
   const seq = ++activeUtteranceSeq;
+  setActiveQueueId(null);
   if (id !== null) {
     setActiveSpeakingId(id);
   }
@@ -199,6 +231,7 @@ export async function speakJapanese(text, { id = null, rate = 1.0, onStart, onEn
     utterance.voice = jaVoice;
     utterance.lang = jaVoice.lang || 'ja-JP';
     utterance.rate = rate;
+    utterance.volume = clampVolume(volume);
 
     const handleFinish = () => {
       if (seq === activeUtteranceSeq) {
@@ -220,6 +253,77 @@ export async function speakJapanese(text, { id = null, rate = 1.0, onStart, onEn
     if (onEnd) onEnd();
     return { ok: false, reason: 'error' };
   }
+}
+
+export async function playTtsQueue(
+  queueId,
+  items = [],
+  { rate = 1.0, volume = 1.0, onNoVoice } = {}
+) {
+  const validItems = (items || []).filter((item) => item && String(item.text || '').trim());
+  if (!isTtsSupported() || validItems.length === 0) {
+    return { ok: false, reason: 'empty' };
+  }
+
+  const seq = ++activeUtteranceSeq;
+  setActiveQueueId(queueId);
+
+  const jaVoice = await ensureJapaneseVoice();
+  if (seq !== activeUtteranceSeq) {
+    return { ok: false, reason: 'superseded' };
+  }
+
+  if (!jaVoice) {
+    setActiveQueueId(null);
+    setActiveSpeakingId(null);
+    if (onNoVoice) onNoVoice(String(validItems[0].text));
+    return { ok: false, reason: 'no-ja-voice' };
+  }
+
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // ignore
+  }
+
+  const safeVolume = clampVolume(volume);
+
+  for (const item of validItems) {
+    if (seq !== activeUtteranceSeq) {
+      return { ok: false, reason: 'superseded' };
+    }
+    setActiveSpeakingId(item.id || null);
+
+    await new Promise((resolve) => {
+      try {
+        const utterance = new SpeechSynthesisUtterance(String(item.text));
+        utterance.voice = jaVoice;
+        utterance.lang = jaVoice.lang || 'ja-JP';
+        utterance.rate = rate;
+        utterance.volume = safeVolume;
+        utterance.onend = () => resolve();
+        utterance.onerror = () => resolve();
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        resolve();
+      }
+    });
+
+    if (seq !== activeUtteranceSeq) {
+      return { ok: false, reason: 'superseded' };
+    }
+
+    const pauseMs = Number(item.pauseAfterMs) || 0;
+    if (pauseMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, pauseMs));
+    }
+  }
+
+  if (seq === activeUtteranceSeq) {
+    setActiveSpeakingId(null);
+    setActiveQueueId(null);
+  }
+  return { ok: true, voiceName: jaVoice.name };
 }
 
 export function buildGoogleTranslateAudioLink(text) {

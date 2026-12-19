@@ -1,31 +1,31 @@
 import { VSPO_MEMBERS } from '../../src/data/vspoMembers.js';
 
 const MEMBER_ALIASES = {
-  'kaga-sumire': ['花芽すみれ', 'すみれ', 'すーちゃん', 'すみー'],
-  'kaga-nazuna': ['花芽なずな', 'なずな', 'なずぴ'],
-  'kogara-toto': ['小雀とと', 'ととち'],
-  'ichinose-uruha': ['一ノ瀬うるは', '一ノ瀬', 'うるは', 'のせさん', 'うーちゃん'],
-  'kurumi-noa': ['胡桃のあ', 'のあちゃん', 'くーちゃん'],
-  'tosaki-mimi': ['兎咲ミミ', 'みみたや', 'ミミちゃん'],
-  'asumi-sena': ['空澄セナ', 'あすみ', 'せなちゃん', 'セナちゃん'],
-  'tachibana-hinano': ['橘ひなの', 'ひなの', 'ひなーの'],
-  'hanabusa-lisa': ['英リサ', 'はなぶさ', 'リサちゃん'],
-  'kisaragi-ren': ['如月れん', 'きさらぎ', 'れんくん'],
-  'kaminari-qpi': ['神成きゅぴ', 'きゅぴ', 'かみなり'],
-  'yakumo-beni': ['八雲べに', 'やくも', 'べに様', 'べにちゃん'],
-  'aizawa-ema': ['藍沢エマ', 'あいざわ', 'えまたそ', 'エマちゃん'],
-  'shinomiya-runa': ['紫宮るな', 'しのみや', '紫宮', 'るなちゃん'],
-  'nekota-tsuna': ['猫汰つな', 'ねこた', 'つなちゃん'],
-  'shiranami-ramune': ['白波らむね', 'しらなみ', 'らむね', 'らむち'],
-  'komori-met': ['小森めと', 'こもり', 'めっさん', 'めとちゃん'],
-  'yumeno-akari': ['夢野あかり', 'あかりん', 'ゆめの'],
-  'yano-kuromu': ['夜乃くろむ', 'くろむ', 'くろむん'],
-  'tsumugi-kokage': ['紡木こかげ', 'つむぎ', 'こかげ'],
-  'sendo-yuuhi': ['千燈ゆうひ', 'せんどう', 'ゆうひ'],
-  'choya-hanabi': ['蝶屋はなび', 'ちょうや', 'はなび'],
-  'amayui-moka': ['甘結もか', 'あまゆい', 'もかちゃん'],
-  'ginjou-saine': ['銀城サイネ', 'ぎんじょう', 'サイネ'],
-  'tatsumaki-chise': ['龍巻ちせ', 'たつまき', 'ちせ'],
+  'kaga-sumire': ['花芽すみれ', 'すみれ', 'すーちゃん', 'すみー', 'kaga sumire'],
+  'kaga-nazuna': ['花芽なずな', 'なずな', 'なずぴ', 'kaga nazuna'],
+  'kogara-toto': ['小雀とと', 'ととち', 'kogara toto'],
+  'ichinose-uruha': ['一ノ瀬うるは', '一ノ瀬', 'うるは', 'のせさん', 'うーちゃん', 'ichinose uruha'],
+  'kurumi-noa': ['胡桃のあ', 'のあちゃん', 'くーちゃん', 'kurumi noa'],
+  'tosaki-mimi': ['兎咲ミミ', 'みみたや', 'ミミちゃん', 'tosaki mimi'],
+  'asumi-sena': ['空澄セナ', 'あすみ', 'せなちゃん', 'セナちゃん', 'asumi sena'],
+  'tachibana-hinano': ['橘ひなの', 'ひなの', 'ひなーの', 'tachibana hinano'],
+  'hanabusa-lisa': ['英リサ', 'はなぶさ', 'リサちゃん', 'hanabusa lisa'],
+  'kisaragi-ren': ['如月れん', 'きさらぎ', 'れんくん', 'kisaragi ren'],
+  'kaminari-qpi': ['神成きゅぴ', 'きゅぴ', 'かみなり', 'kaminari qpi'],
+  'yakumo-beni': ['八雲べに', 'やくも', 'べに様', 'べにちゃん', 'yakumo beni'],
+  'aizawa-ema': ['藍沢エマ', 'あいざわ', 'えまたそ', 'エマちゃん', 'aizawa ema'],
+  'shinomiya-runa': ['紫宮るな', 'しのみや', '紫宮', 'るなちゃん', 'shinomiya runa'],
+  'nekota-tsuna': ['猫汰つな', 'ねこた', 'つなちゃん', 'nekota tsuna'],
+  'shiranami-ramune': ['白波らむね', 'しらなみ', 'らむね', 'らむち', 'shiranami ramune'],
+  'komori-met': ['小森めと', 'こもり', 'めっさん', 'めとちゃん', 'komori met'],
+  'yumeno-akari': ['夢野あかり', 'あかりん', 'ゆめの', 'yumeno akari'],
+  'yano-kuromu': ['夜乃くろむ', 'くろむ', 'くろむん', 'yano kuromu'],
+  'tsumugi-kokage': ['紡木こかげ', 'つむぎ', 'こかげ', 'tsumugi kokage'],
+  'sendo-yuuhi': ['千燈ゆうひ', 'せんどう', 'ゆうひ', 'sendo yuuhi'],
+  'choya-hanabi': ['蝶屋はなび', 'ちょうや', 'はなび', 'choya hanabi'],
+  'amayui-moka': ['甘結もか', 'あまゆい', 'もかちゃん', 'amayui moka'],
+  'ginjou-saine': ['銀城サイネ', 'ぎんじょう', 'サイネ', 'ginjou saine'],
+  'tatsumaki-chise': ['龍巻ちせ', 'たつまき', 'ちせ', 'tatsumaki chise'],
 };
 
 const MAX_DESCRIPTION_MEMBERS = 6;
@@ -41,10 +41,15 @@ export function matchVspoMembers({ title = '', description = '', mentions = [] }
     .map((m) => `${m?.name || ''} ${m?.english_name || ''}`)
     .join(' ');
   const primaryText = `${title} ${mentionText}`;
+  const primaryLower = primaryText.toLowerCase();
 
   for (const member of VSPO_MEMBERS) {
     const aliases = MEMBER_ALIASES[member.id] || [member.name];
-    if (aliases.some((alias) => primaryText.includes(alias))) {
+    if (
+      aliases.some((alias) =>
+        /^[a-z0-9\s-]+$/i.test(alias) ? primaryLower.includes(alias.toLowerCase()) : primaryText.includes(alias)
+      )
+    ) {
       matched.add(member.id);
     }
   }

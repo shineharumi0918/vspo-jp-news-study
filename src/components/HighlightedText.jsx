@@ -1,13 +1,22 @@
+import { findHighlightMatches } from '../utils/jpText';
+
 export function HighlightedText({ sentence, word }) {
-  if (!word || !sentence || !sentence.includes(word)) {
+  if (!word || !sentence) {
     return sentence;
   }
 
-  const parts = sentence.split(word);
-  return parts.map((part, idx) => (
-    <span key={idx}>
-      {part}
-      {idx < parts.length - 1 && <span className="vocab-highlight">{word}</span>}
-    </span>
-  ));
+  const segments = findHighlightMatches(sentence, word);
+  if (segments.length === 1 && !segments[0].highlight) {
+    return sentence;
+  }
+
+  return segments.map((seg, idx) =>
+    seg.highlight ? (
+      <span key={idx} className="vocab-highlight">
+        {seg.text}
+      </span>
+    ) : (
+      <span key={idx}>{seg.text}</span>
+    )
+  );
 }

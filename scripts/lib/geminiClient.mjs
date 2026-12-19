@@ -108,7 +108,11 @@ const NEWS_ITEM_SCHEMA = {
   properties: {
     index: { type: 'INTEGER' },
     titleReading: { type: 'STRING' },
+    titleRuby: { type: 'STRING' },
     titleZh: { type: 'STRING' },
+    keySentenceJa: { type: 'STRING' },
+    keySentenceRuby: { type: 'STRING' },
+    keySentenceZh: { type: 'STRING' },
     summaryZh: { type: 'STRING' },
     vocabulary: {
       type: 'ARRAY',
@@ -128,7 +132,17 @@ const NEWS_ITEM_SCHEMA = {
       },
     },
   },
-  required: ['index', 'titleReading', 'titleZh', 'summaryZh', 'vocabulary'],
+  required: [
+    'index',
+    'titleReading',
+    'titleRuby',
+    'titleZh',
+    'keySentenceJa',
+    'keySentenceRuby',
+    'keySentenceZh',
+    'summaryZh',
+    'vocabulary',
+  ],
 };
 
 const NEWS_BATCH_SCHEMA = {
@@ -214,9 +228,13 @@ ${listText}
 【每篇新聞嚴格輸出要求】
 1. index：對應上方輸入的 index 整數。
 2. titleReading：將日文標題轉為完整平假名讀音（含空格斷詞）。
-3. titleZh：自然流暢的繁體中文新聞標題翻譯。
-4. summaryZh：撰寫約 110～140 個繁體中文字的新聞重點概要，條理清晰、忠於原文。
-5. vocabulary：挑選 6 個出現在該篇新聞領域中的「JLPT N3～N1 核心生詞」。
+3. titleRuby：日文標題的振假名標記版，僅在漢字詞後方加上 [平假名]（例如：東京[とうきょう]23区[く]の消費者物価指数[しょうひしゃぶっかしすう]），非漢字不加括號。
+4. titleZh：自然流暢的繁體中文新聞標題翻譯。
+5. keySentenceJa：撰寫 1～2 句精簡自然的日文新聞重點短句（約 45～85 字，以原創改寫摘要方式呈現重點，並自然融入下方挑選的 1～2 個核心生詞）。
+6. keySentenceRuby：keySentenceJa 的 漢字[かな] 振假名標記版。
+7. keySentenceZh：keySentenceJa 的自然繁體中文翻譯。
+8. summaryZh：撰寫約 110～140 個繁體中文字的新聞重點概要，條理清晰、忠於原文。
+9. vocabulary：挑選 6 個出現在該篇新聞領域中的「JLPT N3～N1 核心生詞」。
    - **絕對過濾掉 JLPT N5～N4 基礎單字**（特別排除 食べる、高い、人、日本、会社、時間、今日、出席、説明、会議、確認、必要、理由、準備、利用 等 N4 以下常見詞）。
    - 優先挑選 N1、N2 程度以及新聞高頻複合詞（如 補正予算、与野党、深刻化、懸念、見極める 等）。
    - jlpt 欄位只能填 "N1"、"N2" 或 "N3"。
@@ -234,8 +252,11 @@ export async function analyzeVspoClipsBatch(apiKey, clips) {
         `[影片 index=${idx}]
 - 影片標題：${c.titleJa}
 - 剪輯頻道：${c.channelName}
+- 影片長度：${c.duration}${c.durationSeconds ? `（共 ${c.durationSeconds} 秒）` : ''}
 - 登場成員：${c.memberNames.join('、') || 'ぶいすぽっ！成員'}
-- 影片說明摘錄：${c.description?.slice(0, 450) || '無'}`
+- 影片說明摘錄：${c.description?.slice(0, 400) || '無'}${
+          c.transcriptExcerpt ? `\n- 日文字幕摘錄（含真實時間軸）：\n${c.transcriptExcerpt}` : ''
+        }`
     )
     .join('\n\n');
 
@@ -249,8 +270,9 @@ ${listText}
 3. gameOrTopic：辨識影片主題（如 VALORANT、Apex Legends、Street Fighter 6、LoL、Overwatch 2、雑談・コラボ 等）。
 4. contextSummaryZh：用 70～110 字繁體中文介紹該剪輯的情境看點與對話氛圍（語氣生動自然，不捏造具體未提及的勝負結果）。
 5. slangVocab：列出 **剛好 5 個** 聽懂該遊戲／雜談題材必備的「口語單字 / VTuber 常用語」。
+   - 若上方有提供「日文字幕摘錄」，請優先從字幕實際出現的口語表現取材並填入對應的真實 [MM:SS] 時間標記。
    - tag 可選：FPS術語、格鬥遊戲術語、MOBA術語、遊戲用語、VTuber常用語、日常口語、網路略語、擬態詞。
-   - timestamp 給出合理的參考時間標記格式（如 "00:45"、"01:30"、"02:15"）。
+   - timestamp 格式為 "MM:SS"，**必須嚴格小於該影片的「影片長度」**（例如片長 01:19 時絕不可給出超過 01:10 的時間點）。
    - exampleJa 與 exampleZh 須貼合該成員說話口吻與主題。
 6. grammarPoints：列出 **3 個** 在該類型實況對話高頻出現的「實用日文口語文法 / 語氣助詞解析」（如 〜じゃん、〜ってば、〜ちゃう、〜んだけど、〜てか、〜かなって 等）。
    - connection 說明接續方式，nuance 簡述語氣色彩，explanationZh 以繁體中文說明聽力辨識重點與語感。`;

@@ -16,6 +16,8 @@ export function WeightDrawer({
   isOpen,
   onClose,
   memberWeights,
+  weightMode = 'max',
+  onChangeWeightMode,
   onChangeWeight,
   onSetAllWeights,
   onRandomizeWeights,
@@ -154,6 +156,30 @@ export function WeightDrawer({
               <span>隨機權重</span>
             </button>
           </div>
+
+          {onChangeWeightMode && (
+            <div className="weight-mode-row" role="group" aria-label="多人同台權重計算方式">
+              <span className="weight-mode-label">多人同台計分：</span>
+              <button
+                type="button"
+                aria-pressed={weightMode === 'max'}
+                className={`preset-btn ${weightMode === 'max' ? 'active' : ''}`}
+                onClick={() => onChangeWeightMode('max')}
+                title="以影片中權重最高的成員為主（其餘同台成員加計 15%），避免多人合集稀釋單推機率"
+              >
+                單推優先
+              </button>
+              <button
+                type="button"
+                aria-pressed={weightMode === 'sum'}
+                className={`preset-btn ${weightMode === 'sum' ? 'active' : ''}`}
+                onClick={() => onChangeWeightMode('sum')}
+                title="將同台所有正權重成員分數直接相加"
+              >
+                全員加總
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="drawer-body">

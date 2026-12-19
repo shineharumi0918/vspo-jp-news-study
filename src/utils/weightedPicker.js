@@ -1,14 +1,26 @@
 /**
  * 計算候選切り抜き影片的加權分數與命中機率。
- * 若一部影片有多位成員同台，取參與成員的權重總和（若任一為 0 不影響其他同台成員；若全部為 0 則該影片權重為 0）。
+ * mode:
+ * - 'sum'（預設，相容既有測試）：取參與成員權重總和。
+ * - 'max'（單推優先）：以同台最高權重成員為主，其餘正權重成員僅加計 15%，避免多人大合集稀釋單推機率。
  */
-export function computeClipWeights(candidates, memberWeights) {
+export function computeClipWeights(candidates, memberWeights, { mode = 'sum' } = {}) {
   const scored = candidates.map((clip) => {
     const memberBreakdown = clip.memberIds.map((id) => ({
       id,
       weight: Math.max(0, Number(memberWeights[id] ?? 0)),
     }));
-    const rawScore = memberBreakdown.reduce((sum, item) => sum + item.weight, 0);
+    const sumWeights = memberBreakdown.reduce((sum, item) => sum + item.weight, 0);
+    const maxWeight = memberBreakdown.reduce((max, item) => Math.max(max, item.weight), 0);
+
+    let rawScore = sumWeights;
+    if (mode === 'max') {
+      rawScore =
+        maxWeight > 0
+          ? Number((maxWeight + 0.15 * (sumWeights - maxWeight)).toFixed(2))
+          : 0;
+    }
+
     return {
       clip,
       rawScore,
@@ -26,16 +38,13 @@ export function computeClipWeights(candidates, memberWeights) {
 
 /**
  * 依據成員權重加權隨機抽選 1 部影片。
- * @param {Array} candidates 過去 24 小時內的切り抜き候選影片
- * @param {Object} memberWeights 成員 ID -> 權重 (0~10)
- * @param {string|null} excludeId 重抽時可選填，盡量避免連續抽中同一部（僅在有多個非 0 權重候選時生效）
  */
-export function pickWeightedClip(candidates, memberWeights, excludeId = null) {
+export function pickWeightedClip(candidates, memberWeights, excludeId = null, { mode = 'sum' } = {}) {
   if (!candidates || candidates.length === 0) {
     return { selected: null, scoredPool: [], isZeroWeightFallback: false };
   }
 
-  const scoredPool = computeClipWeights(candidates, memberWeights);
+  const scoredPool = computeClipWeights(candidates, memberWeights, { mode });
   const nonZeroPool = scoredPool.filter((item) => item.rawScore > 0);
 
   if (nonZeroPool.length === 0) {

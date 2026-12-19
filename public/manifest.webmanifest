@@ -1,0 +1,19 @@
+{
+  "name": "日語時事 × ぶいすぽっ！每日學習誌",
+  "short_name": "日語每日誌",
+  "description": "結合日本每日時事新聞（JLPT N3–N1 生詞解析）與ぶいすぽっ！（VSPO!）24 小時切り抜き聽力訓練的個人日語學習誌。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2eb",
+  "theme_color": "#f5f2eb",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

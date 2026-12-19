@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   Tv,
   Shuffle,
@@ -14,38 +14,76 @@ import {
   Volume2,
   Play,
   Eye,
+  RotateCcw,
+  RotateCw,
+  Repeat,
+  X,
+  Bookmark,
+  BookmarkCheck,
+  Mic,
+  Square,
+  FileText,
 } from 'lucide-react';
 import { VSPO_MEMBER_MAP } from '../data/vspoMembers';
 import { parseTimestampToSeconds } from '../utils/tts';
+import { formatRelativeHours } from '../utils/jpText';
+import { isVocabMastered } from '../utils/vocabStorage';
 import { useTtsPlayer } from '../hooks/useTtsPlayer';
+import { useYouTubePlayer } from '../hooks/useYouTubePlayer';
+import { useShadowRecorder } from '../hooks/useShadowRecorder';
 
-export function VspoClipSection({
+const PLAYBACK_RATES = [0.75, 0.85, 1.0];
+
+function formatLoopClock(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+export const VspoClipSection = memo(function VspoClipSection({
   selectedScored,
   scoredPool,
   isZeroWeightFallback,
   isLiveMode,
   memberWeights,
+  masteredVocab,
   showReadings = true,
   hideMeanings = false,
   ttsRate = 1.0,
+  volume = 1.0,
   onReroll,
   onSelectPreview,
   onOpenWeights,
+  onToggleMastered,
+  onStudyActivity,
   onTtsUnavailable,
 }) {
   const [poolExpanded, setPoolExpanded] = useState(false);
-  const [seekState, setSeekState] = useState(null);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
+  const [blindTranscript, setBlindTranscript] = useState(false);
   const [revealedIds, setRevealedIds] = useState({});
+  const [playerActivated, setPlayerActivated] = useState(false);
+  const playerWrapRef = useRef(null);
+
+  const currentClipId = selectedScored?.clip?.id || null;
+  const videoId = selectedScored?.clip?.youtubeId || '';
+  const preferredVideoRate = ttsRate < 1 ? 0.75 : 1.0;
+
   const { speakingId, ttsAvailable, toggleSpeak } = useTtsPlayer({
     rate: ttsRate,
+    volume,
+    scopeToken: currentClipId,
     onNoVoice: onTtsUnavailable,
   });
 
-  const currentClipId = selectedScored?.clip?.id || null;
-
-  useEffect(() => {
-    setSeekState(null);
-  }, [currentClipId]);
+  const player = useYouTubePlayer({
+    videoId,
+    preferredRate: preferredVideoRate,
+    volume,
+    enabled: playerActivated,
+  });
+  const recorder = useShadowRecorder(currentClipId, volume);
 
   useEffect(() => {
     setRevealedIds({});
@@ -56,6 +94,20 @@ export function VspoClipSection({
   }
 
   const { clip, probability, rawScore } = selectedScored;
+  const currentClipIndex = Math.max(
+    0,
+    scoredPool.findIndex((item) => item.clip.id === clip.id)
+  );
+  const maxDurationSec = clip.durationSeconds || parseTimestampToSeconds(clip.duration) || 0;
+
+  const scrollPlayerIntoViewIfNeeded = () => {
+    const el = playerWrapRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 72 || rect.bottom > window.innerHeight) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
 
   const handleSpeak = (id, text) => toggleSpeak(id, text);
   const toggleReveal = (key) => {
@@ -65,12 +117,16 @@ export function VspoClipSection({
   const handleJumpTimestamp = (timestamp) => {
     const seconds = parseTimestampToSeconds(timestamp);
     if (seconds === null) return;
-    setSeekState({ seconds, nonce: Date.now() });
+    if (maxDurationSec > 0 && seconds >= maxDurationSec) return;
+    setPlayerActivated(true);
+    scrollPlayerIntoViewIfNeeded();
+    player.seekTo(seconds, true);
+    onStudyActivity?.('vspo');
   };
 
-  const embedUrl =
-    seekState !== null
-      ? `https://www.youtube.com/embed/${clip.youtubeId}?rel=0&start=${seekState.seconds}&autoplay=1`
+  const fallbackEmbedUrl =
+    player.fallbackSeek !== null
+      ? `https://www.youtube.com/embed/${clip.youtubeId}?rel=0&start=${player.fallbackSeek.seconds}&autoplay=1`
       : `https://www.youtube.com/embed/${clip.youtubeId}?rel=0`;
 
   const youtubeActionUrl = isLiveMode
@@ -78,6 +134,13 @@ export function VspoClipSection({
     : `https://www.youtube.com/results?search_query=${encodeURIComponent(
         `${clip.memberIds.map((id) => VSPO_MEMBER_MAP[id]?.name || '').join(' ')} ぶいすぽ 切り抜き`
       )}`;
+
+  const loopLabel =
+    player.loopA === null
+      ? '設 A 點'
+      : player.loopB === null
+        ? `A ${formatLoopClock(player.loopA)} → 設 B 點`
+        : `循環 ${formatLoopClock(player.loopA)}–${formatLoopClock(player.loopB)}`;
 
   return (
     <section id="vspo-section" className="vspo-section" aria-labelledby="vspo-heading">
@@ -102,7 +165,7 @@ export function VspoClipSection({
           </button>
           <button type="button" className="btn-reroll" onClick={onReroll}>
             <Shuffle size={15} />
-            <span>依權重重新抽選</span>
+            <span>換一部（{currentClipIndex + 1}/{scoredPool.length}）</span>
           </button>
         </div>
       </div>
@@ -120,18 +183,134 @@ export function VspoClipSection({
       )}
 
       <div className="vspo-theater-grid">
-        {/* Left: Player + Metadata */}
+        {/* Left: Player + Shadowing Bar + Metadata */}
         <div className="player-card">
-          <div className="video-frame-wrap">
-            <iframe
-              key={`${clip.youtubeId}-${seekState?.nonce || 'init'}`}
-              src={embedUrl}
-              title={clip.titleJa}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+          <div ref={playerWrapRef} className="video-frame-wrap">
+            {!playerActivated ? (
+              <button
+                type="button"
+                className="yt-facade-btn"
+                onClick={() => {
+                  setPlayerActivated(true);
+                  onStudyActivity?.('vspo');
+                }}
+                aria-label={`載入並播放影片：${clip.titleJa}`}
+              >
+                <img
+                  src={`https://i.ytimg.com/vi/${clip.youtubeId}/hqdefault.jpg`}
+                  alt={clip.titleJa}
+                  className="yt-facade-thumb"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="yt-facade-scrim" aria-hidden="true" />
+                <span className="yt-facade-play" aria-hidden="true">
+                  <Play size={26} fill="currentColor" />
+                </span>
+                <span className="yt-facade-caption">點擊載入並播放影片</span>
+                {clip.duration && (
+                  <span className="yt-facade-duration mono-text">{clip.duration}</span>
+                )}
+              </button>
+            ) : player.useFallbackIframe ? (
+              <iframe
+                key={`${clip.youtubeId}-${player.fallbackSeek?.nonce || 'init'}`}
+                src={fallbackEmbedUrl}
+                title={clip.titleJa}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <div ref={player.containerRef} className="yt-player-host" />
+            )}
           </div>
+
+          <div className="shadowing-bar" role="toolbar" aria-label="精聽跟讀播放控制">
+            <div className="shadowing-group">
+              <button
+                type="button"
+                className="btn-shadow"
+                onClick={() => player.seekRelative(-5)}
+                disabled={!player.ready}
+                title="倒退 5 秒重聽"
+              >
+                <RotateCcw size={13} />
+                <span>-5秒</span>
+              </button>
+              <button
+                type="button"
+                className="btn-shadow"
+                onClick={() => player.seekRelative(5)}
+                disabled={!player.ready}
+                title="快轉 5 秒"
+              >
+                <RotateCw size={13} />
+                <span>+5秒</span>
+              </button>
+              <button
+                type="button"
+                className={`btn-shadow ${player.loopA !== null ? 'is-active' : ''}`}
+                onClick={player.markLoopPoint}
+                disabled={!player.ready}
+                title="依序點擊設定 A 點與 B 點，自動區間循環精聽"
+              >
+                <Repeat size={13} />
+                <span className="mono-text">{loopLabel}</span>
+              </button>
+              {player.loopA !== null && (
+                <button
+                  type="button"
+                  className="btn-shadow btn-shadow-clear"
+                  onClick={player.clearLoop}
+                  aria-label="清除 A-B 循環"
+                  title="清除 A-B 循環"
+                >
+                  <X size={13} />
+                </button>
+              )}
+              {recorder.supported && (
+                <button
+                  type="button"
+                  className={`btn-shadow ${recorder.isRecording ? 'is-recording' : ''}`}
+                  onClick={() => {
+                    recorder.toggleRecord();
+                    onStudyActivity?.('vspo');
+                  }}
+                  title="本機跟讀錄音（最長 20 秒，不上傳雲端）"
+                >
+                  {recorder.isRecording ? <Square size={12} /> : <Mic size={13} />}
+                  <span>{recorder.isRecording ? '停止錄音' : '跟讀錄音'}</span>
+                </button>
+              )}
+              {recorder.hasRecording && (
+                <button
+                  type="button"
+                  className={`btn-shadow ${recorder.isPlayingBack ? 'is-active' : ''}`}
+                  onClick={recorder.togglePlayback}
+                  title="播放剛剛錄下的跟讀發音"
+                >
+                  <Play size={12} />
+                  <span>{recorder.isPlayingBack ? '播放中' : '回放錄音'}</span>
+                </button>
+              )}
+            </div>
+
+            <div className="shadowing-speeds" role="group" aria-label="影片播放速度">
+              {PLAYBACK_RATES.map((rate) => (
+                <button
+                  key={rate}
+                  type="button"
+                  className={`btn-shadow-rate mono-text ${player.playbackRate === rate ? 'is-active' : ''}`}
+                  onClick={() => player.setRate(rate)}
+                  disabled={!player.ready}
+                >
+                  {rate === 1 ? '1.0' : rate}x
+                </button>
+              ))}
+            </div>
+          </div>
+          {recorder.error && <div className="recorder-error-note">{recorder.error}</div>}
 
           <div className="clip-info-body">
             <div className="clip-tags-row">
@@ -167,7 +346,7 @@ export function VspoClipSection({
               <span>頻道：{clip.channelName}</span>
               <span>
                 <Clock size={12} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
-                {clip.publishedHoursAgo} 小時前發布 · 時長 {clip.duration}
+                {formatRelativeHours(clip.publishedAt, clip.publishedHoursAgo)} · 時長 {clip.duration}
               </span>
               <span>
                 <Gamepad2 size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
@@ -177,10 +356,58 @@ export function VspoClipSection({
 
             <div className="clip-context-box">{clip.contextSummaryZh}</div>
 
+            {Array.isArray(clip.transcriptLines) && clip.transcriptLines.length > 0 && (
+              <div className="transcript-drawer">
+                <div className="transcript-drawer-head">
+                  <button
+                    type="button"
+                    className="transcript-toggle-btn"
+                    onClick={() => setTranscriptOpen((prev) => !prev)}
+                  >
+                    <FileText size={13} />
+                    <span>互動日文字幕（{clip.transcriptLines.length} 句）</span>
+                    {transcriptOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  </button>
+                  {transcriptOpen && (
+                    <button
+                      type="button"
+                      className={`btn-shadow ${blindTranscript ? 'is-active' : ''}`}
+                      onClick={() => setBlindTranscript((prev) => !prev)}
+                    >
+                      <Eye size={12} />
+                      <span>{blindTranscript ? '盲聽遮罩中' : '盲聽遮罩'}</span>
+                    </button>
+                  )}
+                </div>
+                {transcriptOpen && (
+                  <div className="transcript-list">
+                    {clip.transcriptLines.map((line, idx) => (
+                      <button
+                        key={`${line.sec}-${idx}`}
+                        type="button"
+                        className={`transcript-line ${blindTranscript ? 'is-blind' : ''}`}
+                        onClick={() => {
+                          setPlayerActivated(true);
+                          scrollPlayerIntoViewIfNeeded();
+                          player.seekTo(line.sec, true);
+                          onStudyActivity?.('vspo');
+                        }}
+                      >
+                        <span className="transcript-time mono-text">{line.time}</span>
+                        <span className="transcript-text jp-text">{line.text}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="mock-video-footnote">
               <span>
                 {isLiveMode
-                  ? '資料來源：過去 24 小時內發布的 ぶいすぽっ！日文切り抜き候選池（依權重抽選）'
+                  ? clip.hasTranscript
+                    ? '資料來源：24h 日文切り抜き（已結合真實日文字幕時間軸解析）'
+                    : '資料來源：過去 24 小時內發布的 ぶいすぽっ！日文切り抜き候選池（依權重抽選）'
                   : '示範資料模式：目前內嵌官方公開示範影片，執行排程更新後將載入即時剪輯。'}
               </span>
               <a href={youtubeActionUrl} target="_blank" rel="noopener noreferrer">
@@ -201,11 +428,28 @@ export function VspoClipSection({
             <div className="slang-list">
               {clip.slangVocab.map((item) => {
                 const seekSeconds = parseTimestampToSeconds(item.timestamp);
-                const canJump = seekSeconds !== null && seekSeconds > 0;
+                const isWithinDuration =
+                  seekSeconds !== null &&
+                  seekSeconds >= 0 &&
+                  (maxDurationSec <= 0 || seekSeconds < maxDurationSec);
+                const canJump = isWithinDuration && seekSeconds > 0;
                 const termSpeakId = `slang:${clip.id}:${item.term}`;
                 const exSpeakId = `slang-ex:${clip.id}:${item.term}`;
                 const revealKey = `slang:${clip.id}:${item.term}`;
                 const isMasked = hideMeanings && !revealedIds[revealKey];
+
+                const vocabPayload = {
+                  sourceType: 'slang',
+                  word: item.term,
+                  reading: item.reading || '',
+                  tag: item.tag || 'VSPO 口語',
+                  pos: item.tag || '口語',
+                  meaningZh: item.meaningZh || '',
+                  exampleJa: item.exampleJa || '',
+                  exampleZh: item.exampleZh || '',
+                  usageNote: `出自 ${clip.gameOrTopic || 'VSPO 剪輯'}`,
+                };
+                const isSaved = isVocabMastered(masteredVocab, vocabPayload);
 
                 return (
                   <div key={item.term} className="slang-item">
@@ -224,27 +468,40 @@ export function VspoClipSection({
                               type="button"
                               className="timestamp-chip is-clickable mono-text"
                               onClick={() => handleJumpTimestamp(item.timestamp)}
-                              title={`跳轉播放器至參考時間點 ${item.timestamp}`}
+                              title={`無縫跳轉播放器至 ${item.timestamp}`}
                             >
                               <Play size={10} />
                               <span>{item.timestamp}</span>
                             </button>
-                          ) : (
+                          ) : isWithinDuration ? (
                             <span className="timestamp-chip mono-text">{item.timestamp}</span>
-                          )}
+                          ) : null}
                         </div>
                       </div>
-                      {ttsAvailable && (
-                        <button
-                          type="button"
-                          className={`btn-tts is-dark ${speakingId === termSpeakId ? 'is-speaking' : ''}`}
-                          onClick={() => handleSpeak(termSpeakId, item.reading || item.term)}
-                          aria-label={`朗讀口語 ${item.term}`}
-                          title="朗讀發音"
-                        >
-                          <Volume2 size={13} />
-                        </button>
-                      )}
+                      <div className="dark-card-actions">
+                        {onToggleMastered && (
+                          <button
+                            type="button"
+                            className={`btn-dark-save ${isSaved ? 'is-saved' : ''}`}
+                            onClick={() => onToggleMastered(vocabPayload)}
+                            aria-label={isSaved ? `從複習本移除 ${item.term}` : `收錄 ${item.term} 至複習本`}
+                            title={isSaved ? '已收錄至複習本（點擊移除）' : '收錄至跨日複習本'}
+                          >
+                            {isSaved ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
+                          </button>
+                        )}
+                        {ttsAvailable && (
+                          <button
+                            type="button"
+                            className={`btn-tts is-dark ${speakingId === termSpeakId ? 'is-speaking' : ''}`}
+                            onClick={() => handleSpeak(termSpeakId, item.reading || item.term)}
+                            aria-label={`朗讀口語 ${item.term}`}
+                            title="朗讀發音"
+                          >
+                            <Volume2 size={13} />
+                          </button>
+                        )}
+                      </div>
                     </div>
                     {isMasked ? (
                       <button
@@ -292,9 +549,35 @@ export function VspoClipSection({
                 const revealKey = `grammar:${clip.id}:${gp.pattern}`;
                 const isMasked = hideMeanings && !revealedIds[revealKey];
 
+                const grammarPayload = {
+                  sourceType: 'grammar',
+                  word: gp.pattern,
+                  reading: '',
+                  tag: '口語文法',
+                  pos: gp.connection || '口語文法',
+                  meaningZh: gp.explanationZh || '',
+                  exampleJa: gp.exampleJa || '',
+                  exampleZh: gp.exampleZh || '',
+                  usageNote: gp.nuance ? `語氣：${gp.nuance}` : '',
+                };
+                const isSaved = isVocabMastered(masteredVocab, grammarPayload);
+
                 return (
                   <div key={gp.pattern} className="grammar-item">
-                    <div className="grammar-pattern jp-text">{gp.pattern}</div>
+                    <div className="grammar-head-row">
+                      <div className="grammar-pattern jp-text">{gp.pattern}</div>
+                      {onToggleMastered && (
+                        <button
+                          type="button"
+                          className={`btn-dark-save ${isSaved ? 'is-saved' : ''}`}
+                          onClick={() => onToggleMastered(grammarPayload)}
+                          aria-label={isSaved ? `從複習本移除 ${gp.pattern}` : `收錄 ${gp.pattern} 至複習本`}
+                          title={isSaved ? '已收錄至複習本（點擊移除）' : '收錄至跨日複習本'}
+                        >
+                          {isSaved ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
+                        </button>
+                      )}
+                    </div>
                     <div className="grammar-meta">
                       <span>接續：{gp.connection}</span>
                       {!isMasked && <span className="grammar-nuance">語氣：{gp.nuance}</span>}
@@ -364,7 +647,7 @@ export function VspoClipSection({
                       {entry.clip.titleJa}
                     </div>
                     <div className="pool-row-members">
-                      <span>{entry.clip.publishedHoursAgo} 小時前</span>
+                      <span>{formatRelativeHours(entry.clip.publishedAt, entry.clip.publishedHoursAgo)}</span>
                       <span>•</span>
                       {entry.memberBreakdown.map(({ id, weight }) => {
                         const member = VSPO_MEMBER_MAP[id];
@@ -414,4 +697,4 @@ export function VspoClipSection({
       </div>
     </section>
   );
-}
+});

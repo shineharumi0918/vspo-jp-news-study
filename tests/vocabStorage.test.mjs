@@ -4,11 +4,22 @@ import {
   LEGACY_MASTERED_KEY_V1,
   MASTERED_STORAGE_KEY_V2,
   buildAnkiCsv,
+  buildBackupPayload,
   getVocabKey,
+  isVocabDue,
   isVocabMastered,
   loadMasteredVocab,
+  parseBackupPayload,
+  reviewVocabEntry,
   toggleMasteredVocabEntry,
 } from '../src/utils/vocabStorage.js';
+import {
+  findHighlightMatches,
+  formatRelativeHours,
+  parseRubySegments,
+} from '../src/utils/jpText.js';
+import { buildQuizQuestions, maskTargetInSentence } from '../src/utils/quizEngine.js';
+import { computeStreakSummary, recordStudyAction } from '../src/utils/studyActivity.js';
 import {
   getActiveSpeakingId,
   isJapaneseVoice,
@@ -121,4 +132,117 @@ test('subscribeActiveSpeakingId and stopSpeaking maintain clean global playback 
   assert.equal(getActiveSpeakingId(), null);
   unsubscribe();
   assert.deepEqual(seen, []);
+});
+
+test('parseRubySegments, findHighlightMatches, and formatRelativeHours handle Japanese learning text cleanly', () => {
+  const ruby = parseRubySegments('東京[とうきょう]23区[く]の物価[ぶっか]');
+  assert.deepEqual(ruby, [
+    { type: 'ruby', base: '東京', reading: 'とうきょう' },
+    { type: 'text', value: '23' },
+    { type: 'ruby', base: '区', reading: 'く' },
+    { type: 'text', value: 'の' },
+    { type: 'ruby', base: '物価', reading: 'ぶっか' },
+  ]);
+
+  // 動詞活用與サ変動詞高亮驗證
+  const verbMatches = findHighlightMatches('今後の動向を見極めた上で判断する。', '見極める');
+  assert.equal(verbMatches.some((m) => m.highlight && m.text.startsWith('見極め')), true);
+
+  const suruMatches = findHighlightMatches('物価高が深刻化している。', '深刻化する');
+  assert.equal(suruMatches.some((m) => m.highlight && m.text.startsWith('深刻化し')), true);
+
+  const now = Date.UTC(2026, 11, 19, 12, 0, 0);
+  assert.equal(formatRelativeHours('2026-12-19T09:00:00.000Z', 1, now), '3 小時前發布');
+  assert.equal(formatRelativeHours('', 5, now), '5 小時前發布');
+});
+
+test('unified vocabStorage supports slang/grammar entries, SRS review intervals, and backup restore', () => {
+  const slang = {
+    sourceType: 'slang',
+    word: '神エイム',
+    reading: 'かみえいむ',
+    tag: 'FPS術語',
+    meaningZh: '神級瞄準',
+    exampleJa: '今の神エイムやばい！',
+    exampleZh: '剛剛那波神瞄超猛！',
+  };
+  const grammar = {
+    sourceType: 'grammar',
+    word: '〜じゃん',
+    pos: '普通形 + じゃん',
+    meaningZh: '表示確認或驚訝語氣',
+    exampleJa: 'これ罠じゃん！',
+    exampleZh: '這不是陷阱嗎！',
+  };
+
+  let store = toggleMasteredVocabEntry({}, slang, '2026-12-10');
+  store = toggleMasteredVocabEntry(store, grammar, '2026-12-10');
+  const slangKey = getVocabKey(slang);
+  assert.equal(slangKey, 'slang:神エイム:かみえいむ');
+  assert.equal(isVocabMastered(store, slang), true);
+  assert.equal(isVocabMastered(store, grammar), true);
+  assert.equal(isVocabDue(store[slangKey], '2026-12-11'), true);
+  assert.equal(isVocabDue(store[slangKey], '2026-12-10'), false);
+
+  // SRS 評級：good 進階至 Lv.1（+3 天），again 重設為 Lv.0（+1 天）
+  store = reviewVocabEntry(store, slangKey, 'good', '2026-12-11');
+  assert.equal(store[slangKey].srsLevel, 1);
+  assert.equal(store[slangKey].nextReviewAt, '2026-12-14');
+  assert.equal(store[slangKey].reviewCount, 1);
+
+  store = reviewVocabEntry(store, slangKey, 'again', '2026-12-14');
+  assert.equal(store[slangKey].srsLevel, 0);
+  assert.equal(store[slangKey].nextReviewAt, '2026-12-15');
+
+  const csv = buildAnkiCsv([store[slangKey]]);
+  assert.ok(csv.includes('vspo-slang FPS術語'));
+
+  const backup = buildBackupPayload({
+    memberWeights: { 'kaga-sumire': 9 },
+    masteredVocab: store,
+    studyPrefs: { showReadings: false, volume: 65, muted: true },
+  });
+  const restored = parseBackupPayload(JSON.stringify(backup));
+  assert.equal(restored.memberWeights['kaga-sumire'], 9);
+  assert.equal(restored.studyPrefs.showReadings, false);
+  assert.equal(restored.studyPrefs.volume, 65);
+  assert.equal(restored.studyPrefs.muted, true);
+  assert.equal(isVocabMastered(restored.masteredVocab, slang), true);
+});
+
+test('quizEngine creates cloze and listening questions with unique options', () => {
+  assert.equal(
+    maskTargetInSentence('今後の動向を見極めた上で判断する。', '見極める'),
+    '今後の動向を【＿＿】上で判断する。'
+  );
+
+  const entries = [
+    { key: 'k1', word: '見極める', reading: 'みきわめる', meaningZh: '看清、判斷', exampleJa: '動向を見極めた。', exampleZh: '看清了動向。' },
+    { key: 'k2', word: '懸念', reading: 'けねん', meaningZh: '擔憂', exampleJa: '影響が懸念される。', exampleZh: '影響令人擔憂。' },
+    { key: 'k3', word: '把握', reading: 'はあく', meaningZh: '掌握', exampleJa: '現状を把握する。', exampleZh: '掌握現狀。' },
+    { key: 'k4', word: '贈呈', reading: 'ぞうてい', meaningZh: '贈送', exampleJa: '特産品が贈呈された。', exampleZh: '贈送了特產。' },
+  ];
+
+  const cloze = buildQuizQuestions(entries, entries, { mode: 'cloze', maxCount: 2, rng: () => 0.25 });
+  assert.equal(cloze.length, 2);
+  assert.equal(cloze[0].questionType, 'cloze');
+  assert.equal(cloze[0].options.length, 4);
+  assert.equal(cloze[0].options.filter((o) => o.isCorrect).length, 1);
+
+  const listening = buildQuizQuestions(entries, entries, { mode: 'listening', maxCount: 2, rng: () => 0.5 });
+  assert.equal(listening[0].questionType, 'listening');
+  assert.equal(listening[0].options.length, 4);
+});
+
+test('studyActivity computes consecutive daily streak and 7-day history', () => {
+  let map = {};
+  map = recordStudyAction(map, 'vocab', '2026-12-17');
+  map = recordStudyAction(map, 'review', '2026-12-18');
+  map = recordStudyAction(map, 'quiz', '2026-12-19');
+
+  const summary = computeStreakSummary(map, '2026-12-19');
+  assert.equal(summary.streak, 3);
+  assert.equal(summary.todayActive, true);
+  assert.equal(summary.last7Days.length, 7);
+  assert.equal(summary.last7Days.filter((d) => d.active).length, 3);
 });

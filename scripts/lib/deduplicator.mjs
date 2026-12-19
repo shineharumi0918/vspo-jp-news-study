@@ -154,6 +154,31 @@ export function buildUpdatedHistory(
   };
 }
 
+/**
+ * 保留近 retentionDays 天內的歷史存檔日期（YYYY-MM-DD，由新到舊排序）。
+ */
+export function pruneArchiveDates(
+  dates = [],
+  todayDate,
+  retentionDays = DEFAULT_HISTORY_RETENTION_DAYS
+) {
+  const todayMs = parseDateToUtcMs(todayDate);
+  const cutoffMs = Number.isNaN(todayMs)
+    ? NaN
+    : todayMs - (Math.max(1, retentionDays) - 1) * 24 * 60 * 60 * 1000;
+
+  const valid = new Set();
+  for (const raw of [...dates, todayDate]) {
+    const cleaned = String(raw || '').replace(/\.json$/i, '').trim();
+    const ms = parseDateToUtcMs(cleaned);
+    if (Number.isNaN(ms)) continue;
+    if (!Number.isNaN(cutoffMs) && (ms < cutoffMs || ms > todayMs)) continue;
+    valid.add(cleaned);
+  }
+
+  return [...valid].sort((a, b) => b.localeCompare(a)).slice(0, Math.max(1, retentionDays));
+}
+
 const EXCLUDED_NEWS_TITLE_PATTERNS = [
   /【動画】\s*Pickup\s*NEWS/i,
   /\bPickup\s*NEWS\b/i,
@@ -261,6 +286,8 @@ export function selectDiverseClipPool(clips, maxPool = 8, previousVideoIds = new
         ...prev,
         description: mergedDescription,
         memberIds: mergedMemberIds,
+        durationSeconds: prev.durationSeconds || clip.durationSeconds || 0,
+        publishedAt: prev.publishedAt || clip.publishedAt || '',
       });
     }
   }

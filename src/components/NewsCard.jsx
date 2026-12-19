@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import {
   ExternalLink,
   BookOpen,
@@ -7,10 +7,14 @@ import {
   Eye,
   Check,
   Volume2,
+  ListMusic,
+  Square,
+  Brain,
 } from 'lucide-react';
 import { getVocabKey, isVocabMastered } from '../utils/vocabStorage';
 import { useTtsPlayer } from '../hooks/useTtsPlayer';
 import { HighlightedText } from './HighlightedText';
+import { RubyText } from './RubyText';
 
 const CATEGORY_CLASS = {
   politics: 'cat-politics',
@@ -18,20 +22,26 @@ const CATEGORY_CLASS = {
   society: 'cat-society',
 };
 
-export function NewsCard({
+export const NewsCard = memo(function NewsCard({
   article,
   currentDate,
   showReadings,
   hideMeanings,
   ttsRate = 1.0,
+  ttsVolume = 1.0,
   masteredVocab,
   onToggleMastered,
+  onStartQuiz,
   onTtsUnavailable,
 }) {
   const [vocabExpanded, setVocabExpanded] = useState(true);
   const [revealedIds, setRevealedIds] = useState({});
-  const { speakingId, ttsAvailable, toggleSpeak } = useTtsPlayer({
+  const queueId = `article:${article.id}`;
+  const { speakingId, activeQueueId, ttsAvailable, toggleSpeak, toggleQueue } = useTtsPlayer({
     rate: ttsRate,
+    volume: ttsVolume,
+    scopeToken: article.id,
+    queueScope: queueId,
     onNoVoice: onTtsUnavailable,
   });
 
@@ -46,9 +56,36 @@ export function NewsCard({
 
   const handleSpeak = (id, text) => toggleSpeak(id, text);
 
+  const isQueueActive = activeQueueId === queueId;
+
+  const handleTogglePlaylist = () => {
+    const items = [];
+    for (const vocab of article.vocabulary) {
+      const vocabKey = getVocabKey(vocab);
+      const revealKey = `${article.id}:${vocabKey}`;
+      items.push({
+        id: `word:${revealKey}`,
+        text: vocab.reading || vocab.word,
+        pauseAfterMs: 550,
+      });
+      if (vocab.exampleJa) {
+        items.push({
+          id: `ex:${revealKey}`,
+          text: vocab.exampleJa,
+          pauseAfterMs: 850,
+        });
+      }
+    }
+    toggleQueue(queueId, items);
+  };
+
   const masteredInArticle = article.vocabulary.filter((v) =>
     isVocabMastered(masteredVocab, v)
   ).length;
+
+  const hasTitleRuby = Boolean(article.titleRuby && article.titleRuby.includes('['));
+  const keySentenceRevealKey = `keySentence:${article.id}`;
+  const isKeySentenceMasked = hideMeanings && !revealedIds[keySentenceRevealKey];
 
   return (
     <article className="news-card">
@@ -74,7 +111,13 @@ export function NewsCard({
         </div>
 
         <div className="news-title-row">
-          <h3 className="news-title-ja jp-text">{article.titleJa}</h3>
+          <h3 className={`news-title-ja jp-text ${hasTitleRuby && showReadings ? 'has-ruby' : ''}`}>
+            {hasTitleRuby ? (
+              <RubyText text={article.titleRuby} showReadings={showReadings} />
+            ) : (
+              article.titleJa
+            )}
+          </h3>
           {ttsAvailable && (
             <button
               type="button"
@@ -87,10 +130,49 @@ export function NewsCard({
             </button>
           )}
         </div>
-        {showReadings && (
+        {!hasTitleRuby && showReadings && (
           <p className="news-title-reading jp-text">{article.titleReading}</p>
         )}
         <p className="news-title-zh">{article.titleZh}</p>
+
+        {article.keySentenceJa && (
+          <div className="key-sentence-box">
+            <div className="key-sentence-head">
+              <span className="key-sentence-label">日文速讀重點句</span>
+              {ttsAvailable && (
+                <button
+                  type="button"
+                  className={`btn-tts ${speakingId === `key:${article.id}` ? 'is-speaking' : ''}`}
+                  onClick={() => handleSpeak(`key:${article.id}`, article.keySentenceJa)}
+                  aria-label="朗讀日文重點句"
+                  title="朗讀日文重點句"
+                >
+                  <Volume2 size={13} />
+                </button>
+              )}
+            </div>
+            <p className="key-sentence-ja jp-text">
+              {article.keySentenceRuby && article.keySentenceRuby.includes('[') ? (
+                <RubyText text={article.keySentenceRuby} showReadings={showReadings} />
+              ) : (
+                article.keySentenceJa
+              )}
+            </p>
+            {article.keySentenceZh &&
+              (isKeySentenceMasked ? (
+                <button
+                  type="button"
+                  className="meaning-masked"
+                  onClick={() => toggleReveal(keySentenceRevealKey)}
+                >
+                  <Eye size={13} />
+                  <span>點擊顯示重點句中譯</span>
+                </button>
+              ) : (
+                <p className="key-sentence-zh">{article.keySentenceZh}</p>
+              ))}
+          </div>
+        )}
 
         <div className="summary-box">
           <div className="summary-header">
@@ -117,19 +199,49 @@ export function NewsCard({
               已熟記 {masteredInArticle}/{article.vocabulary.length}
             </span>
           </div>
-          <button
-            type="button"
-            className="btn-collapse"
-            onClick={() => setVocabExpanded((prev) => !prev)}
-          >
-            <span className="collapse-label-desktop">
-              {vocabExpanded ? '收合單字表' : '展開單字表'}
-            </span>
-            <span className="collapse-label-mobile">
-              {vocabExpanded ? '收合' : '展開'}
-            </span>
-            {vocabExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-          </button>
+
+          <div className="vocab-panel-actions">
+            {onStartQuiz && article.vocabulary.length > 0 && (
+              <button
+                type="button"
+                className="btn-card-quiz"
+                onClick={() =>
+                  onStartQuiz({
+                    label: `${article.category}本篇（${article.vocabulary.length} 詞）`,
+                    entries: article.vocabulary.map((v) => ({ ...v, sourceType: 'news' })),
+                  })
+                }
+                title="立刻用這篇文章的 6 個生詞做四選一測驗"
+              >
+                <Brain size={13} />
+                <span>測驗</span>
+              </button>
+            )}
+            {ttsAvailable && article.vocabulary.length > 0 && (
+              <button
+                type="button"
+                className={`btn-playlist ${isQueueActive ? 'is-playing' : ''}`}
+                onClick={handleTogglePlaylist}
+                title="依序自動朗讀本篇全部生詞與例句（通勤聽力模式）"
+              >
+                {isQueueActive ? <Square size={12} /> : <ListMusic size={13} />}
+                <span>{isQueueActive ? '停止連播' : '連播'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn-collapse"
+              onClick={() => setVocabExpanded((prev) => !prev)}
+            >
+              <span className="collapse-label-desktop">
+                {vocabExpanded ? '收合單字表' : '展開單字表'}
+              </span>
+              <span className="collapse-label-mobile">
+                {vocabExpanded ? '收合' : '展開'}
+              </span>
+              {vocabExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </button>
+          </div>
         </div>
 
         {vocabExpanded && (
@@ -149,7 +261,11 @@ export function NewsCard({
               return (
                 <div
                   key={vocabKey}
-                  className={`vocab-card ${isMastered ? 'mastered' : ''}`}
+                  className={`vocab-card ${isMastered ? 'mastered' : ''} ${
+                    speakingId === `word:${revealKey}` || speakingId === `ex:${revealKey}`
+                      ? 'is-playing-card'
+                      : ''
+                  }`}
                 >
                   <div className="vocab-card-head">
                     <div className="vocab-head-main">
@@ -212,7 +328,7 @@ export function NewsCard({
                     {!isMasked && <p className="vocab-example-zh">{vocab.exampleZh}</p>}
                   </div>
 
-                  <p className="vocab-usage">{vocab.usageNote}</p>
+                  {!isMasked && vocab.usageNote && <p className="vocab-usage">{vocab.usageNote}</p>}
 
                   <div className="vocab-footer">
                     {isFromPreviousDay && (
@@ -223,7 +339,7 @@ export function NewsCard({
                     <button
                       type="button"
                       className={`btn-master ${isMastered ? 'active' : ''}`}
-                      onClick={() => onToggleMastered(vocab)}
+                      onClick={() => onToggleMastered({ ...vocab, sourceType: 'news' })}
                     >
                       <Check size={13} />
                       <span>{isMastered ? '已記住' : '標記熟記'}</span>
@@ -237,4 +353,4 @@ export function NewsCard({
       </div>
     </article>
   );
-}
+});
