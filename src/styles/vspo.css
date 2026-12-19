@@ -376,6 +376,25 @@
   gap: 8px;
 }
 
+.aid-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.aid-panel-header .aid-panel-title {
+  margin-bottom: 0;
+}
+
+.btn-vspo-quiz {
+  flex-shrink: 0;
+  color: #c4bfff;
+  border-color: rgba(140, 132, 255, 0.4);
+  background: rgba(108, 99, 255, 0.16);
+}
+
 .btn-dark-save {
   width: 26px;
   height: 26px;

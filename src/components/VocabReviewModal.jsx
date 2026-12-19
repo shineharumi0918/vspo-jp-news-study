@@ -149,23 +149,63 @@ export function VocabReviewModal({
     });
   }, [allEntries, sourceFilter, jlptFilter, searchTerm]);
 
+  const todayNewsPool = useMemo(
+    () => quizFallbackPool.filter((e) => (e.sourceType || 'news') === 'news'),
+    [quizFallbackPool]
+  );
+  const todayVspoPool = useMemo(
+    () => quizFallbackPool.filter((e) => e.sourceType === 'slang'),
+    [quizFallbackPool]
+  );
+
   const resolveScopeEntries = useCallback(
     (scopeKey) => {
       if (scopeKey === 'custom' && customQuizScope?.entries?.length > 0) {
-        return { label: customQuizScope.label, entries: customQuizScope.entries };
+        const firstType = customQuizScope.entries[0]?.sourceType;
+        const allSameType = customQuizScope.entries.every((e) => e.sourceType === firstType);
+        const distractors =
+          allSameType && firstType === 'news'
+            ? todayNewsPool
+            : allSameType && firstType === 'slang'
+              ? todayVspoPool
+              : [...allEntries, ...quizFallbackPool];
+        return { label: customQuizScope.label, entries: customQuizScope.entries, distractors };
       }
       if (scopeKey === 'due' && dueEntries.length > 0) {
-        return { label: `今日待複習（${dueEntries.length} 詞）`, entries: dueEntries };
+        return {
+          label: `今日待複習（${dueEntries.length} 詞）`,
+          entries: dueEntries,
+          distractors: [...allEntries, ...quizFallbackPool],
+        };
       }
       if (scopeKey === 'saved' && allEntries.length > 0) {
-        return { label: `我的生詞本（${allEntries.length} 詞）`, entries: allEntries };
+        return {
+          label: `我的生詞本（${allEntries.length} 詞）`,
+          entries: allEntries,
+          distractors: [...allEntries, ...quizFallbackPool],
+        };
+      }
+      if (scopeKey === 'today-news' && todayNewsPool.length > 0) {
+        return {
+          label: `今日新聞生詞（${todayNewsPool.length} 詞）`,
+          entries: todayNewsPool,
+          distractors: todayNewsPool,
+        };
+      }
+      if (scopeKey === 'today-vspo' && todayVspoPool.length > 0) {
+        return {
+          label: `今日 VSPO 口語（${todayVspoPool.length} 詞）`,
+          entries: todayVspoPool,
+          distractors: todayVspoPool,
+        };
       }
       return {
         label: `今日全站生詞（${quizFallbackPool.length} 詞）`,
         entries: quizFallbackPool,
+        distractors: quizFallbackPool,
       };
     },
-    [customQuizScope, dueEntries, allEntries, quizFallbackPool]
+    [customQuizScope, dueEntries, allEntries, quizFallbackPool, todayNewsPool, todayVspoPool]
   );
 
   const launchQuiz = useCallback(
@@ -175,11 +215,12 @@ export function VocabReviewModal({
         if (customQuizScope?.entries?.length > 0) resolvedKey = 'custom';
         else if (dueEntries.length > 0) resolvedKey = 'due';
         else if (allEntries.length >= 2) resolvedKey = 'saved';
+        else if (todayNewsPool.length > 0) resolvedKey = 'today-news';
         else resolvedKey = 'today';
       }
 
-      const { entries } = resolveScopeEntries(resolvedKey);
-      const questions = buildQuizQuestions(entries, [...allEntries, ...quizFallbackPool], {
+      const { entries, distractors } = resolveScopeEntries(resolvedKey);
+      const questions = buildQuizQuestions(entries, distractors, {
         mode: nextMode,
         maxCount: Math.min(8, Math.max(1, entries.length)),
       });
@@ -197,8 +238,8 @@ export function VocabReviewModal({
       quizMode,
       customQuizScope,
       dueEntries.length,
-      allEntries,
-      quizFallbackPool,
+      allEntries.length,
+      todayNewsPool.length,
       resolveScopeEntries,
       ttsAvailable,
       toggleSpeak,
@@ -623,6 +664,32 @@ export function VocabReviewModal({
                     生詞本 ({allEntries.length})
                   </button>
                 )}
+                {todayNewsPool.length > 0 && (
+                  <button
+                    type="button"
+                    className={`preset-btn ${quizScopeKey === 'today-news' ? 'active' : ''}`}
+                    onClick={() => {
+                      if (quizScopeKey === 'today-news') return;
+                      lastScopeSigRef.current = 'general';
+                      launchQuiz(quizMode, 'today-news');
+                    }}
+                  >
+                    新聞 ({todayNewsPool.length})
+                  </button>
+                )}
+                {todayVspoPool.length > 0 && (
+                  <button
+                    type="button"
+                    className={`preset-btn ${quizScopeKey === 'today-vspo' ? 'active' : ''}`}
+                    onClick={() => {
+                      if (quizScopeKey === 'today-vspo') return;
+                      lastScopeSigRef.current = 'general';
+                      launchQuiz(quizMode, 'today-vspo');
+                    }}
+                  >
+                    VSPO ({todayVspoPool.length})
+                  </button>
+                )}
                 <button
                   type="button"
                   className={`preset-btn ${quizScopeKey === 'today' ? 'active' : ''}`}
@@ -632,7 +699,7 @@ export function VocabReviewModal({
                     launchQuiz(quizMode, 'today');
                   }}
                 >
-                  今日全站 ({quizFallbackPool.length})
+                  全部 ({quizFallbackPool.length})
                 </button>
               </div>
             </>

@@ -23,6 +23,7 @@ import {
   Mic,
   Square,
   FileText,
+  Brain,
 } from 'lucide-react';
 import { VSPO_MEMBER_MAP } from '../data/vspoMembers';
 import { parseTimestampToSeconds } from '../utils/tts';
@@ -56,6 +57,7 @@ export const VspoClipSection = memo(function VspoClipSection({
   onSelectPreview,
   onOpenWeights,
   onToggleMastered,
+  onStartQuiz,
   onStudyActivity,
   onTtsUnavailable,
 }) {
@@ -421,10 +423,35 @@ export const VspoClipSection = memo(function VspoClipSection({
         {/* Right: 5 Slang Vocab + 3 Grammar Notes */}
         <div className="listening-aid-stack">
           <div className="aid-panel">
-            <h3 className="aid-panel-title">
-              <MessageSquareQuote size={17} color="#9be7c4" />
-              <span>聽懂這段必備：口語單字 / VTuber 常用語（{clip.slangVocab.length}）</span>
-            </h3>
+            <div className="aid-panel-header">
+              <h3 className="aid-panel-title">
+                <MessageSquareQuote size={17} color="#9be7c4" />
+                <span>聽懂這段必備：口語單字 / VTuber 常用語（{clip.slangVocab.length}）</span>
+              </h3>
+              {onStartQuiz && clip.slangVocab.length > 0 && (
+                <button
+                  type="button"
+                  className="btn-shadow btn-vspo-quiz"
+                  onClick={() =>
+                    onStartQuiz({
+                      label: `本片 VSPO 口語（${clip.slangVocab.length} 詞）`,
+                      entries: clip.slangVocab.map((item) => ({
+                        sourceType: 'slang',
+                        word: item.term,
+                        reading: item.reading || '',
+                        meaningZh: item.meaningZh || '',
+                        exampleJa: item.exampleJa || '',
+                        exampleZh: item.exampleZh || '',
+                      })),
+                    })
+                  }
+                  title="用這部影片的口語單字進行四選一測驗"
+                >
+                  <Brain size={13} />
+                  <span>測驗本片</span>
+                </button>
+              )}
+            </div>
             <div className="slang-list">
               {clip.slangVocab.map((item) => {
                 const seekSeconds = parseTimestampToSeconds(item.timestamp);

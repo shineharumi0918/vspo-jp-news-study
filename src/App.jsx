@@ -599,6 +599,7 @@ export default function App() {
                 onSelectPreview={handleSelectPreview}
                 onOpenWeights={handleOpenWeights}
                 onToggleMastered={handleToggleMastered}
+                onStartQuiz={handleOpenQuiz}
                 onStudyActivity={handleStudyActivity}
                 onTtsUnavailable={setTtsNoticeText}
               />
