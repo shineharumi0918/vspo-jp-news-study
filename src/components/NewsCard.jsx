@@ -310,8 +310,17 @@ export const NewsCard = memo(function NewsCard({
 
                   <div className="vocab-example">
                     <div className="vocab-example-row">
-                      <p className="vocab-example-ja jp-text">
-                        <HighlightedText sentence={vocab.exampleJa} word={vocab.word} />
+                      <p
+                        className={`vocab-example-ja jp-text ${
+                          vocab.exampleRuby && showReadings ? 'has-ruby' : ''
+                        }`}
+                      >
+                        <HighlightedText
+                          sentence={vocab.exampleJa}
+                          rubyText={vocab.exampleRuby}
+                          word={vocab.word}
+                          showReadings={showReadings}
+                        />
                       </p>
                       {ttsAvailable && (
                         <button

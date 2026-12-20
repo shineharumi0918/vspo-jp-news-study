@@ -11,6 +11,7 @@ import {
   pickCategoryNewsItems,
   pruneArchiveDates,
   selectDiverseClipPool,
+  shouldSkipScheduledRun,
 } from '../scripts/lib/deduplicator.mjs';
 import {
   clampTimestampToDuration,
@@ -258,4 +259,21 @@ test('pruneArchiveDates retains only valid dates within the rolling window', () 
     7
   );
   assert.deepEqual(kept, ['2026-12-19', '2026-12-18', '2026-12-13']);
+});
+
+test('shouldSkipScheduledRun skips duplicate scheduled runs on the same live date only', () => {
+  const liveToday = {
+    meta: { date: '2026-12-20', mode: 'live' },
+    news: [{ id: 'n1' }],
+    clipCandidates: [{ id: 'c1' }],
+  };
+  assert.equal(shouldSkipScheduledRun(liveToday, '2026-12-20', { skipIfUpdated: true }), true);
+  assert.equal(shouldSkipScheduledRun(liveToday, '2026-12-20', { skipIfUpdated: false }), false);
+  assert.equal(shouldSkipScheduledRun(liveToday, '2026-12-21', { skipIfUpdated: true }), false);
+  assert.equal(
+    shouldSkipScheduledRun({ ...liveToday, meta: { date: '2026-12-20', mode: 'mock' } }, '2026-12-20', {
+      skipIfUpdated: true,
+    }),
+    false
+  );
 });

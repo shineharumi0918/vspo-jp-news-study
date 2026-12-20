@@ -26,7 +26,7 @@
 
 專案採用「靜態前端搭配每日排程 JSON」的架構並支援 PWA 離線快取，前端會預載 `public/data/daily-content.json`，同時在後端將近 7 天日報快照保存於 `public/data/archive/`，讓使用者可在頁首切換補讀前幾天的內容。
 
-自動化流程由兩支 GitHub Actions 工作流程銜接執行，其中 `.github/workflows/daily-update.yml` 會在每天台灣時間 08:30（UTC `30 0 * * *`）定時啟動，也可隨時手動觸發 `workflow_dispatch`，由於更新腳本不依賴外部 npm 套件，排程會直接以 Node.js 22 並行抓取新聞與剪輯並將變動的 `daily-content.json`、`history.json` 與 `archive/` 提交回 `main` 分支。每日更新完成後，`.github/workflows/deploy-pages.yml` 會依 `workflow_run` 事件接力執行單元測試與建置，將 `dist/` 發布至 GitHub Pages，而 `main` 分支的新提交也會同步觸發 Vercel 自動重新建置。
+自動化流程由兩支 GitHub Actions 工作流程銜接執行，其中 `.github/workflows/daily-update.yml` 採用避開整點塞車的雙排程（台灣時間 `08:17` 主排程與 `09:43` 備援補跑；若當日已完成更新則備援場次直接 0 秒略過、不消耗 API 配額），也可隨時手動觸發 `workflow_dispatch`，由於更新腳本不依賴外部 npm 套件，排程會直接以 Node.js 22 並行抓取新聞與剪輯並將變動的 `daily-content.json`、`history.json` 與 `archive/` 提交回 `main` 分支。每日更新完成後，`.github/workflows/deploy-pages.yml` 會依 `workflow_run` 事件接力執行單元測試與建置，將 `dist/` 發布至 GitHub Pages，而 `main` 分支的新提交也會同步觸發 Vercel 自動重新建置。
 
 | 路徑 | 用途說明 |
 | --- | --- |

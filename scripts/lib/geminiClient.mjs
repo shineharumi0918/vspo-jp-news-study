@@ -125,10 +125,21 @@ const NEWS_ITEM_SCHEMA = {
           pos: { type: 'STRING' },
           meaningZh: { type: 'STRING' },
           exampleJa: { type: 'STRING' },
+          exampleRuby: { type: 'STRING' },
           exampleZh: { type: 'STRING' },
           usageNote: { type: 'STRING' },
         },
-        required: ['word', 'reading', 'jlpt', 'pos', 'meaningZh', 'exampleJa', 'exampleZh', 'usageNote'],
+        required: [
+          'word',
+          'reading',
+          'jlpt',
+          'pos',
+          'meaningZh',
+          'exampleJa',
+          'exampleRuby',
+          'exampleZh',
+          'usageNote',
+        ],
       },
     },
   },
@@ -174,9 +185,10 @@ const CLIP_ITEM_SCHEMA = {
           meaningZh: { type: 'STRING' },
           timestamp: { type: 'STRING' },
           exampleJa: { type: 'STRING' },
+          exampleRuby: { type: 'STRING' },
           exampleZh: { type: 'STRING' },
         },
-        required: ['term', 'reading', 'tag', 'meaningZh', 'timestamp', 'exampleJa', 'exampleZh'],
+        required: ['term', 'reading', 'tag', 'meaningZh', 'timestamp', 'exampleJa', 'exampleRuby', 'exampleZh'],
       },
     },
     grammarPoints: {
@@ -189,9 +201,18 @@ const CLIP_ITEM_SCHEMA = {
           nuance: { type: 'STRING' },
           explanationZh: { type: 'STRING' },
           exampleJa: { type: 'STRING' },
+          exampleRuby: { type: 'STRING' },
           exampleZh: { type: 'STRING' },
         },
-        required: ['pattern', 'connection', 'nuance', 'explanationZh', 'exampleJa', 'exampleZh'],
+        required: [
+          'pattern',
+          'connection',
+          'nuance',
+          'explanationZh',
+          'exampleJa',
+          'exampleRuby',
+          'exampleZh',
+        ],
       },
     },
   },
@@ -239,7 +260,7 @@ ${listText}
    - 優先挑選 N1、N2 程度以及新聞高頻複合詞（如 補正予算、与野党、深刻化、懸念、見極める 等）。
    - jlpt 欄位只能填 "N1"、"N2" 或 "N3"。
    - pos 請用繁體中文標註詞性（如 名詞、名詞・サ変、他動詞、自動詞、形容動詞）。
-   - exampleJa 請撰寫包含該單詞的自然新聞例句，並附上 exampleZh 繁中翻譯。
+   - exampleJa 請撰寫包含該單詞的自然新聞例句，並附上 exampleRuby（漢字[平假名] 振假名標記版，非漢字不加括號）與 exampleZh 繁中翻譯。
    - usageNote 請用繁體中文精簡說明該詞在新聞中的搭配詞（collocation）或語境差異。`;
 
   return generateStructuredJson({ apiKey, prompt, responseSchema: NEWS_BATCH_SCHEMA });
@@ -273,9 +294,9 @@ ${listText}
    - 若上方有提供「日文字幕摘錄」，請優先從字幕實際出現的口語表現取材並填入對應的真實 [MM:SS] 時間標記。
    - tag 可選：FPS術語、格鬥遊戲術語、MOBA術語、遊戲用語、VTuber常用語、日常口語、網路略語、擬態詞。
    - timestamp 格式為 "MM:SS"，**必須嚴格小於該影片的「影片長度」**（例如片長 01:19 時絕不可給出超過 01:10 的時間點）。
-   - exampleJa 與 exampleZh 須貼合該成員說話口吻與主題。
+   - exampleJa 與 exampleZh 須貼合該成員說話口吻與主題，並附上 exampleRuby（僅在漢字詞後方加 [平假名] 振假名，例如：不幸話[ふこうばなし]を酒[さけ]のつまみにするな！）。
 6. grammarPoints：列出 **3 個** 在該類型實況對話高頻出現的「實用日文口語文法 / 語氣助詞解析」（如 〜じゃん、〜ってば、〜ちゃう、〜んだけど、〜てか、〜かなって 等）。
-   - connection 說明接續方式，nuance 簡述語氣色彩，explanationZh 以繁體中文說明聽力辨識重點與語感。`;
+   - connection 說明接續方式，nuance 簡述語氣色彩，explanationZh 以繁體中文說明聽力辨識重點與語感，並為 exampleJa 同步附上 exampleRuby（漢字[平假名] 振假名標記版）。`;
 
   return generateStructuredJson({ apiKey, prompt, responseSchema: CLIP_BATCH_SCHEMA });
 }

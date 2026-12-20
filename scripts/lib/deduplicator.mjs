@@ -179,6 +179,21 @@ export function pruneArchiveDates(
   return [...valid].sort((a, b) => b.localeCompare(a)).slice(0, Math.max(1, retentionDays));
 }
 
+/**
+ * 備援排程冪等防護：排程觸發時若當日 live 資料已存在且完整，直接略過以避免重複消耗 API 配額。
+ */
+export function shouldSkipScheduledRun(existingDailyData, todayDate, { skipIfUpdated = false } = {}) {
+  if (!skipIfUpdated || !existingDailyData || !todayDate) return false;
+  return (
+    existingDailyData?.meta?.mode === 'live' &&
+    existingDailyData?.meta?.date === todayDate &&
+    Array.isArray(existingDailyData?.news) &&
+    existingDailyData.news.length > 0 &&
+    Array.isArray(existingDailyData?.clipCandidates) &&
+    existingDailyData.clipCandidates.length > 0
+  );
+}
+
 const EXCLUDED_NEWS_TITLE_PATTERNS = [
   /【動画】\s*Pickup\s*NEWS/i,
   /\bPickup\s*NEWS\b/i,

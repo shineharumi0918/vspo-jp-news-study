@@ -78,6 +78,128 @@ export function findHighlightMatches(sentence = '', word = '') {
   return segments.length > 0 ? segments : [{ text, highlight: false }];
 }
 
+function mapRubyToHighlightSpans(rubyText = '', word = '') {
+  const rubySegments = parseRubySegments(rubyText);
+  if (rubySegments.length === 0) return { rubySegments: [], highlightSpans: [] };
+
+  let cursor = 0;
+  const located = rubySegments.map((seg) => {
+    const plain = seg.type === 'ruby' ? seg.base : seg.value;
+    const start = cursor;
+    const end = cursor + plain.length;
+    cursor = end;
+    return { ...seg, start, end };
+  });
+
+  const baseText = located.map((s) => (s.type === 'ruby' ? s.base : s.value)).join('');
+  const matches = findHighlightMatches(baseText, word);
+
+  const highlightSpans = [];
+  let pos = 0;
+  for (const m of matches) {
+    const nextPos = pos + m.text.length;
+    if (m.highlight) {
+      highlightSpans.push({ start: pos, end: nextPos });
+    }
+    pos = nextPos;
+  }
+
+  return { located, highlightSpans };
+}
+
+/**
+ * 結合「漢字[かな]」振假名與目標單字高亮（含動詞／形容詞活用），
+ * 回傳可直接渲染 <ruby> 並標示 highlight 的分段陣列。
+ */
+export function findRubyHighlightSegments(rubyText = '', word = '') {
+  const { located = [], highlightSpans = [] } = mapRubyToHighlightSpans(rubyText, word);
+  if (located.length === 0) return [];
+  if (highlightSpans.length === 0) {
+    return located.map((seg) =>
+      seg.type === 'ruby'
+        ? { type: 'ruby', base: seg.base, reading: seg.reading, highlight: false }
+        : { type: 'text', value: seg.value, highlight: false }
+    );
+  }
+
+  const out = [];
+  for (const seg of located) {
+    if (seg.type === 'ruby') {
+      const overlaps = highlightSpans.some((sp) => seg.start < sp.end && seg.end > sp.start);
+      out.push({ type: 'ruby', base: seg.base, reading: seg.reading, highlight: overlaps });
+      continue;
+    }
+
+    // 純文字片段依高亮邊界精確切割
+    let idx = seg.start;
+    const relevant = highlightSpans.filter((sp) => seg.start < sp.end && seg.end > sp.start);
+    for (const sp of relevant) {
+      const hStart = Math.max(seg.start, sp.start);
+      const hEnd = Math.min(seg.end, sp.end);
+      if (hStart > idx) {
+        out.push({ type: 'text', value: seg.value.slice(idx - seg.start, hStart - seg.start), highlight: false });
+      }
+      if (hEnd > hStart) {
+        out.push({ type: 'text', value: seg.value.slice(hStart - seg.start, hEnd - seg.start), highlight: true });
+      }
+      idx = Math.max(idx, hEnd);
+    }
+    if (idx < seg.end) {
+      out.push({ type: 'text', value: seg.value.slice(idx - seg.start), highlight: false });
+    }
+  }
+
+  return out;
+}
+
+/**
+ * 將「漢字[かな]」例句中的目標生詞（包含其振假名讀音）完整替換為【＿＿】，
+ * 保留其餘非答案漢字的振假名，避免洩漏答案讀音。
+ */
+export function maskTargetInRubySentence(rubyText = '', word = '') {
+  const { located = [], highlightSpans = [] } = mapRubyToHighlightSpans(rubyText, word);
+  if (located.length === 0 || highlightSpans.length === 0) return null;
+
+  const emittedSpans = new Set();
+  const parts = [];
+
+  for (const seg of located) {
+    if (seg.type === 'ruby') {
+      const spanIdx = highlightSpans.findIndex((sp) => seg.start < sp.end && seg.end > sp.start);
+      if (spanIdx >= 0) {
+        if (!emittedSpans.has(spanIdx)) {
+          emittedSpans.add(spanIdx);
+          parts.push('【＿＿】');
+        }
+      } else {
+        parts.push(`${seg.base}[${seg.reading}]`);
+      }
+      continue;
+    }
+
+    let idx = seg.start;
+    for (let spanIdx = 0; spanIdx < highlightSpans.length; spanIdx += 1) {
+      const sp = highlightSpans[spanIdx];
+      if (!(seg.start < sp.end && seg.end > sp.start)) continue;
+      const hStart = Math.max(seg.start, sp.start);
+      const hEnd = Math.min(seg.end, sp.end);
+      if (hStart > idx) {
+        parts.push(seg.value.slice(idx - seg.start, hStart - seg.start));
+      }
+      if (!emittedSpans.has(spanIdx)) {
+        emittedSpans.add(spanIdx);
+        parts.push('【＿＿】');
+      }
+      idx = Math.max(idx, hEnd);
+    }
+    if (idx < seg.end) {
+      parts.push(seg.value.slice(idx - seg.start));
+    }
+  }
+
+  return parts.join('');
+}
+
 /**
  * 依據 ISO 發布時間即時計算相對時間，舊資料無 publishedAt 時退回使用 fallbackHoursAgo。
  */

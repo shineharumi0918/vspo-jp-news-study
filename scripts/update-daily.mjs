@@ -20,6 +20,7 @@ import {
   pickCategoryNewsItems,
   pruneArchiveDates,
   selectDiverseClipPool,
+  shouldSkipScheduledRun,
 } from './lib/deduplicator.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -146,7 +147,7 @@ async function loadPreviousSeenState() {
     readJsonSafe(OUTPUT_PATH),
   ]);
   const seen = extractHistorySeenIds(historyData, dailyData);
-  return { historyData, seen };
+  return { historyData, dailyData, seen };
 }
 
 async function fetchDailyNewsItems(previousNewsLinks = new Set(), previousNewsTitles = new Set()) {
@@ -364,7 +365,15 @@ async function main() {
   const cutoffMs = Date.now() - 24 * 60 * 60 * 1000;
   const cutoffIso = new Date(cutoffMs).toISOString();
 
-  const { historyData, seen: previousSeen } = await loadPreviousSeenState();
+  const { historyData, dailyData, seen: previousSeen } = await loadPreviousSeenState();
+  const skipIfUpdated =
+    process.env.SKIP_IF_TODAY_UPDATED === 'true' && !process.argv.includes('--force');
+  if (shouldSkipScheduledRun(dailyData, todayJst, { skipIfUpdated })) {
+    console.log(
+      `[排程略過] 今日（${todayJst}）daily-content.json 已完成更新，跳過備援補跑（零 API 消耗）。`
+    );
+    return;
+  }
   console.log(
     `[去重檢查] 載入近 7 日紀錄：新聞連結 ${previousSeen.newsLinks.size} 筆、YouTube 影片 ${previousSeen.videoIds.size} 部`
   );

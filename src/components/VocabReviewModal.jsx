@@ -28,6 +28,7 @@ import { buildQuizQuestions } from '../utils/quizEngine';
 import { useTtsPlayer } from '../hooks/useTtsPlayer';
 import { useDrawerDialog } from '../hooks/useDrawerDialog';
 import { HighlightedText } from './HighlightedText';
+import { RubyText } from './RubyText';
 
 const SOURCE_FILTERS = [
   { key: 'all', label: '全部' },
@@ -781,7 +782,17 @@ export function VocabReviewModal({
                       點擊右上角喇叭或按 <kbd>R</kbd> 聽取日語並選出正確意思
                     </div>
                   ) : (
-                    <p className="quiz-prompt-text jp-text">{currentQuestion.promptText}</p>
+                    <p
+                      className={`quiz-prompt-text jp-text ${
+                        currentQuestion.promptRuby && showReadings ? 'has-ruby' : ''
+                      }`}
+                    >
+                      {currentQuestion.promptRuby ? (
+                        <RubyText text={currentQuestion.promptRuby} showReadings={showReadings} />
+                      ) : (
+                        currentQuestion.promptText
+                      )}
+                    </p>
                   )}
 
                   {currentQuestion.promptHint && (
@@ -822,10 +833,16 @@ export function VocabReviewModal({
                       <span> — {currentQuestion.meaningZh}</span>
                     </div>
                     {currentQuestion.exampleJa && (
-                      <p className="quiz-feedback-example jp-text">
+                      <p
+                        className={`quiz-feedback-example jp-text ${
+                          currentQuestion.exampleRuby && showReadings ? 'has-ruby' : ''
+                        }`}
+                      >
                         <HighlightedText
                           sentence={currentQuestion.exampleJa}
+                          rubyText={currentQuestion.exampleRuby}
                           word={currentQuestion.word}
+                          showReadings={showReadings}
                         />
                       </p>
                     )}
@@ -927,8 +944,17 @@ export function VocabReviewModal({
                   {entry.exampleJa && (
                     <div className="vocab-example">
                       <div className="vocab-example-row">
-                        <p className="vocab-example-ja jp-text">
-                          <HighlightedText sentence={entry.exampleJa} word={entry.word} />
+                        <p
+                          className={`vocab-example-ja jp-text ${
+                            entry.exampleRuby && showReadings ? 'has-ruby' : ''
+                          }`}
+                        >
+                          <HighlightedText
+                            sentence={entry.exampleJa}
+                            rubyText={entry.exampleRuby}
+                            word={entry.word}
+                            showReadings={showReadings}
+                          />
                         </p>
                         {ttsAvailable && (
                           <button

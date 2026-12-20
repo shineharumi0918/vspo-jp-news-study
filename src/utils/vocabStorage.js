@@ -124,6 +124,7 @@ export function toggleMasteredVocabEntry(masteredMap, vocab, currentDate) {
     tag: vocab.tag || '',
     meaningZh: vocab.meaningZh || '',
     exampleJa: vocab.exampleJa || '',
+    exampleRuby: vocab.exampleRuby || '',
     exampleZh: vocab.exampleZh || '',
     usageNote: vocab.usageNote || '',
     masteredAt: baseDate,

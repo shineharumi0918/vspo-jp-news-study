@@ -15,7 +15,9 @@ import {
 } from '../src/utils/vocabStorage.js';
 import {
   findHighlightMatches,
+  findRubyHighlightSegments,
   formatRelativeHours,
+  maskTargetInRubySentence,
   parseRubySegments,
 } from '../src/utils/jpText.js';
 import { buildQuizQuestions, maskTargetInSentence } from '../src/utils/quizEngine.js';
@@ -228,6 +230,54 @@ test('quizEngine creates cloze and listening questions with unique options', () 
   assert.equal(cloze[0].questionType, 'cloze');
   assert.equal(cloze[0].options.length, 4);
   assert.equal(cloze[0].options.filter((o) => o.isCorrect).length, 1);
+
+  // 振假名克漏字必須完整隱藏答案讀音，僅保留其餘漢字平假名
+  assert.equal(
+    maskTargetInRubySentence(
+      'この提案[ていあん]に対[たい]して慎重[しんちょう]な姿勢[しせい]を示[しめ]す。',
+      '慎重'
+    ),
+    'この提案[ていあん]に対[たい]して【＿＿】な姿勢[しせい]を示[しめ]す。'
+  );
+  assert.equal(
+    maskTargetInRubySentence(
+      '今後[こんご]の動向[どうこう]を見極[みきわ]めた上[うえ]で判断[はんだん]する。',
+      '見極める'
+    ),
+    '今後[こんご]の動向[どうこう]を【＿＿】上[うえ]で判断[はんだん]する。'
+  );
+  assert.equal(
+    maskTargetInRubySentence('不幸話[ふこうばなし]を酒[さけ]のつまみにするな！', 'つまみ'),
+    '不幸話[ふこうばなし]を酒[さけ]の【＿＿】にするな！'
+  );
+
+  const rubyHighlights = findRubyHighlightSegments(
+    '今後[こんご]の動向[どうこう]を見極[みきわ]めた上[うえ]で判断[はんだん]する。',
+    '見極める'
+  );
+  assert.equal(
+    rubyHighlights.some((s) => s.type === 'ruby' && s.base === '見極' && s.highlight),
+    true
+  );
+
+  const rubyQuiz = buildQuizQuestions(
+    [
+      {
+        key: 'r1',
+        word: '慎重',
+        reading: 'しんちょう',
+        meaningZh: '謹慎、慎重',
+        exampleJa: 'この提案に対して慎重な姿勢を示す。',
+        exampleRuby: 'この提案[ていあん]に対[たい]して慎重[しんちょう]な姿勢[しせい]を示[しめ]す。',
+      },
+    ],
+    entries,
+    { mode: 'cloze', maxCount: 1, rng: () => 0.1 }
+  );
+  assert.equal(
+    rubyQuiz[0].promptRuby,
+    'この提案[ていあん]に対[たい]して【＿＿】な姿勢[しせい]を示[しめ]す。'
+  );
 
   const listening = buildQuizQuestions(entries, entries, { mode: 'listening', maxCount: 2, rng: () => 0.5 });
   assert.equal(listening[0].questionType, 'listening');

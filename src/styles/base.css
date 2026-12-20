@@ -121,6 +121,25 @@ a:focus-visible {
   font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif;
 }
 
+.jp-ruby {
+  ruby-position: over;
+}
+
+.jp-ruby rt {
+  font-size: 0.56em;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.has-ruby {
+  line-height: 2.05;
+}
+
+.vspo-section .jp-ruby rt {
+  color: var(--text-on-dark-muted);
+}
+
 .mono-text {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

@@ -312,6 +312,7 @@ export default function App() {
           reading: s.reading || '',
           meaningZh: s.meaningZh || '',
           exampleJa: s.exampleJa || '',
+          exampleRuby: s.exampleRuby || '',
           exampleZh: s.exampleZh || '',
         });
       }

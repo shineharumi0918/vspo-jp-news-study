@@ -2,8 +2,10 @@ name: 每日日本新聞與 VSPO 剪輯更新排程
 
 on:
   schedule:
-    # 每天台灣時間早上 08:30 (UTC+8) = UTC 00:30
-    - cron: '30 0 * * *'
+    # 主排程：台灣時間早上 08:17 (UTC+8) = UTC 00:17，避開整點與半點排程塞車
+    - cron: '17 0 * * *'
+    # 備援補跑：台灣時間早上 09:43 (UTC+8) = UTC 01:43，若今日已更新則由腳本直接 0 秒略過
+    - cron: '43 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,6 +35,8 @@ jobs:
           node-version: '22'
 
       - name: Run daily RSS, YouTube & Gemini update script
+        env:
+          SKIP_IF_TODAY_UPDATED: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
         run: node scripts/update-daily.mjs
 
       - name: Commit and push daily-content.json, history.json and archive

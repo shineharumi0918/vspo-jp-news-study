@@ -1,4 +1,4 @@
-import { findHighlightMatches } from './jpText.js';
+import { findHighlightMatches, maskTargetInRubySentence } from './jpText.js';
 
 function shuffleArray(list, rng = Math.random) {
   const arr = [...list];
@@ -55,6 +55,10 @@ export function buildQuizQuestions(
       mode === 'cloze' && entry.exampleJa
         ? maskTargetInSentence(entry.exampleJa, entry.word)
         : null;
+    const clozeRuby =
+      clozeSentence && entry.exampleRuby && entry.exampleRuby.includes('[')
+        ? maskTargetInRubySentence(entry.exampleRuby, entry.word)
+        : null;
 
     // 有例句克漏字時選日文目標詞；無例句或聽力模式則選中文釋義
     const isClozeWordChoice = Boolean(clozeSentence);
@@ -90,10 +94,12 @@ export function buildQuizQuestions(
       reading: entry.reading || '',
       meaningZh: entry.meaningZh,
       exampleJa: entry.exampleJa || '',
+      exampleRuby: entry.exampleRuby || '',
       exampleZh: entry.exampleZh || '',
       sourceType: entry.sourceType || 'news',
       questionType: isClozeWordChoice ? 'cloze' : mode === 'listening' ? 'listening' : 'meaning',
       promptText: isClozeWordChoice ? clozeSentence : entry.word,
+      promptRuby: isClozeWordChoice ? clozeRuby || '' : '',
       promptHint: isClozeWordChoice ? entry.exampleZh || entry.meaningZh : '',
       speakText:
         mode === 'listening'

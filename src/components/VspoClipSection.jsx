@@ -32,6 +32,7 @@ import { isVocabMastered } from '../utils/vocabStorage';
 import { useTtsPlayer } from '../hooks/useTtsPlayer';
 import { useYouTubePlayer } from '../hooks/useYouTubePlayer';
 import { useShadowRecorder } from '../hooks/useShadowRecorder';
+import { RubyText } from './RubyText';
 
 const PLAYBACK_RATES = [0.75, 0.85, 1.0];
 
@@ -441,6 +442,7 @@ export const VspoClipSection = memo(function VspoClipSection({
                         reading: item.reading || '',
                         meaningZh: item.meaningZh || '',
                         exampleJa: item.exampleJa || '',
+                        exampleRuby: item.exampleRuby || '',
                         exampleZh: item.exampleZh || '',
                       })),
                     })
@@ -473,6 +475,7 @@ export const VspoClipSection = memo(function VspoClipSection({
                   pos: item.tag || '口語',
                   meaningZh: item.meaningZh || '',
                   exampleJa: item.exampleJa || '',
+                  exampleRuby: item.exampleRuby || '',
                   exampleZh: item.exampleZh || '',
                   usageNote: `出自 ${clip.gameOrTopic || 'VSPO 剪輯'}`,
                 };
@@ -544,7 +547,17 @@ export const VspoClipSection = memo(function VspoClipSection({
                     )}
                     <div className="dark-example">
                       <div className="dark-example-row">
-                        <p className="dark-example-ja jp-text">{item.exampleJa}</p>
+                        <p
+                          className={`dark-example-ja jp-text ${
+                            item.exampleRuby && showReadings ? 'has-ruby' : ''
+                          }`}
+                        >
+                          {item.exampleRuby && item.exampleRuby.includes('[') ? (
+                            <RubyText text={item.exampleRuby} showReadings={showReadings} />
+                          ) : (
+                            item.exampleJa
+                          )}
+                        </p>
                         {ttsAvailable && (
                           <button
                             type="button"
@@ -584,6 +597,7 @@ export const VspoClipSection = memo(function VspoClipSection({
                   pos: gp.connection || '口語文法',
                   meaningZh: gp.explanationZh || '',
                   exampleJa: gp.exampleJa || '',
+                  exampleRuby: gp.exampleRuby || '',
                   exampleZh: gp.exampleZh || '',
                   usageNote: gp.nuance ? `語氣：${gp.nuance}` : '',
                 };
@@ -623,7 +637,17 @@ export const VspoClipSection = memo(function VspoClipSection({
                     )}
                     <div className="dark-example">
                       <div className="dark-example-row">
-                        <p className="dark-example-ja jp-text">{gp.exampleJa}</p>
+                        <p
+                          className={`dark-example-ja jp-text ${
+                            gp.exampleRuby && showReadings ? 'has-ruby' : ''
+                          }`}
+                        >
+                          {gp.exampleRuby && gp.exampleRuby.includes('[') ? (
+                            <RubyText text={gp.exampleRuby} showReadings={showReadings} />
+                          ) : (
+                            gp.exampleJa
+                          )}
+                        </p>
                         {ttsAvailable && (
                           <button
                             type="button"
