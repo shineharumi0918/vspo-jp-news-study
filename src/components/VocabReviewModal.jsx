@@ -860,7 +860,7 @@ export function VocabReviewModal({
           ) : filteredEntries.length === 0 ? (
             <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: 32 }}>
               {allEntries.length === 0
-                ? '尚未收錄生詞。可點擊新聞「標記熟記」、反白頁面日文或 VSPO 剪輯書籤按鈕收錄。'
+                ? '尚未收錄生詞。可點擊新聞或 VSPO 卡片右上角書籤按鈕，或反白頁面日文自動收錄。'
                 : sourceFilter === 'due'
                   ? '今日待複習項目已全部完成！'
                   : '找不到符合條件的生詞。'}

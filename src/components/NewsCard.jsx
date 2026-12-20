@@ -5,7 +5,8 @@ import {
   ChevronDown,
   ChevronUp,
   Eye,
-  Check,
+  Bookmark,
+  BookmarkCheck,
   Volume2,
   ListMusic,
   Square,
@@ -280,19 +281,31 @@ export const NewsCard = memo(function NewsCard({
                         <span className="pos-badge">{vocab.pos}</span>
                       </div>
                     </div>
-                    {ttsAvailable && (
+                    <div className="vocab-head-actions">
                       <button
                         type="button"
-                        className={`btn-tts ${speakingId === `word:${revealKey}` ? 'is-speaking' : ''}`}
-                        onClick={() =>
-                          handleSpeak(`word:${revealKey}`, vocab.reading || vocab.word)
-                        }
-                        aria-label={`朗讀單字 ${vocab.word}`}
-                        title="朗讀單字發音"
+                        className={`btn-vocab-save ${isMastered ? 'is-saved' : ''}`}
+                        onClick={() => onToggleMastered({ ...vocab, sourceType: 'news' })}
+                        aria-label={isMastered ? `從生詞本移除 ${vocab.word}` : `收錄 ${vocab.word} 至生詞本`}
+                        aria-pressed={isMastered}
+                        title={isMastered ? '已收錄至生詞本（點擊移除）' : '收錄至跨日生詞本'}
                       >
-                        <Volume2 size={13} />
+                        {isMastered ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
                       </button>
-                    )}
+                      {ttsAvailable && (
+                        <button
+                          type="button"
+                          className={`btn-tts ${speakingId === `word:${revealKey}` ? 'is-speaking' : ''}`}
+                          onClick={() =>
+                            handleSpeak(`word:${revealKey}`, vocab.reading || vocab.word)
+                          }
+                          aria-label={`朗讀單字 ${vocab.word}`}
+                          title="朗讀單字發音"
+                        >
+                          <Volume2 size={13} />
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {isMasked ? (
@@ -339,21 +352,13 @@ export const NewsCard = memo(function NewsCard({
 
                   {!isMasked && vocab.usageNote && <p className="vocab-usage">{vocab.usageNote}</p>}
 
-                  <div className="vocab-footer">
-                    {isFromPreviousDay && (
+                  {isFromPreviousDay && (
+                    <div className="vocab-footer">
                       <span className="prior-mastered-tag">
-                        已於 {masteredRecord.masteredAt} 學過
+                        已於 {masteredRecord.masteredAt} 收錄
                       </span>
-                    )}
-                    <button
-                      type="button"
-                      className={`btn-master ${isMastered ? 'active' : ''}`}
-                      onClick={() => onToggleMastered({ ...vocab, sourceType: 'news' })}
-                    >
-                      <Check size={13} />
-                      <span>{isMastered ? '已記住' : '標記熟記'}</span>
-                    </button>
-                  </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

@@ -671,9 +671,16 @@ a:focus-visible {
 }
 
 :root[data-theme='dark'] .btn-card-quiz,
-:root[data-theme='dark'] .btn-theme-icon {
+:root[data-theme='dark'] .btn-theme-icon,
+:root[data-theme='dark'] .btn-vocab-save {
   background: var(--bg-card);
-  color: var(--text-primary);
+  color: var(--text-secondary);
+}
+
+:root[data-theme='dark'] .btn-vocab-save.is-saved {
+  background: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
 }
 
 :root[data-theme='dark'] .btn-quick-quiz,

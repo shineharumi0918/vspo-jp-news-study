@@ -518,6 +518,50 @@
   color: #fff;
 }
 
+.vocab-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn-vocab-save {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.btn-vocab-save:active {
+  transform: scale(0.94);
+}
+
+.btn-vocab-save.is-saved {
+  background: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-vocab-save:hover:not(.is-saved) {
+    border-color: var(--accent-indigo);
+    color: var(--accent-indigo);
+    background: var(--accent-indigo-soft);
+  }
+}
+
 .jp-ruby {
   ruby-position: over;
 }
