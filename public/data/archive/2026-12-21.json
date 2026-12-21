@@ -1,0 +1,1048 @@
+{
+  "meta": {
+    "date": "2026-12-21",
+    "generatedAt": "2026-12-21T04:25:48.848Z",
+    "mode": "live",
+    "note": "由 GitHub Actions 自動抓取 NHK/Google News RSS 與 24h VSPO! 切り抜き，並經 Gemini API 解析生成。"
+  },
+  "news": [
+    {
+      "id": "news-20261221-01",
+      "category": "政治",
+      "categoryKey": "politics",
+      "source": "NHK NEWS WEB",
+      "publishedAt": "2026-12-21 13:08 JST",
+      "titleJa": "“クールジャパン機構教訓に適切な運営を” 中西官房副長官",
+      "titleReading": "くーるじゃぱん きこう きょうくん に てきせつな うんえい を なかにし かんぼう ふくちょうかん",
+      "titleRuby": "クールジャパン機構[きこう]教訓[きょうくん]に適切[てきせつ]な運営[うんえい]を 中西[なかにし]官房[かんぼう]副長官[ふくちょうかん]",
+      "titleZh": "中西官房副長官：「應以酷日本機構為教訓，落實適當營運」",
+      "keySentenceJa": "政府は巨額の累積赤字を抱えるクールジャパン機構の教訓を踏まえ、官民ファンドの適切な運営と監督体制の強化に取り組む方針を固めました。",
+      "keySentenceRuby": "政府[せいふ]は巨額[きょがく]の累積[るいせき]赤字[あかじ]を抱[かか]えるクールジャパン機構[きこう]の教訓[きょうくん]を踏[ふ]まえ、官民[かんみん]ファンドの適切[てきせつ]な運営[うんえい]と監督[かんとく]体制[たいせい]の強化[きょうか]に取[と]り組[く]む方針[ほうしん]を固[かた]めました。",
+      "keySentenceZh": "政府鑑於酷日本機構背負鉅額累計赤字之教訓，已決定致力於強化官民基金的適當營運與監督體制。",
+      "summaryZh": "針對政府與民間共同出資的「官民基金」營運狀況，政府召開了幹事會進行檢討。內閣官房副長官中西健治在會中強調，由於「酷日本機構（Cool Japan Fund）」長期面臨巨額累積赤字，政府必須深刻記取此教訓。未來將針對各類官民基金的營運模式進行嚴格審視，並建立更完善的監督機制，以確保公帑運用的透明度與績效，避免類似的虧損情況再度發生，確保基金運作符合政策目標。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261221de94977",
+      "vocabulary": [
+        {
+          "word": "累積赤字",
+          "reading": "るいせきあかじ",
+          "jlpt": "N1",
+          "pos": "名詞",
+          "meaningZh": "累計赤字",
+          "exampleJa": "この企業は長年の累積赤字により経営危機に陥っている。",
+          "exampleRuby": "この企業[きぎょう]は長年[ながねん]の累積[るいせき]赤字[あかじ]により経営[けいえい]危機[きき]に陥[おちい]っている。",
+          "exampleZh": "這家企業因長年的累計赤字而陷入經營危機。",
+          "usageNote": "常與「抱える（背負）」或「解消する（消除）」搭配使用。"
+        },
+        {
+          "word": "教訓",
+          "reading": "きょうくん",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "教訓",
+          "exampleJa": "今回の失敗を教訓にして、次は成功させたい。",
+          "exampleRuby": "今回[こんかい]の失敗[しっぱい]を教訓[きょうくん]にして、次[つぎ]は成功[せいこう]させたい。",
+          "exampleZh": "將這次的失敗當作教訓，下次一定要成功。",
+          "usageNote": "常用「教訓を踏まえる（記取教訓）」或「教訓を得る（獲得教訓）」的句型。"
+        },
+        {
+          "word": "官民",
+          "reading": "かんみん",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "官民（政府與民間）",
+          "exampleJa": "官民が協力して地域経済の活性化を目指す。",
+          "exampleRuby": "官民[かんみん]が協力[きょうりょく]して地域[ちいき]経済[けいざい]の活性化[かっせいか]を目指[めざ]す。",
+          "exampleZh": "官民合作，共同以活絡地方經濟為目標。",
+          "usageNote": "指政府部門與民間企業或團體的合作關係。"
+        },
+        {
+          "word": "監督",
+          "reading": "かんとく",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "監督、管理",
+          "exampleJa": "政府は金融機関に対する監督を強化する方針だ。",
+          "exampleRuby": "政府[せいふ]は金融[きんゆう]機関[きかん]に対[たい]する監督[かんとく]を強化[きょうか]する方針[ほうしん]だ。",
+          "exampleZh": "政府方針為加強對金融機構的監督。",
+          "usageNote": "在行政或企業管理中，指對業務進行審查與指導。"
+        },
+        {
+          "word": "方針",
+          "reading": "ほうしん",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "方針、方向",
+          "exampleJa": "会社は新規事業への参入という方針を打ち出した。",
+          "exampleRuby": "会社[かいしゃ]は新規[しんき]事業[じぎょう]への参入[さんにゅう]という方針[ほうしん]を打[う]ち出[だ]した。",
+          "exampleZh": "公司提出了進軍新事業的方針。",
+          "usageNote": "指為了達成目標而制定的計畫或方向。"
+        },
+        {
+          "word": "踏まえる",
+          "reading": "ふまえる",
+          "jlpt": "N2",
+          "pos": "他動詞",
+          "meaningZh": "根據、立足於",
+          "exampleJa": "事実を踏まえて議論を行う必要がある。",
+          "exampleRuby": "事実[じじつ]を踏[ふ]まえて議論[ぎろん]を行[おこな]う必要[ひつよう]がある。",
+          "exampleZh": "有必要根據事實進行討論。",
+          "usageNote": "常用於「～を踏まえて（基於～）」的句型，表示將某事作為基礎或參考。"
+        }
+      ]
+    },
+    {
+      "id": "news-20261221-02",
+      "category": "經濟",
+      "categoryKey": "economy",
+      "source": "NHK NEWS WEB",
+      "publishedAt": "2026-12-21 13:10 JST",
+      "titleJa": "ノジマ 不正アクセスで最大1800万件余りの会員情報漏えい",
+      "titleReading": "のじま ふせいあくせす で さいだい 1800まんけん あまり の かいいん じょうほう ろうえい",
+      "titleRuby": "ノジマ 不正[ふせい]アクセスで最大[さいだい]1800万[まん]件[けん]余[あま]りの会員[かいいん]情報[じょうほう]漏えい[ろうえい]",
+      "titleZh": "Nojima家電遭非法入侵，最多約1800萬筆會員個資外洩",
+      "keySentenceJa": "大手家電量販店のノジマは、社内システムへの不正アクセスにより、最大約1848万件の会員個人情報が漏えいしたと発表しました。",
+      "keySentenceRuby": "大手[おおて]家電[かでん]量販店[りょうはんてん]のノジマは、社内[しゃない]システムへの不正[ふせい]アクセスにより、最大[さいだい]約[やく]1848万[まん]件[けん]の会員[かいいん]個人[こじん]情報[じょうほう]が漏えい[ろうえい]したと発表[はっぴょう]しました。",
+      "keySentenceZh": "大型家電連鎖店Nojima宣布，因社內系統遭到非法入侵，導致最多約1848萬筆會員個人資料外洩。",
+      "summaryZh": "日本大型家電連鎖店「Nojima」發布緊急公告，指出公司內部系統遭到駭客非法入侵。此次資安事件導致「Nojima行動會員」的個人資料大量外洩，受影響的資料包含電子郵件地址、出生年月日及性別等，總計受影響筆數最高達1848萬件。目前公司已針對受影響的系統進行修復與防護強化，並對受害會員致歉，同時呼籲用戶留意可疑郵件，以防範後續可能發生的詐騙行為。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261221de94982",
+      "vocabulary": [
+        {
+          "word": "不正アクセス",
+          "reading": "ふせいあくせす",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "非法存取、非法入侵",
+          "exampleJa": "不正アクセスを防ぐためにパスワードを定期的に変更する。",
+          "exampleRuby": "不正[ふせい]アクセスを防[ふせ]ぐためにパスワードを定期[ていき]的[てき]に変更[へんこう]する。",
+          "exampleZh": "為了防止非法入侵，應定期更換密碼。",
+          "usageNote": "指未經授權存取電腦系統或網路服務的行為。"
+        },
+        {
+          "word": "漏えい",
+          "reading": "ろうえい",
+          "jlpt": "N1",
+          "pos": "名詞・サ変",
+          "meaningZh": "洩漏",
+          "exampleJa": "機密情報の漏えいは会社にとって致命的な打撃となる。",
+          "exampleRuby": "機密[きみつ]情報[じょうほう]の漏えい[ろうえい]は会社[かいしゃ]にとって致命的[ちめいてき]な打撃[だげき]となる。",
+          "exampleZh": "機密資料外洩對公司而言是致命的打擊。",
+          "usageNote": "常與「個人情報（個人資料）」或「機密情報（機密資料）」搭配。"
+        },
+        {
+          "word": "量販店",
+          "reading": "りょうはんてん",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "量販店、大型連鎖店",
+          "exampleJa": "週末は家電量販店で多くの客で賑わっている。",
+          "exampleRuby": "週末[しゅうまつ]は家電[かでん]量販店[りょうはんてん]で多[おお]くの客[きゃく]で賑[にぎ]わっている。",
+          "exampleZh": "週末的家電量販店總是擠滿了客人。",
+          "usageNote": "指以低價大量銷售商品的零售店。"
+        },
+        {
+          "word": "発表",
+          "reading": "はっぴょう",
+          "jlpt": "N3",
+          "pos": "名詞・サ変",
+          "meaningZh": "發表、公布",
+          "exampleJa": "政府は新しい経済対策を発表した。",
+          "exampleRuby": "政府[せいふ]は新[あたら]しい経済[けいざい]対策[たいさく]を発表[はっぴょう]した。",
+          "exampleZh": "政府公布了新的經濟對策。",
+          "usageNote": "指正式向大眾公開資訊或研究成果。"
+        },
+        {
+          "word": "個人情報",
+          "reading": "こじんじょうほう",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "個人資料",
+          "exampleJa": "企業は個人情報の取り扱いに細心の注意を払うべきだ。",
+          "exampleRuby": "企業[きぎょう]は個人[こじん]情報[じょうほう]の取[と]り扱[あつか]いに細心[さいしん]の注意[ちゅうい]を払[はら]うべきだ。",
+          "exampleZh": "企業在處理個人資料時應格外小心。",
+          "usageNote": "現代社會資安議題中極為核心的詞彙。"
+        },
+        {
+          "word": "最大",
+          "reading": "さいだい",
+          "jlpt": "N3",
+          "pos": "名詞",
+          "meaningZh": "最大",
+          "exampleJa": "今回の被害は過去最大規模になると予想される。",
+          "exampleRuby": "今回[こんかい]の被害[ひがい]は過去[かこ]最大[さいだい]規模[きぼ]になると予想[よそう]される。",
+          "exampleZh": "預計這次的損害將達到史上最大規模。",
+          "usageNote": "常用於表示程度、規模或數量的上限。"
+        }
+      ]
+    },
+    {
+      "id": "news-20261221-03",
+      "category": "民生・社會",
+      "categoryKey": "society",
+      "source": "NHK NEWS WEB",
+      "publishedAt": "2026-12-21 12:54 JST",
+      "titleJa": "福島 双葉町「特定帰還居住区域」の一部 初の避難指示解除",
+      "titleReading": "ふくしま ふたばまち とくてい きかん きょじゅう くいき の いちぶ はつ の ひなん しじ かいじょ",
+      "titleRuby": "福島[ふくしま]双葉町[ふたばまち]「特定[とくてい]帰還[きかん]居住[きょじゅう]区域[くいき]」の一部[いちぶ] 初[はつ]の避難[ひなん]指示[しじ]解除[かいじょ]",
+      "titleZh": "福島縣雙葉町「特定歸還居住區域」部分地區，首次解除避難指示",
+      "keySentenceJa": "福島第一原発事故に伴い避難指示が続いていた双葉町の「特定帰還居住区域」の一部で、21日午前9時に避難指示が初めて解除されました。",
+      "keySentenceRuby": "福島[ふくしま]第一[だいいち]原発[げんぱつ]事故[じこ]に供[ともな]い避難[ひなん]指示[しじ]が続[つづ]いていた双葉町[ふたばまち]の「特定[とくてい]帰還[きかん]居住[きょじゅう]区域[くいき]」の一部[いちぶ]で、21日[にち]午前[ごぜん]9時[じ]に避難[ひなん]指示[しじ]が初[はじ]めて解除[かいじょ]されました。",
+      "keySentenceZh": "隨著福島第一核電廠事故而持續實施避難指示的雙葉町「特定歸還居住區域」，其部分地區於21日上午9時首次解除避難指示。",
+      "summaryZh": "受福島第一核電廠事故影響，福島縣雙葉町長期處於避難狀態。21日上午9時，該町內的「特定歸還居住區域」部分地區正式解除避難指示。這是福島縣內首度針對此類區域進行解除，象徵著災區重建與居民返鄉邁出了重要的一步。雖然解除區域範圍有限，但對於當地居民而言，這代表著能夠重新回到家園生活的希望，政府也將持續進行環境除污與基礎設施修復，以支援返鄉民眾的日常生活。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261221de94898",
+      "vocabulary": [
+        {
+          "word": "解除",
+          "reading": "かいじょ",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "解除",
+          "exampleJa": "台風の影響で警報がようやく解除された。",
+          "exampleRuby": "台風[たいふう]の影響[えいきょう]で警報[けいほう]がようやく解除[かいじょ]された。",
+          "exampleZh": "受颱風影響的警報終於解除了。",
+          "usageNote": "常用於解除禁令、警報、限制或契約。"
+        },
+        {
+          "word": "避難",
+          "reading": "ひなん",
+          "jlpt": "N3",
+          "pos": "名詞・サ変",
+          "meaningZh": "避難",
+          "exampleJa": "地震が発生した際は、速やかに避難してください。",
+          "exampleRuby": "地震[じしん]が発生[はっせい]した際[さい]は、速[すみ]やかに避難[ひなん]してください。",
+          "exampleZh": "發生地震時，請迅速避難。",
+          "usageNote": "指為了安全從危險地區移往安全處所。"
+        },
+        {
+          "word": "居住",
+          "reading": "きょじゅう",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "居住",
+          "exampleJa": "この地域は居住に適した環境が整っている。",
+          "exampleRuby": "この地域[ちいき]は居住[きょじゅう]に適[てき]した環境[かんきょう]が整[ととの]っている。",
+          "exampleZh": "這個地區具備了適合居住的環境。",
+          "usageNote": "較正式的用語，常用於法律或行政文件。"
+        },
+        {
+          "word": "区域",
+          "reading": "くいき",
+          "jlpt": "N2",
+          "pos": "名詞",
+          "meaningZh": "區域",
+          "exampleJa": "立ち入り禁止区域に無断で入ることはできない。",
+          "exampleRuby": "立[た]ち入[い]り禁止[きんし]区域[くいき]に無断[むだん]で入[はい]ることはできない。",
+          "exampleZh": "禁止擅自進入禁止進入區域。",
+          "usageNote": "指劃定的特定範圍或地帶。"
+        },
+        {
+          "word": "伴う",
+          "reading": "ともなう",
+          "jlpt": "N2",
+          "pos": "自動詞",
+          "meaningZh": "伴隨、隨之而來",
+          "exampleJa": "大きな変化にはリスクが伴うものだ。",
+          "exampleRuby": "大[おお]きな変化[へんか]にはリスクが伴[ともな]うものだ。",
+          "exampleZh": "巨大的變化往往伴隨著風險。",
+          "usageNote": "用於表示兩件事物同時發生或因果關係。"
+        },
+        {
+          "word": "特定",
+          "reading": "とくてい",
+          "jlpt": "N2",
+          "pos": "名詞・サ変",
+          "meaningZh": "特定",
+          "exampleJa": "犯人を特定するために捜査を進めている。",
+          "exampleRuby": "犯人[はんにん]を特定[とくてい]するために捜査[そうさ]を進[すす]めている。",
+          "exampleZh": "為了鎖定犯人，正在進行調查。",
+          "usageNote": "指明確指定某個對象或範圍。"
+        }
+      ]
+    },
+    {
+      "id": "news-20261221-04",
+      "category": "民生・社會",
+      "categoryKey": "society",
+      "source": "NHK NEWS WEB",
+      "publishedAt": "2026-12-21 12:32 JST",
+      "titleJa": "各地で住宅火災相次ぐ",
+      "titleReading": "かくち で じゅうたく かさい あいつぐ",
+      "titleRuby": "各地[かくち]で住宅[じゅうたく]火災[かさい]相次[あいつ]ぐ",
+      "titleZh": "各地住宅火災頻傳",
+      "keySentenceJa": "昨夜から21日にかけて、乾燥した天候の影響もあり、各地で住宅が焼ける火災が相次いで発生しています。",
+      "keySentenceRuby": "昨夜[さくや]から21日[にち]にかけて、乾燥[かんそう]した天候[てんこう]の影響[えいきょう]もあり、各地[かくち]で住宅[じゅうたく]が焼[や]ける火災[かさい]が相次[あいつ]いで発生[はっせい]しています。",
+      "keySentenceZh": "從昨晚到21日，受到天氣乾燥等影響，各地接連發生住宅火災。",
+      "summaryZh": "近日日本各地接連傳出住宅火災事故。從昨晚持續至21日，多地發生民宅起火燃燒的案件。消防單位提醒，由於目前氣候乾燥，加上暖氣設備使用頻率增加，極易引發火災。呼籲民眾務必加強用火與用電安全，檢查家中火災警報器是否正常運作，並在離開房間或就寢前確認火源已完全熄滅，以防範火災發生，保障生命財產安全。",
+      "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261221de94860",
+      "vocabulary": [
+        {
+          "word": "相次ぐ",
+          "reading": "あいつぐ",
+          "jlpt": "N2",
+          "pos": "自動詞",
+          "meaningZh": "接連發生、相繼發生",
+          "exampleJa": "最近、この地域では強盗事件が相次いでいる。",
+          "exampleRuby": "最近[さいきん]、この地域[ちいき]では強盗[ごうとう]事件[じけん]が相次[あいつ]いでいる。",
+          "exampleZh": "最近這個地區接連發生搶劫案件。",
+          "usageNote": "常用於負面事件（如事故、辭職、犯罪）的連續發生。"
+        },
+        {
+          "word": "住宅",
+          "reading": "じゅうたく",
+          "jlpt": "N3",
+          "pos": "名詞",
+          "meaningZh": "住宅",
+          "exampleJa": "住宅街は夜になると非常に静かになる。",
+          "exampleRuby": "住宅街[じゅうたくがい]は夜[よる]になると非常[ひじょう]に静[しず]かになる。",
+          "exampleZh": "住宅區到了晚上會變得非常安靜。",
+          "usageNote": "指人們居住的房屋或社區。"
+        },
+        {
+          "word": "火災",
+          "reading": "かさい",
+          "jlpt": "N3",
+          "pos": "名詞",
+          "meaningZh": "火災",
+          "exampleJa": "火災が発生した際は、エレベーターを使わずに避難してください。",
+          "exampleRuby": "火災[かさい]が発生[はっせい]した際[さい]は、エレベーターを使[つか]わずに避難[ひなん]してください。",
+          "exampleZh": "發生火災時，請勿搭乘電梯並進行避難。",
+          "usageNote": "指大規模的火災事故。"
+        },
+        {
+          "word": "乾燥",
+          "reading": "かんそう",
+          "jlpt": "N3",
+          "pos": "名詞・サ変",
+          "meaningZh": "乾燥",
+          "exampleJa": "空気が乾燥しているので、火の取り扱いに注意してください。",
+          "exampleRuby": "空気[くうき]が乾燥[かんそう]しているので、火[ひ]の取[と]り扱[あつか]いに注意[ちゅうい]してください。",
+          "exampleZh": "空氣很乾燥，請注意用火安全。",
+          "usageNote": "常用於描述天氣或氣候狀態。"
+        },
+        {
+          "word": "発生",
+          "reading": "はっせい",
+          "jlpt": "N3",
+          "pos": "名詞・サ変",
+          "meaningZh": "發生",
+          "exampleJa": "事故の発生原因を詳しく調査する必要がある。",
+          "exampleRuby": "事故[じこ]の発生[はっせい]原因[げんいん]を詳[くわ]しく調査[ちょうさ]する必要[ひつよう]がある。",
+          "exampleZh": "有必要詳細調查事故發生的原因。",
+          "usageNote": "指事件、現象或問題的產生。"
+        },
+        {
+          "word": "各地",
+          "reading": "かくち",
+          "jlpt": "N3",
+          "pos": "名詞",
+          "meaningZh": "各地",
+          "exampleJa": "この伝統行事は各地で大切に受け継がれている。",
+          "exampleRuby": "この伝統[でんとう]行事[ぎょうじ]は各地[かくち]で大切[たいせつ]に受[う]け継[つ]がれている。",
+          "exampleZh": "這項傳統活動在各地都被珍視並傳承著。",
+          "usageNote": "指多個不同的地點。"
+        }
+      ]
+    }
+  ],
+  "clipCandidates": [
+    {
+      "id": "clip-20261221-01",
+      "youtubeId": "DtL7JR3YBlo",
+      "titleJa": "不破っちに脅されモンスターと化すわきをを目の当たりにし爆笑するひなーの【橘ひなの/ぶいすぽ/切り抜き】",
+      "titleZh": "看到不破湊威脅わきを使其化身為怪物，橘ひなの爆笑不已",
+      "channelName": "V切り抜き観測所",
+      "publishedAt": "2026-12-21T03:00:07.000Z",
+      "publishedHoursAgo": 1,
+      "duration": "01:20",
+      "durationSeconds": 80,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "tachibana-hinano"
+      ],
+      "gameOrTopic": "雑談・コラボ",
+      "contextSummaryZh": "橘ひなの在實況中觀看其他實況主的互動，目睹不破湊對わきを施加壓力，導致對方情緒崩潰變成「怪物」的爆笑過程。ひなの對這種突如其來的混亂場面感到無法自拔，笑聲不斷，展現了ぶいすぽ成員間與外部實況主互動時的歡樂氛圍。",
+      "slangVocab": [
+        {
+          "term": "切り抜き",
+          "reading": "きりぬき",
+          "tag": "VTuber常用語",
+          "meaningZh": "精華剪輯",
+          "timestamp": "00:10",
+          "exampleJa": "切り抜き[きりぬき]動画[どうが]を作[つく]る。",
+          "exampleRuby": "切り抜き[きりぬき]動画[どうが]を作[つく]る。",
+          "exampleZh": "製作精華剪輯影片。"
+        },
+        {
+          "term": "爆笑",
+          "reading": "ばくしょう",
+          "tag": "日常口語",
+          "meaningZh": "大笑、爆笑",
+          "timestamp": "00:25",
+          "exampleJa": "ひなのの爆笑[ばくしょう]が止[と]まらない。",
+          "exampleRuby": "ひなのの爆笑[ばくしょう]が止[と]まらない。",
+          "exampleZh": "ひなの的爆笑停不下來。"
+        },
+        {
+          "term": "モンスター",
+          "reading": "もんすたー",
+          "tag": "遊戲用語",
+          "meaningZh": "怪物（指行為失控的人）",
+          "timestamp": "00:40",
+          "exampleJa": "あいつ、完全[かんぜん]にモンスター化[か]してるじゃん。",
+          "exampleRuby": "あいつ、完全[かんぜん]にモンスター化[か]してるじゃん。",
+          "exampleZh": "那傢伙完全變成怪物了嘛。"
+        },
+        {
+          "term": "脅す",
+          "reading": "おどす",
+          "tag": "日常口語",
+          "meaningZh": "威脅、嚇唬",
+          "timestamp": "00:55",
+          "exampleJa": "不破[ふわ]っちに脅[おど]されてるの？",
+          "exampleRuby": "不破[ふわ]っちに脅[おど]されてるの？",
+          "exampleZh": "是被不破湊威脅了嗎？"
+        },
+        {
+          "term": "元動画",
+          "reading": "もとどうが",
+          "tag": "VTuber常用語",
+          "meaningZh": "原始影片、原直播",
+          "timestamp": "01:10",
+          "exampleJa": "元動画[もとどうが]のリンクはこちらです。",
+          "exampleRuby": "元動画[もとどうが]のリンクはこちらです。",
+          "exampleZh": "原始影片的連結在這裡。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜じゃん",
+          "connection": "名詞/動詞/形容詞普通形 + じゃん",
+          "nuance": "表示「不是嗎？」、「對吧」，帶有確認或反問語氣。",
+          "explanationZh": "口語中極高頻的語氣助詞，用來尋求對方認同，語氣較隨意。",
+          "exampleJa": "面白[おもしろ]いじゃん！",
+          "exampleRuby": "面白[おもしろ]いじゃん！",
+          "exampleZh": "很有趣對吧！"
+        },
+        {
+          "pattern": "〜化する",
+          "connection": "名詞 + 化する",
+          "nuance": "表示「變成…狀態」。",
+          "explanationZh": "用來描述某人或某物轉變成特定性質，常接在名詞後。",
+          "exampleJa": "モンスター化[か]してる。",
+          "exampleRuby": "モンスター化[か]してる。",
+          "exampleZh": "變成怪物了。"
+        },
+        {
+          "pattern": "〜てば",
+          "connection": "動詞て形 + ば",
+          "nuance": "帶有責備、催促或撒嬌的語氣。",
+          "explanationZh": "用來強調對方，通常帶有「真是的」這種無奈感。",
+          "exampleJa": "もう、やめてば！",
+          "exampleRuby": "もう、やめてば！",
+          "exampleZh": "真是的，快住手啦！"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261221-02",
+      "youtubeId": "JEq8QMLjKu8",
+      "titleJa": "【スト６】VCRSTORY二次会でツルギと冷笑口プ対決するきゅぴ【神成きゅぴ/如月れん/柊ツルギ/SHAKA/ぶいすぽ/vcr/切り抜き】",
+      "titleZh": "VCR STORY 二次會，神成きゅぴ與ツルギ的冷嘲熱諷對決",
+      "channelName": "eすぽっ【VTuber_SF6切り抜き】",
+      "publishedAt": "2026-12-20T23:23:39.000Z",
+      "publishedHoursAgo": 5,
+      "duration": "19:57",
+      "durationSeconds": 1197,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "kisaragi-ren",
+        "kaminari-qpi"
+      ],
+      "gameOrTopic": "Street Fighter 6",
+      "contextSummaryZh": "在 VCR STORY 的二次會中，神成きゅぴ與柊ツルギ進行了《快打旋風6》的對戰。兩人互相以冷嘲熱諷的口吻進行「口頭對決」，きゅぴ展現了對遊戲機制（如詐欺跳）的熟悉，並在對話中不斷挑釁，場面既緊張又充滿笑料。",
+      "slangVocab": [
+        {
+          "term": "詐欺飛び",
+          "reading": "さぎとび",
+          "tag": "格鬥遊戲術語",
+          "meaningZh": "詐欺跳（一種安全跳躍技巧）",
+          "timestamp": "00:46",
+          "exampleJa": "詐欺跳[さぎとび]って知[し]ってる？",
+          "exampleRuby": "詐欺跳[さぎとび]って知[し]ってる？",
+          "exampleZh": "你知道什麼是詐欺跳嗎？"
+        },
+        {
+          "term": "口プ",
+          "reading": "くちぷ",
+          "tag": "遊戲用語",
+          "meaningZh": "口頭挑釁、垃圾話",
+          "timestamp": "00:10",
+          "exampleJa": "口[くち]プ対決[たいけつ]しようぜ。",
+          "exampleRuby": "口[くち]プ対決[たいけつ]しようぜ。",
+          "exampleZh": "來一場垃圾話對決吧。"
+        },
+        {
+          "term": "二次会",
+          "reading": "にじかい",
+          "tag": "日常口語",
+          "meaningZh": "二次會（活動後的續攤）",
+          "timestamp": "00:05",
+          "exampleJa": "VCR二次会[にじかい]始[はじ]まるよ。",
+          "exampleRuby": "VCR二次会[にじかい]始[はじ]まるよ。",
+          "exampleZh": "VCR二次會要開始囉。"
+        },
+        {
+          "term": "野郎",
+          "reading": "やろう",
+          "tag": "日常口語",
+          "meaningZh": "傢伙、混蛋（粗魯稱呼）",
+          "timestamp": "11:44",
+          "exampleJa": "酒飲[さけの]み野郎[やろう]め！",
+          "exampleRuby": "酒飲[さけの]み野郎[やろう]め！",
+          "exampleZh": "你這愛喝酒的傢伙！"
+        },
+        {
+          "term": "対戦会",
+          "reading": "たいせんかい",
+          "tag": "遊戲用語",
+          "meaningZh": "對戰會",
+          "timestamp": "00:01",
+          "exampleJa": "今日[きょう]は対戦会[たいせんかい]だ。",
+          "exampleRuby": "今日[きょう]は対戦会[たいせんかい]だ。",
+          "exampleZh": "今天是對戰會。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜って",
+          "connection": "名詞 + って",
+          "nuance": "「所謂的…」、「關於…」。",
+          "explanationZh": "引用或定義某事物時使用，口語中非常頻繁，用來確認對方是否知道某術語。",
+          "exampleJa": "詐欺跳[さぎとび]って知[し]ってる？",
+          "exampleRuby": "詐欺跳[さぎとび]って知[し]ってる？",
+          "exampleZh": "你知道什麼是詐欺跳嗎？"
+        },
+        {
+          "pattern": "〜しようぜ",
+          "connection": "動詞意志形 + ぜ",
+          "nuance": "強烈的邀請或提議，帶有男性化或豪邁語氣。",
+          "explanationZh": "「ぜ」是男性常用的語氣助詞，增加說話的魄力與自信感。",
+          "exampleJa": "対決[たいけつ]しようぜ！",
+          "exampleRuby": "対決[たいけつ]しようぜ！",
+          "exampleZh": "來對決吧！"
+        },
+        {
+          "pattern": "〜め",
+          "connection": "名詞 + め",
+          "nuance": "帶有輕蔑、責備或親暱的貶義。",
+          "explanationZh": "接在名詞後，用來罵人或表達對某人的不滿，語氣較強。",
+          "exampleJa": "この野郎[やろう]め！",
+          "exampleRuby": "この野郎[やろう]め！",
+          "exampleZh": "你這傢伙！"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261221-03",
+      "youtubeId": "WORfdRpYKGY",
+      "titleJa": "褒められて鼻息交じりに喜ぶぶっさん、みんなでらむちの空振りクリップを見る、本番直前にヘリを爆発させてしまい焦るのせさん【VCR STORY/一ノ瀬うるは/ぶいすぽ/切り抜き】",
+      "titleZh": "一ノ瀬うるは的直升機失誤與成員們的混亂日常",
+      "channelName": "ぶいすぽ倶楽部【切り抜き】",
+      "publishedAt": "2026-12-20T21:53:22.000Z",
+      "publishedHoursAgo": 7,
+      "duration": "22:40",
+      "durationSeconds": 1360,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "ichinose-uruha",
+        "shiranami-ramune"
+      ],
+      "gameOrTopic": "VCR STORY",
+      "contextSummaryZh": "影片記錄了 VCR STORY 期間的各種突發狀況。一ノ瀬うるは在寶石店搶劫前夕不慎炸毀直升機，陷入焦慮，同時還有 kamito 脫獄失敗、成員間的情報交流等趣事。整支影片充滿了實況主們在遊戲中手忙腳亂的真實反應。",
+      "slangVocab": [
+        {
+          "term": "強盗",
+          "reading": "ごうとう",
+          "tag": "遊戲用語",
+          "meaningZh": "搶劫",
+          "timestamp": "00:05",
+          "exampleJa": "宝石店[ほうせきてん]強盗[ごうとう]に行[い]くぞ。",
+          "exampleRuby": "宝石店[ほうせきてん]強盗[ごうとう]に行[い]くぞ。",
+          "exampleZh": "要去搶劫寶石店囉。"
+        },
+        {
+          "term": "傭兵",
+          "reading": "ようへい",
+          "tag": "遊戲用語",
+          "meaningZh": "傭兵（外援）",
+          "timestamp": "00:40",
+          "exampleJa": "傭兵[ようへい]を呼[よ]べない。",
+          "exampleRuby": "傭兵[ようへい]を呼[よ]べない。",
+          "exampleZh": "叫不到傭兵。"
+        },
+        {
+          "term": "脱獄",
+          "reading": "だつごく",
+          "tag": "遊戲用語",
+          "meaningZh": "越獄",
+          "timestamp": "07:12",
+          "exampleJa": "脱獄[だつごく]していたkamito。",
+          "exampleRuby": "脱獄[だつごく]していたkamito。",
+          "exampleZh": "正在越獄的kamito。"
+        },
+        {
+          "term": "空振り",
+          "reading": "からぶり",
+          "tag": "遊戲用語",
+          "meaningZh": "揮空、落空",
+          "timestamp": "05:53",
+          "exampleJa": "らむちの空振[からぶ]りを見[み]る。",
+          "exampleRuby": "らむちの空振[からぶ]りを見[み]る。",
+          "exampleZh": "看らむち的揮空畫面。"
+        },
+        {
+          "term": "前のめり",
+          "reading": "まえのめり",
+          "tag": "日常口語",
+          "meaningZh": "積極、急切",
+          "timestamp": "09:00",
+          "exampleJa": "急[きゅう]に前[まえ]のめりになる。",
+          "exampleRuby": "急[きゅう]に前[まえ]のめりになる。",
+          "exampleZh": "突然變得積極起來。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜ちゃう",
+          "connection": "動詞て形 + ちゃう",
+          "nuance": "表示「不小心做了…」、「完成某事（帶有遺憾或無奈）」。",
+          "explanationZh": "「てしまう」的口語縮略形，常表示後悔或意外的結果。",
+          "exampleJa": "爆発[ばくはつ]させちゃった。",
+          "exampleRuby": "爆発[ばくはつ]させちゃった。",
+          "exampleZh": "不小心讓它爆炸了。"
+        },
+        {
+          "pattern": "〜んだけど",
+          "connection": "普通形 + んだけど",
+          "nuance": "用於鋪陳背景，或引出後續的請求、抱怨。",
+          "explanationZh": "「〜のだ」的口語「〜んだ」加上「けど」，用來委婉地說明情況。",
+          "exampleJa": "宝石店[ほうせきてん]は難[むずか]しいんだけど。",
+          "exampleRuby": "宝石店[ほうせきてん]は難[むずか]しいんだけど。",
+          "exampleZh": "雖然說寶石店很難啦..."
+        },
+        {
+          "pattern": "〜かなって",
+          "connection": "動詞/形容詞普通形 + かなって",
+          "nuance": "表示「在想是不是…」、「覺得大概是…」。",
+          "explanationZh": "「〜かな」加上「って（思っている）」，用來表達不確定的推測。",
+          "exampleJa": "いけるかなって思[おも]う。",
+          "exampleRuby": "いけるかなって思[おも]う。",
+          "exampleZh": "我在想是不是可以成功。"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261221-04",
+      "youtubeId": "Ge1rtLIIePw",
+      "titleJa": "【VCR STORY 7日目】不破湊にめあたむとゆふなの関係を密告するあかりん/不破湊からめあたむに内緒でデートに誘われるあかりん【夢野あかり/ぶいすぽ切り抜き】",
+      "titleZh": "VCR STORY 第7天，夢野あかり向不破湊密告與被邀約",
+      "channelName": "あかりん伝説永久保存版【ぶいすぽ切り抜き】",
+      "publishedAt": "2026-12-20T18:15:08.000Z",
+      "publishedHoursAgo": 10,
+      "duration": "25:07",
+      "durationSeconds": 1507,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "yumeno-akari"
+      ],
+      "gameOrTopic": "VCR STORY",
+      "contextSummaryZh": "在 VCR STORY 的第7天，夢野あかり因為大睡過頭而成為新米警官。她在實況中向不破湊密告了關於めあたむ與ゆふ那的關係，隨後又意外收到不破湊私下邀約的邀請，整段過程充滿了八卦與緊張的互動，あかり的反應非常生動。",
+      "slangVocab": [
+        {
+          "term": "密告",
+          "reading": "みっこく",
+          "tag": "日常口語",
+          "meaningZh": "告密",
+          "timestamp": "00:15",
+          "exampleJa": "不破[ふわ]湊[みなと]に密告[みっこく]する。",
+          "exampleRuby": "不破[ふわ]湊[みなと]に密告[みっこく]する。",
+          "exampleZh": "向不破湊告密。"
+        },
+        {
+          "term": "大寝坊",
+          "reading": "おおねぼう",
+          "tag": "日常口語",
+          "meaningZh": "睡過頭",
+          "timestamp": "00:05",
+          "exampleJa": "今日[きょう]は大寝坊[おおねぼう]しちゃった。",
+          "exampleRuby": "今日[きょう]は大寝坊[おおねぼう]しちゃった。",
+          "exampleZh": "今天睡過頭了。"
+        },
+        {
+          "term": "新米",
+          "reading": "しんまい",
+          "tag": "日常口語",
+          "meaningZh": "新手、菜鳥",
+          "timestamp": "00:10",
+          "exampleJa": "新米[しんまい]警官[けいかん]として頑張[がんば]る。",
+          "exampleRuby": "新米[しんまい]警官[けいかん]として頑張[がんば]る。",
+          "exampleZh": "作為新手警察努力。"
+        },
+        {
+          "term": "ちくちく言葉",
+          "reading": "ちくちくことば",
+          "tag": "VTuber常用語",
+          "meaningZh": "刺耳的話、傷人的話",
+          "timestamp": "00:50",
+          "exampleJa": "ちくちく言葉[ことば]はやめてください！",
+          "exampleRuby": "ちくちく言葉[ことば]はやめてください！",
+          "exampleZh": "請不要說傷人的話！"
+        },
+        {
+          "term": "内緒",
+          "reading": "ないしょ",
+          "tag": "日常口語",
+          "meaningZh": "秘密",
+          "timestamp": "01:05",
+          "exampleJa": "めあたむには内緒[ないしょ]だよ。",
+          "exampleRuby": "めあたむには内緒[ないしょ]だよ。",
+          "exampleZh": "這對めあたむ要保密喔。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜てか",
+          "connection": "句首或句中連接",
+          "nuance": "「話說回來」、「或者說」。",
+          "explanationZh": "用來轉換話題或補充說明，口語中非常實用的銜接詞。",
+          "exampleJa": "てか、聞[き]いて！",
+          "exampleRuby": "てか、聞[き]いて！",
+          "exampleZh": "話說回來，你聽我說！"
+        },
+        {
+          "pattern": "〜てば",
+          "connection": "動詞て形 + ば",
+          "nuance": "強調對方，帶有撒嬌或不滿。",
+          "explanationZh": "用來引起對方注意，語氣較為親暱或帶有情緒。",
+          "exampleJa": "あかりんてば！",
+          "exampleRuby": "あかりんてば！",
+          "exampleZh": "あかりん真是的！"
+        },
+        {
+          "pattern": "〜だもん",
+          "connection": "普通形 + だもん",
+          "nuance": "表示理由，帶有撒嬌或辯解的語氣。",
+          "explanationZh": "女性或小孩常用的語氣助詞，用來解釋原因，帶有「因為人家…嘛」的感覺。",
+          "exampleJa": "寝坊[ねぼう]しちゃったんだもん。",
+          "exampleRuby": "寝坊[ねぼう]しちゃったんだもん。",
+          "exampleZh": "因為人家睡過頭了嘛。"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261221-05",
+      "youtubeId": "bpx9OQW8fGY",
+      "titleJa": "筋肉好きな空澄セナに対して脂肪で対抗するリスナー【ぶいすぽ/雑談/切り抜き】",
+      "titleZh": "對肌肉男情有獨鍾的空澄セナ，卻被粉絲用「脂肪」反擊？",
+      "channelName": "渚【ぶいすぽ切り抜きちゃん】",
+      "publishedAt": "2026-12-20T12:00:59.000Z",
+      "publishedHoursAgo": 16,
+      "duration": "12:13",
+      "durationSeconds": 733,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "asumi-sena"
+      ],
+      "gameOrTopic": "雑談",
+      "contextSummaryZh": "空澄セナ在雜談中大聊自己的擇偶標準，毫不掩飾對肌肉男的喜愛，甚至提到希望寬肩男性對她做出的親密舉動。然而，粉絲們卻在留言區瘋狂調侃自己的身材，甚至用「脂肪」來對抗她的喜好，整場對話充滿了セナ與粉絲間那種互相吐槽、像朋友般輕鬆又帶點毒舌的互動氛圍。",
+      "slangVocab": [
+        {
+          "term": "おもしれー女",
+          "reading": "おもしれーおんな",
+          "tag": "VTuber常用語",
+          "meaningZh": "有趣的女人（常用於稱讚對方個性獨特、反應好笑）",
+          "timestamp": "10:26",
+          "exampleJa": "お前、本当におもしれー女だな。",
+          "exampleRuby": "お前[まえ]、本当[ほんとう]におもしれー女[おんな]だな。",
+          "exampleZh": "你這傢伙，真的是個有趣的女人耶。"
+        },
+        {
+          "term": "雑談",
+          "reading": "ざつだん",
+          "tag": "VTuber常用語",
+          "meaningZh": "閒聊、聊天直播",
+          "timestamp": "00:00",
+          "exampleJa": "今日はまったり雑談配信をするよ。",
+          "exampleRuby": "今日[きょう]はまったり雑談[ざつだん]配信[はいしん]をするよ。",
+          "exampleZh": "今天來做個悠閒的閒聊直播吧。"
+        },
+        {
+          "term": "切り抜き",
+          "reading": "きりぬき",
+          "tag": "VTuber常用語",
+          "meaningZh": "精華剪輯",
+          "timestamp": "00:00",
+          "exampleJa": "この切り抜き、すごく面白いね。",
+          "exampleRuby": "この切り抜き[きりぬき]、すごく面白[おもしろ]いね。",
+          "exampleZh": "這個精華剪輯超有趣的。"
+        },
+        {
+          "term": "リスナー",
+          "reading": "りすなー",
+          "tag": "VTuber常用語",
+          "meaningZh": "聽眾、觀眾",
+          "timestamp": "02:38",
+          "exampleJa": "リスナーのみんな、いつもありがとう。",
+          "exampleRuby": "リスナーのみんな、いつもありがとう。",
+          "exampleZh": "各位聽眾，一直以來謝謝你們。"
+        },
+        {
+          "term": "体型",
+          "reading": "たいけい",
+          "tag": "日常口語",
+          "meaningZh": "體型",
+          "timestamp": "03:15",
+          "exampleJa": "どんな体型がタイプなの？",
+          "exampleRuby": "どんな体型[たいけい]がタイプなの？",
+          "exampleZh": "你喜歡什麼樣的體型？"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜じゃん",
+          "connection": "名詞/動詞/形容詞普通形 + じゃん",
+          "nuance": "反問、確認對方是否同意",
+          "explanationZh": "口語中表示「不是嗎？」或「不是...嗎」，語氣較隨意，常用於吐槽或確認事實。",
+          "exampleJa": "それ、いいじゃん！",
+          "exampleRuby": "それ、いいじゃん！",
+          "exampleZh": "那個不是挺好的嗎！"
+        },
+        {
+          "pattern": "〜ってば",
+          "connection": "名詞/動詞普通形 + ってば",
+          "nuance": "強調、帶點不耐煩或撒嬌",
+          "explanationZh": "用來強調自己說過的話，或是對對方的反應表示無奈。",
+          "exampleJa": "だから、違うってば！",
+          "exampleRuby": "だから、違[ちが]うってば！",
+          "exampleZh": "所以說，不是那樣啦！"
+        },
+        {
+          "pattern": "〜ちゃう",
+          "connection": "動詞て形 + ちゃう",
+          "nuance": "遺憾、動作完成、強調不小心",
+          "explanationZh": "「〜てしまう」的口語縮寫，表示動作已完成或帶有後悔、遺憾的情緒。",
+          "exampleJa": "食べ過ぎちゃった。",
+          "exampleRuby": "食[た]べ過[す]ぎちゃった。",
+          "exampleZh": "不小心吃太多了。"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261221-06",
+      "youtubeId": "CeZFFi5C2vQ",
+      "titleJa": "【ぶいすぽっ！切り抜き】採用理由、志望動機、面接内容… メンバーが採用されるまでを集めました！ ぶいすぽメンバー6人まとめ",
+      "titleZh": "ぶいすぽ成員的入社秘辛：從面試到被錄取的心路歷程大公開",
+      "channelName": "VSPO切り抜きch",
+      "publishedAt": "2026-12-20T08:09:50.000Z",
+      "publishedHoursAgo": 20,
+      "duration": "20:03",
+      "durationSeconds": 1203,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "ichinose-uruha",
+        "kurumi-noa",
+        "asumi-sena",
+        "hanabusa-lisa",
+        "shinomiya-runa",
+        "amayui-moka"
+      ],
+      "gameOrTopic": "雑談・コラボ",
+      "contextSummaryZh": "這支影片集結了ぶいすぽっ！六位成員分享自己當初參加徵選的契機與面試過程。從緊張的應徵心態到得知被錄取時的真實反應，成員們以輕鬆的口吻回顧當年的青澀模樣。對於粉絲來說，這是了解成員們如何成為現在這般閃耀的「ぶいすぽ」成員的珍貴紀錄。",
+      "slangVocab": [
+        {
+          "term": "オーディション",
+          "reading": "おーでぃしょん",
+          "tag": "遊戲用語",
+          "meaningZh": "徵選、選拔",
+          "timestamp": "03:51",
+          "exampleJa": "オーディションに合格したよ！",
+          "exampleRuby": "オーディションに合格[ごうかく]したよ！",
+          "exampleZh": "我通過徵選了！"
+        },
+        {
+          "term": "志望動機",
+          "reading": "しぼうどうき",
+          "tag": "日常口語",
+          "meaningZh": "志願動機",
+          "timestamp": "00:00",
+          "exampleJa": "志望動機を教えてください。",
+          "exampleRuby": "志望動機[しぼうどうき]を教[おし]えてください。",
+          "exampleZh": "請告訴我你的志願動機。"
+        },
+        {
+          "term": "きっかけ",
+          "reading": "きっかけ",
+          "tag": "日常口語",
+          "meaningZh": "契機、開始的原因",
+          "timestamp": "00:56",
+          "exampleJa": "配信を始めたきっかけは？",
+          "exampleRuby": "配信[はいしん]を始[はじ]めたきっかけは？",
+          "exampleZh": "開始直播的契機是什麼？"
+        },
+        {
+          "term": "採用",
+          "reading": "さいよう",
+          "tag": "日常口語",
+          "meaningZh": "錄取、採用",
+          "timestamp": "00:00",
+          "exampleJa": "ついに採用された！",
+          "exampleRuby": "ついに採用[さいよう]された！",
+          "exampleZh": "終於被錄取了！"
+        },
+        {
+          "term": "光の速さ",
+          "reading": "ひかりのはやさ",
+          "tag": "網路略語",
+          "meaningZh": "光速（形容時間過得極快）",
+          "timestamp": "00:00",
+          "exampleJa": "光の速さで時間が過ぎた。",
+          "exampleRuby": "光[ひかり]の速[はや]さで時間[じかん]が過[す]ぎた。",
+          "exampleZh": "時間過得跟光速一樣快。"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜んだけど",
+          "connection": "普通形/丁寧形 + んだけど",
+          "nuance": "鋪陳背景、引出話題",
+          "explanationZh": "在說出重點前先敘述背景，帶有「雖然是這樣，但...」的語感，常用於開場。",
+          "exampleJa": "ちょっと相談したいことがあるんだけど。",
+          "exampleRuby": "ちょっと相談[そうだん]したいことがあるんだけど。",
+          "exampleZh": "我有件事想跟你商量一下。"
+        },
+        {
+          "pattern": "〜かなって",
+          "connection": "普通形 + かなって",
+          "nuance": "委婉表達想法",
+          "explanationZh": "「〜かなと思って」的縮寫，用來委婉地表達自己的推測或打算，語氣較軟。",
+          "exampleJa": "そろそろ帰ろうかなって。",
+          "exampleRuby": "そろそろ帰[かえ]ろうかなって。",
+          "exampleZh": "我在想差不多該回去了。"
+        },
+        {
+          "pattern": "〜てか",
+          "connection": "句首連接詞",
+          "nuance": "轉換話題、補充說明",
+          "explanationZh": "「というか」的口語簡化，用於修正前一句話或轉換話題，帶有「話說回來」的意思。",
+          "exampleJa": "てか、今日暑くない？",
+          "exampleRuby": "てか、今日[きょう]暑[あつ]くない？",
+          "exampleZh": "話說回來，今天不熱嗎？"
+        }
+      ]
+    },
+    {
+      "id": "clip-20261221-07",
+      "youtubeId": "3d_rg5ZXJqU",
+      "titleJa": "人権が全くない労働中の「わきをメイド」を救いたいひなーの　#橘ひなの #わきを #不破湊 #kawaiiclub #vcrgta #vcrstory #vtuber #ぶいすぽ #切り抜き",
+      "titleZh": "橘ひなの試圖拯救在 VCR GTA 中毫無人權的「わきを女僕」",
+      "channelName": "ぶいすぽショートケーキ",
+      "publishedAt": "2026-12-21T01:43:59.000Z",
+      "publishedHoursAgo": 3,
+      "duration": "01:11",
+      "durationSeconds": 71,
+      "hasTranscript": false,
+      "transcriptLines": [],
+      "memberIds": [
+        "tachibana-hinano"
+      ],
+      "gameOrTopic": "VCR GTA",
+      "contextSummaryZh": "在 VCR GTA 的混亂世界中，わきを正處於極度悲慘的勞動狀態，被戲稱為「毫無人權」。橘ひなの見狀決定伸出援手，試圖拯救這位苦命的「女僕」。兩人之間充滿荒謬感的互動，完美展現了 VCR GTA 伺服器中那種隨時都在發生意外與爆笑事件的獨特氛圍。",
+      "slangVocab": [
+        {
+          "term": "人権がない",
+          "reading": "じんけんがない",
+          "tag": "遊戲用語",
+          "meaningZh": "沒人權（指在遊戲中處於極度弱勢或被虐待的狀態）",
+          "timestamp": "00:05",
+          "exampleJa": "この装備じゃ人権がないよ。",
+          "exampleRuby": "この装備[そうび]じゃ人権[じんけん]がないよ。",
+          "exampleZh": "這裝備根本沒人權啊。"
+        },
+        {
+          "term": "労働",
+          "reading": "ろうどう",
+          "tag": "遊戲用語",
+          "meaningZh": "勞動、打工（指遊戲中的重複性任務）",
+          "timestamp": "00:02",
+          "exampleJa": "今日も労働がんばるぞ。",
+          "exampleRuby": "今日[きょう]も労働[ろうどう]がんばるぞ。",
+          "exampleZh": "今天也要努力打工（勞動）了。"
+        },
+        {
+          "term": "救いたい",
+          "reading": "すくいたい",
+          "tag": "日常口語",
+          "meaningZh": "想拯救",
+          "timestamp": "00:08",
+          "exampleJa": "君を救いたいんだ。",
+          "exampleRuby": "君[きみ]を救[すく]いたいんだ。",
+          "exampleZh": "我想拯救你。"
+        },
+        {
+          "term": "メイド",
+          "reading": "めいど",
+          "tag": "日常口語",
+          "meaningZh": "女僕",
+          "timestamp": "00:10",
+          "exampleJa": "メイド服が似合ってるね。",
+          "exampleRuby": "メイド服[ふく]が似合[にあ]ってるね。",
+          "exampleZh": "女僕裝很適合你呢。"
+        },
+        {
+          "term": "今日もがんばる",
+          "reading": "きょうもがんばる",
+          "tag": "日常口語",
+          "meaningZh": "今天也要加油",
+          "timestamp": "00:01",
+          "exampleJa": "今日もがんばるぞ！",
+          "exampleRuby": "今日[きょう]もがんばるぞ！",
+          "exampleZh": "今天也要加油喔！"
+        }
+      ],
+      "grammarPoints": [
+        {
+          "pattern": "〜てか",
+          "connection": "句首連接詞",
+          "nuance": "轉換話題、補充說明",
+          "explanationZh": "「というか」的口語簡化，用於修正前一句話或轉換話題，帶有「話說回來」的意思。",
+          "exampleJa": "てか、何してるの？",
+          "exampleRuby": "てか、何[なに]してるの？",
+          "exampleZh": "話說回來，你在做什麼？"
+        },
+        {
+          "pattern": "〜じゃん",
+          "connection": "名詞/動詞/形容詞普通形 + じゃん",
+          "nuance": "反問、確認對方是否同意",
+          "explanationZh": "口語中表示「不是嗎？」或「不是...嗎」，語氣較隨意，常用於吐槽或確認事實。",
+          "exampleJa": "ひどいじゃん！",
+          "exampleRuby": "ひどいじゃん！",
+          "exampleZh": "太過分了吧！"
+        },
+        {
+          "pattern": "〜ちゃう",
+          "connection": "動詞て形 + ちゃう",
+          "nuance": "遺憾、動作完成、強調不小心",
+          "explanationZh": "「〜てしまう」的口語縮寫，表示動作已完成或帶有後悔、遺憾的情緒。",
+          "exampleJa": "壊しちゃった。",
+          "exampleRuby": "壊[こわ]しちゃった。",
+          "exampleZh": "不小心弄壞了。"
+        }
+      ]
+    }
+  ]
+}
