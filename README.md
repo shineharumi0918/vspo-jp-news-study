@@ -26,7 +26,7 @@
 
 專案採用「靜態前端搭配每日排程 JSON」的架構並支援 PWA 離線快取，前端會預載 `public/data/daily-content.json`，同時在後端將近 7 天日報快照保存於 `public/data/archive/`，讓使用者可在頁首切換補讀前幾天的內容。
 
-自動化流程由兩支 GitHub Actions 工作流程銜接執行，其中 `.github/workflows/daily-update.yml` 採用避開整點塞車的雙排程（台灣時間 `08:17` 主排程與 `09:43` 備援補跑；若當日已完成更新則備援場次直接 0 秒略過、不消耗 API 配額），也可隨時手動觸發 `workflow_dispatch`，由於更新腳本不依賴外部 npm 套件，排程會直接以 Node.js 22 並行抓取新聞與剪輯並將變動的 `daily-content.json`、`history.json` 與 `archive/` 提交回 `main` 分支。每日更新完成後，`.github/workflows/deploy-pages.yml` 會依 `workflow_run` 事件接力執行單元測試與建置，將 `dist/` 發布至 GitHub Pages，而 `main` 分支的新提交也會同步觸發 Vercel 自動重新建置。
+自動化流程由兩支 GitHub Actions 工作流程銜接執行，其中 `.github/workflows/daily-update.yml` 採用避開 `UTC 00:00–01:59` 全球排程高峰的三段式排程（台灣時間 `06:17` 主排程、`07:29` 與 `10:19` 備援補跑；若當日已完成更新則備援場次直接 0 秒略過、不消耗 API 配額），也可隨時手動觸發 `workflow_dispatch`，由於更新腳本不依賴外部 npm 套件，排程會直接以 Node.js 22 並行抓取新聞與剪輯並將變動的 `daily-content.json`、`history.json` 與 `archive/` 提交回 `main` 分支。每日更新完成後，`.github/workflows/deploy-pages.yml` 會依 `workflow_run` 事件接力執行單元測試與建置，將 `dist/` 發布至 GitHub Pages，而 `main` 分支的新提交也會同步觸發 Vercel 自動重新建置。
 
 | 路徑 | 用途說明 |
 | --- | --- |
@@ -68,7 +68,7 @@ npm run preview      # 預覽 dist/ 建置結果
 
 1. 前往儲存庫的 Settings → Pages → Build and deployment，將 Source 切換為 GitHub Actions。
 2. 前往 Settings → Secrets and variables → Actions，在 Repository secrets 新增 `GEMINI_API_KEY`、`YOUTUBE_API_KEY` 與選填的 `HOLODEX_API_KEY`，若有需要自訂模型則在 Variables 新增 `GEMINI_MODEL`。
-3. 確認 Actions 頁籤已啟用工作流程，之後每天台灣時間 08:30 便會自動更新資料並發布新版網站，也能隨時點選「每日日本新聞與 VSPO 剪輯更新排程」手動觸發測試。
+3. 確認 Actions 頁籤已啟用工作流程，之後每天台灣時間 06:17（另設 07:29、10:19 零消耗備援）便會自動更新資料並發布新版網站，也能隨時點選「每日日本新聞與 VSPO 剪輯更新排程」手動觸發測試。
 4. 若希望同步部署至 Vercel，直接於 Vercel 匯入同一個 GitHub 儲存庫並選擇 Vite 框架（輸出目錄為 `dist`），每當排程將新資料推送至 `main` 分支時，Vercel 就會自動完成建置與上線。
 
 ## 授權條款與免責聲明

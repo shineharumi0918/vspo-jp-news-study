@@ -146,6 +146,43 @@ test('parseRubySegments, findHighlightMatches, and formatRelativeHours handle Ja
     { type: 'ruby', base: '物価', reading: 'ぶっか' },
   ]);
 
+  // 交ぜ書き與送假名混合標記容錯（避免出現原始 [ろうえい]、[きりぬき] 括號）
+  assert.deepEqual(parseRubySegments('個人[こじん]情報[じょうほう]が漏えい[ろうえい]した'), [
+    { type: 'ruby', base: '個人', reading: 'こじん' },
+    { type: 'ruby', base: '情報', reading: 'じょうほう' },
+    { type: 'text', value: 'が' },
+    { type: 'ruby', base: '漏', reading: 'ろう' },
+    { type: 'text', value: 'えいした' },
+  ]);
+
+  assert.deepEqual(parseRubySegments('この切り抜き[きりぬき]動画[どうが]'), [
+    { type: 'text', value: 'この' },
+    { type: 'ruby', base: '切', reading: 'き' },
+    { type: 'text', value: 'り' },
+    { type: 'ruby', base: '抜', reading: 'ぬ' },
+    { type: 'text', value: 'き' },
+    { type: 'ruby', base: '動画', reading: 'どうが' },
+  ]);
+
+  assert.deepEqual(parseRubySegments('私は話す[はなす]・お知らせ[おしらせ]・神エイム[かみえいむ]・いじめ[いじめ]・[01:23]'), [
+    { type: 'text', value: '私は' },
+    { type: 'ruby', base: '話', reading: 'はな' },
+    { type: 'text', value: 'す・お' },
+    { type: 'ruby', base: '知', reading: 'し' },
+    { type: 'text', value: 'らせ・' },
+    { type: 'ruby', base: '神', reading: 'かみ' },
+    { type: 'text', value: 'エイム・いじめ・[01:23]' },
+  ]);
+
+  assert.equal(
+    maskTargetInRubySentence('機密[きみつ]情報[じょうほう]の漏えい[ろうえい]を防[ふせ]ぐ。', '漏えい'),
+    '機密[きみつ]情報[じょうほう]の【＿＿】を防[ふせ]ぐ。'
+  );
+  assert.equal(
+    maskTargetInRubySentence('この切り抜き[きりぬき]動画[どうが]を作[つく]る。', '切り抜き'),
+    'この【＿＿】動画[どうが]を作[つく]る。'
+  );
+
   // 動詞活用與サ変動詞高亮驗證
   const verbMatches = findHighlightMatches('今後の動向を見極めた上で判断する。', '見極める');
   assert.equal(verbMatches.some((m) => m.highlight && m.text.startsWith('見極め')), true);

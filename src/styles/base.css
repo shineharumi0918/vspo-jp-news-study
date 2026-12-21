@@ -123,13 +123,14 @@ a:focus-visible {
 
 .jp-ruby {
   ruby-position: over;
+  ruby-align: center;
 }
 
 .jp-ruby rt {
-  font-size: 0.56em;
+  font-size: 0.54em;
   font-weight: 500;
   color: var(--text-muted);
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .has-ruby {
@@ -623,7 +624,8 @@ a:focus-visible {
 
 :root[data-theme='dark'] .btn-master.active,
 :root[data-theme='dark'] .btn-playlist.is-playing,
-:root[data-theme='dark'] .preset-btn.active {
+:root[data-theme='dark'] .preset-btn.active,
+:root[data-theme='dark'] .btn-apply-drawer {
   background: var(--accent-indigo);
   border-color: var(--accent-indigo);
   color: #0d111a;

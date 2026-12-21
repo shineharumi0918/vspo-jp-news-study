@@ -2,28 +2,131 @@ function escapeRegex(text) {
   return String(text || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const RUBY_READING_RE = /^[\u3040-\u309F\u30A0-\u30FFー・]+$/;
+const TRAILING_KANJI_RE = /([\u4E00-\u9FFF々ヶ〆]+)$/;
+const TRAILING_KANA_RE = /([\u3040-\u309F\u30A0-\u30FFー]+)$/;
+const PREV_COMPOUND_RE = /([\u4E00-\u9FFF々ヶ〆]+)([\u3040-\u309F\u30A0-\u30FFー]+)$/;
+
+function toHiragana(text = '') {
+  return String(text || '').replace(/[\u30A1-\u30F6]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) - 0x60)
+  );
+}
+
+function pushTextSegment(segments, value) {
+  if (!value) return;
+  const prev = segments[segments.length - 1];
+  if (prev && prev.type === 'text') {
+    prev.value += value;
+  } else {
+    segments.push({ type: 'text', value });
+  }
+}
+
 /**
  * 解析「漢字[かな]」振假名標記為渲染分段陣列。
- * 僅將漢字區塊後接 [平假名/片假名] 轉為 ruby，其餘文字原樣保留。
+ * 除標準「漢字[かな]」外，亦容錯交ぜ書き與送假名混合標記
+ * （例如 漏えい[ろうえい] → 漏[ろう]+えい、切り抜き[きりぬき] → 切[き]+り+抜[ぬ]+き）。
  */
 export function parseRubySegments(rubyText = '') {
   const input = String(rubyText || '');
   if (!input) return [];
-  const regex = /([\u4E00-\u9FFF々ヶ〆]+)\[([^\[\]]+)\]/g;
+  const regex = /\[([^\[\]]+)\]/g;
   const segments = [];
   let lastIndex = 0;
   let match;
 
   while ((match = regex.exec(input)) !== null) {
-    if (match.index > lastIndex) {
-      segments.push({ type: 'text', value: input.slice(lastIndex, match.index) });
-    }
-    segments.push({ type: 'ruby', base: match[1], reading: match[2] });
+    const before = input.slice(lastIndex, match.index);
+    const reading = match[1];
     lastIndex = regex.lastIndex;
+
+    if (!RUBY_READING_RE.test(reading)) {
+      pushTextSegment(segments, before + match[0]);
+      continue;
+    }
+
+    const kanjiEnd = before.match(TRAILING_KANJI_RE);
+    if (kanjiEnd) {
+      const base = kanjiEnd[1];
+      pushTextSegment(segments, before.slice(0, before.length - base.length));
+      segments.push({ type: 'ruby', base, reading });
+      continue;
+    }
+
+    const kanaEnd = before.match(TRAILING_KANA_RE);
+    if (kanaEnd) {
+      const trailingKana = kanaEnd[1];
+      const beforeKana = before.slice(0, before.length - trailingKana.length);
+      const readingHira = toHiragana(reading);
+      const trailingHira = toHiragana(trailingKana);
+      const kanjiBeforeKana = beforeKana.match(TRAILING_KANJI_RE);
+
+      if (
+        kanjiBeforeKana &&
+        readingHira.endsWith(trailingHira) &&
+        readingHira.length > trailingHira.length
+      ) {
+        let cursor = beforeKana.length - kanjiBeforeKana[1].length;
+        let curKanji = kanjiBeforeKana[1];
+        let remReading = reading.slice(0, reading.length - trailingKana.length);
+        const built = [{ type: 'text', value: trailingKana }];
+
+        while (cursor > 0) {
+          const prevCompound = before.slice(0, cursor).match(PREV_COMPOUND_RE);
+          if (!prevCompound) break;
+          const [, prevKanji, midKana] = prevCompound;
+          const midHira = toHiragana(midKana);
+          const remHira = toHiragana(remReading);
+          const maxPos = remHira.length - curKanji.length - midHira.length;
+          if (maxPos < prevKanji.length) break;
+          const splitPos = remHira.lastIndexOf(midHira, maxPos);
+          if (splitPos < prevKanji.length) break;
+
+          const rightReading = remReading.slice(splitPos + midKana.length);
+          built.push({ type: 'ruby', base: curKanji, reading: rightReading });
+          built.push({ type: 'text', value: midKana });
+          remReading = remReading.slice(0, splitPos);
+          curKanji = prevKanji;
+          cursor -= prevKanji.length + midKana.length;
+        }
+
+        const prefixChar = cursor > 0 ? before[cursor - 1] : '';
+        if (
+          (prefixChar === 'お' || prefixChar === 'ご') &&
+          toHiragana(remReading).startsWith(prefixChar) &&
+          remReading.length - 1 >= curKanji.length
+        ) {
+          remReading = remReading.slice(1);
+        }
+
+        built.push({ type: 'ruby', base: curKanji, reading: remReading });
+        pushTextSegment(segments, before.slice(0, cursor));
+        for (let i = built.length - 1; i >= 0; i -= 1) {
+          if (built[i].type === 'text') pushTextSegment(segments, built[i].value);
+          else segments.push(built[i]);
+        }
+        continue;
+      }
+
+      if (trailingHira.endsWith(readingHira)) {
+        pushTextSegment(segments, before);
+        continue;
+      }
+
+      if (kanjiBeforeKana && trailingKana.length <= 4) {
+        const base = kanjiBeforeKana[1] + trailingKana;
+        pushTextSegment(segments, before.slice(0, before.length - base.length));
+        segments.push({ type: 'ruby', base, reading });
+        continue;
+      }
+    }
+
+    pushTextSegment(segments, before + match[0]);
   }
 
   if (lastIndex < input.length) {
-    segments.push({ type: 'text', value: input.slice(lastIndex) });
+    pushTextSegment(segments, input.slice(lastIndex));
   }
   return segments;
 }

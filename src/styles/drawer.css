@@ -20,6 +20,7 @@
 .drawer-panel {
   width: min(520px, 100vw);
   height: 100%;
+  height: 100dvh;
   background: #ffffff;
   color: var(--text-primary);
   box-shadow: var(--shadow-drawer);
@@ -476,6 +477,53 @@
   margin-right: auto;
 }
 
+.quiz-mobile-bar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.quiz-config-toggle {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.quiz-config-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quiz-config-chevron {
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-out);
+}
+
+.quiz-config-toggle.is-open .quiz-config-chevron {
+  transform: rotate(180deg);
+}
+
+.quiz-compact-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.quiz-config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .preset-jlpt-chip {
   font-weight: 700;
 }
@@ -600,10 +648,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
   font-size: 0.76rem;
   color: var(--text-muted);
+}
+
+.quiz-progress-track {
+  flex: 1;
+  min-width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-indigo);
+  transition: width 220ms var(--ease-out);
 }
 
 .quiz-shortcut-hint {
@@ -901,6 +965,24 @@
   }
 }
 
+.quiz-action-footer {
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  justify-content: flex-end;
+}
+
+.quiz-next-btn-sticky {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .quiz-shortcut-hint,
+  .quiz-kbd-hint {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .drawer-header,
   .drawer-controls,
@@ -909,7 +991,112 @@
     padding-right: 14px;
   }
 
+  .drawer-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
   .drawer-body {
     padding: 12px;
+  }
+
+  .quiz-shortcut-hint,
+  .quiz-kbd-hint {
+    display: none;
+  }
+
+  .review-drawer-panel.is-quiz-mode .drawer-header {
+    padding: 10px 14px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .drawer-title {
+    font-size: 1rem;
+  }
+
+  .review-drawer-panel.is-quiz-mode .btn-icon-close {
+    width: 30px;
+    height: 30px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .drawer-controls {
+    padding: 8px 14px;
+    gap: 7px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .drawer-mode-switch {
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .drawer-mode-btn {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-mobile-bar {
+    display: flex;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-config-panel {
+    display: none;
+    gap: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border-light);
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-config-panel.is-open {
+    display: flex;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-desktop-only-action {
+    display: none;
+  }
+
+  .review-drawer-panel.is-quiz-mode .drawer-body {
+    padding: 10px 14px 14px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-card {
+    gap: 9px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-prompt-box {
+    padding: 10px 12px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-prompt-head {
+    margin-bottom: 5px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-prompt-text {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-prompt-text.has-ruby {
+    line-height: 1.9;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-prompt-hint {
+    margin-top: 6px;
+    font-size: 0.78rem;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-options-list {
+    gap: 7px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-option-btn {
+    padding: 9px 11px;
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-feedback-box {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .review-drawer-panel.is-quiz-mode .quiz-action-footer {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
   }
 }

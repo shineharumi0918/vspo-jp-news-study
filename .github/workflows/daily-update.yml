@@ -2,10 +2,12 @@ name: 每日日本新聞與 VSPO 剪輯更新排程
 
 on:
   schedule:
-    # 主排程：台灣時間早上 08:17 (UTC+8) = UTC 00:17，避開整點與半點排程塞車
-    - cron: '17 0 * * *'
-    # 備援補跑：台灣時間早上 09:43 (UTC+8) = UTC 01:43，若今日已更新則由腳本直接 0 秒略過
-    - cron: '43 1 * * *'
+    # 主排程：台灣時間早上 06:17（日本 07:17）= UTC 22:17，提前避開 UTC 00:00–01:59 全球排程高峰
+    - cron: '17 22 * * *'
+    # 備援一：台灣時間早上 07:29（日本 08:29）= UTC 23:29，仍位於 UTC 午夜高峰前；若今日已更新則 0 秒略過
+    - cron: '29 23 * * *'
+    # 備援二：台灣時間早上 10:19（日本 11:19）= UTC 02:19，UTC 午夜高峰過後的保底補跑
+    - cron: '19 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          ref: main
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
@@ -46,7 +50,8 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add public/data/daily-content.json public/data/history.json public/data/archive
             git commit -m "chore: update daily-content.json ($(TZ=Asia/Taipei date +%Y-%m-%d))"
-            git push
+            git pull --rebase -X theirs origin main
+            git push origin main
           else
             echo "public/data/daily-content.json、history.json 與 archive 無變更，略過 commit。"
           fi

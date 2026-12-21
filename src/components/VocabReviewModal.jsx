@@ -16,6 +16,8 @@ import {
   RotateCcw,
   CheckCircle2,
   XCircle,
+  SlidersHorizontal,
+  ChevronDown,
 } from 'lucide-react';
 import {
   SRS_INTERVALS_DAYS,
@@ -82,9 +84,12 @@ export function VocabReviewModal({
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState(null);
   const [quizScore, setQuizScore] = useState(0);
+  const [quizConfigOpen, setQuizConfigOpen] = useState(false);
 
   const closeBtnRef = useRef(null);
   const panelRef = useRef(null);
+  const drawerBodyRef = useRef(null);
+  const quizFeedbackRef = useRef(null);
   const fileInputRef = useRef(null);
 
   const toggleReveal = (key) => {
@@ -255,9 +260,11 @@ export function VocabReviewModal({
     setRevealedIds({});
     if (!isOpen) {
       setCustomFormOpen(false);
+      setQuizConfigOpen(false);
       return;
     }
     setBackupNotice(null);
+    setQuizConfigOpen(false);
     if (initialTab === 'quiz') {
       const hasCustom = Boolean(customQuizScope?.entries?.length > 0);
       const nextSig = hasCustom ? `custom:${customQuizScope.label}` : 'general';
@@ -312,11 +319,18 @@ export function VocabReviewModal({
     const nextIdx = quizIndex + 1;
     setQuizIndex(nextIdx);
     setSelectedOptionId(null);
+    drawerBodyRef.current?.scrollTo({ top: 0, behavior: 'auto' });
     const nextQ = quizQuestions[nextIdx];
     if (quizMode === 'listening' && nextQ?.speakText && ttsAvailable) {
       toggleSpeak(`quiz:${nextQ.id}`, nextQ.speakText);
     }
   }, [quizIndex, quizQuestions, quizMode, ttsAvailable, toggleSpeak]);
+
+  useEffect(() => {
+    if (drawerTab === 'quiz' && selectedOptionId !== null) {
+      quizFeedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [drawerTab, selectedOptionId]);
 
   // 互動測驗鍵盤快捷鍵（1–4 作答、Space/Enter 下一題、R 重播語音）
   useEffect(() => {
@@ -427,6 +441,22 @@ export function VocabReviewModal({
   if (!isOpen) return null;
 
   const activeScopeMeta = resolveScopeEntries(quizScopeKey);
+  const shortQuizScopeLabel =
+    quizScopeKey === 'custom' && customQuizScope?.label
+      ? customQuizScope.label
+      : quizScopeKey === 'due'
+        ? `待複習 (${dueCount})`
+        : quizScopeKey === 'saved'
+          ? `生詞本 (${allEntries.length})`
+          : quizScopeKey === 'today-news'
+            ? `新聞 (${todayNewsPool.length})`
+            : quizScopeKey === 'today-vspo'
+              ? `VSPO (${todayVspoPool.length})`
+              : `全部 (${quizFallbackPool.length})`;
+  const quizProgressPct =
+    quizQuestions.length > 0
+      ? Math.min(100, Math.round(((quizIndex + (selectedOptionId !== null ? 1 : 0)) / quizQuestions.length) * 100))
+      : 0;
 
   return (
     <div
@@ -436,7 +466,11 @@ export function VocabReviewModal({
       aria-labelledby="review-drawer-title"
       onClick={onClose}
     >
-      <div ref={panelRef} className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={panelRef}
+        className={`drawer-panel review-drawer-panel ${drawerTab === 'quiz' ? 'is-quiz-mode' : ''}`}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="drawer-header">
           <div className="drawer-title-group">
             <h2 id="review-drawer-title" className="drawer-title">
@@ -577,36 +611,24 @@ export function VocabReviewModal({
             </>
           ) : (
             <>
-              <div className="drawer-toolbar-row">
-                <div className="quiz-mode-group" role="group" aria-label="測驗題型">
-                  <button
-                    type="button"
-                    className={`preset-btn ${quizMode === 'cloze' ? 'active' : ''}`}
-                    onClick={() => {
-                      if (quizMode === 'cloze') return;
-                      setQuizMode('cloze');
-                      launchQuiz('cloze', quizScopeKey);
-                    }}
-                  >
-                    例句克漏字
-                  </button>
-                  <button
-                    type="button"
-                    className={`preset-btn ${quizMode === 'listening' ? 'active' : ''}`}
-                    onClick={() => {
-                      if (quizMode === 'listening') return;
-                      setQuizMode('listening');
-                      launchQuiz('listening', quizScopeKey);
-                    }}
-                  >
-                    聽音辨義
-                  </button>
-                </div>
+              <div className="quiz-mobile-bar">
+                <button
+                  type="button"
+                  className={`preset-btn quiz-config-toggle ${quizConfigOpen ? 'is-open' : ''}`}
+                  aria-expanded={quizConfigOpen}
+                  onClick={() => setQuizConfigOpen((prev) => !prev)}
+                >
+                  <SlidersHorizontal size={13} />
+                  <span className="quiz-config-summary">
+                    {quizMode === 'cloze' ? '克漏字' : '聽音'} · {shortQuizScopeLabel}
+                  </span>
+                  <ChevronDown size={13} className="quiz-config-chevron" />
+                </button>
                 {ttsAvailable && (
                   <button
                     type="button"
                     aria-pressed={slowSpeech}
-                    className={`preset-btn ${slowSpeech ? 'active' : ''}`}
+                    className={`preset-btn quiz-compact-action ${slowSpeech ? 'active' : ''}`}
                     onClick={onToggleSlowSpeech}
                     title="切換語速"
                   >
@@ -616,7 +638,7 @@ export function VocabReviewModal({
                 )}
                 <button
                   type="button"
-                  className="preset-btn drawer-today-btn"
+                  className="preset-btn quiz-compact-action"
                   onClick={() => launchQuiz(quizMode, quizScopeKey)}
                   title="重新隨機抽取一組新題目"
                 >
@@ -625,89 +647,147 @@ export function VocabReviewModal({
                 </button>
               </div>
 
-              <div className="drawer-source-strip" aria-label="測驗出題範圍">
-                {customQuizScope?.entries?.length > 0 && (
+              <div className={`quiz-config-panel ${quizConfigOpen ? 'is-open' : ''}`}>
+                <div className="drawer-toolbar-row">
+                  <div className="quiz-mode-group" role="group" aria-label="測驗題型">
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizMode === 'cloze' ? 'active' : ''}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizMode === 'cloze') return;
+                        setQuizMode('cloze');
+                        launchQuiz('cloze', quizScopeKey);
+                      }}
+                    >
+                      例句克漏字
+                    </button>
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizMode === 'listening' ? 'active' : ''}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizMode === 'listening') return;
+                        setQuizMode('listening');
+                        launchQuiz('listening', quizScopeKey);
+                      }}
+                    >
+                      聽音辨義
+                    </button>
+                  </div>
+                  {ttsAvailable && (
+                    <button
+                      type="button"
+                      aria-pressed={slowSpeech}
+                      className={`preset-btn quiz-desktop-only-action ${slowSpeech ? 'active' : ''}`}
+                      onClick={onToggleSlowSpeech}
+                      title="切換語速"
+                    >
+                      <Volume2 size={13} />
+                      <span>{slowSpeech ? '0.8x' : '1.0x'}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
-                    className={`preset-btn ${quizScopeKey === 'custom' ? 'active' : ''}`}
-                    onClick={() => {
-                      if (quizScopeKey === 'custom') return;
-                      lastScopeSigRef.current = `custom:${customQuizScope.label}`;
-                      launchQuiz(quizMode, 'custom');
-                    }}
+                    className="preset-btn drawer-today-btn quiz-desktop-only-action"
+                    onClick={() => launchQuiz(quizMode, quizScopeKey)}
+                    title="重新隨機抽取一組新題目"
                   >
-                    {customQuizScope.label}
+                    <RotateCcw size={12} />
+                    <span>重抽</span>
                   </button>
-                )}
-                {dueCount > 0 && (
+                </div>
+
+                <div className="drawer-source-strip" aria-label="測驗出題範圍">
+                  {customQuizScope?.entries?.length > 0 && (
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizScopeKey === 'custom' ? 'active' : ''}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizScopeKey === 'custom') return;
+                        lastScopeSigRef.current = `custom:${customQuizScope.label}`;
+                        launchQuiz(quizMode, 'custom');
+                      }}
+                    >
+                      {customQuizScope.label}
+                    </button>
+                  )}
+                  {dueCount > 0 && (
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizScopeKey === 'due' ? 'active' : 'has-due'}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizScopeKey === 'due') return;
+                        lastScopeSigRef.current = 'general';
+                        launchQuiz(quizMode, 'due');
+                      }}
+                    >
+                      待複習 ({dueCount})
+                    </button>
+                  )}
+                  {allEntries.length > 0 && (
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizScopeKey === 'saved' ? 'active' : ''}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizScopeKey === 'saved') return;
+                        lastScopeSigRef.current = 'general';
+                        launchQuiz(quizMode, 'saved');
+                      }}
+                    >
+                      生詞本 ({allEntries.length})
+                    </button>
+                  )}
+                  {todayNewsPool.length > 0 && (
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizScopeKey === 'today-news' ? 'active' : ''}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizScopeKey === 'today-news') return;
+                        lastScopeSigRef.current = 'general';
+                        launchQuiz(quizMode, 'today-news');
+                      }}
+                    >
+                      新聞 ({todayNewsPool.length})
+                    </button>
+                  )}
+                  {todayVspoPool.length > 0 && (
+                    <button
+                      type="button"
+                      className={`preset-btn ${quizScopeKey === 'today-vspo' ? 'active' : ''}`}
+                      onClick={() => {
+                        setQuizConfigOpen(false);
+                        if (quizScopeKey === 'today-vspo') return;
+                        lastScopeSigRef.current = 'general';
+                        launchQuiz(quizMode, 'today-vspo');
+                      }}
+                    >
+                      VSPO ({todayVspoPool.length})
+                    </button>
+                  )}
                   <button
                     type="button"
-                    className={`preset-btn ${quizScopeKey === 'due' ? 'active' : 'has-due'}`}
+                    className={`preset-btn ${quizScopeKey === 'today' ? 'active' : ''}`}
                     onClick={() => {
-                      if (quizScopeKey === 'due') return;
+                      setQuizConfigOpen(false);
+                      if (quizScopeKey === 'today') return;
                       lastScopeSigRef.current = 'general';
-                      launchQuiz(quizMode, 'due');
+                      launchQuiz(quizMode, 'today');
                     }}
                   >
-                    待複習 ({dueCount})
+                    全部 ({quizFallbackPool.length})
                   </button>
-                )}
-                {allEntries.length > 0 && (
-                  <button
-                    type="button"
-                    className={`preset-btn ${quizScopeKey === 'saved' ? 'active' : ''}`}
-                    onClick={() => {
-                      if (quizScopeKey === 'saved') return;
-                      lastScopeSigRef.current = 'general';
-                      launchQuiz(quizMode, 'saved');
-                    }}
-                  >
-                    生詞本 ({allEntries.length})
-                  </button>
-                )}
-                {todayNewsPool.length > 0 && (
-                  <button
-                    type="button"
-                    className={`preset-btn ${quizScopeKey === 'today-news' ? 'active' : ''}`}
-                    onClick={() => {
-                      if (quizScopeKey === 'today-news') return;
-                      lastScopeSigRef.current = 'general';
-                      launchQuiz(quizMode, 'today-news');
-                    }}
-                  >
-                    新聞 ({todayNewsPool.length})
-                  </button>
-                )}
-                {todayVspoPool.length > 0 && (
-                  <button
-                    type="button"
-                    className={`preset-btn ${quizScopeKey === 'today-vspo' ? 'active' : ''}`}
-                    onClick={() => {
-                      if (quizScopeKey === 'today-vspo') return;
-                      lastScopeSigRef.current = 'general';
-                      launchQuiz(quizMode, 'today-vspo');
-                    }}
-                  >
-                    VSPO ({todayVspoPool.length})
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className={`preset-btn ${quizScopeKey === 'today' ? 'active' : ''}`}
-                  onClick={() => {
-                    if (quizScopeKey === 'today') return;
-                    lastScopeSigRef.current = 'general';
-                    launchQuiz(quizMode, 'today');
-                  }}
-                >
-                  全部 ({quizFallbackPool.length})
-                </button>
+                </div>
               </div>
             </>
           )}
         </div>
 
-        <div className="drawer-body">
+        <div ref={drawerBodyRef} className="drawer-body">
           <div key={drawerTab} className="drawer-tab-stage">
           {drawerTab === 'quiz' ? (
             quizQuestions.length === 0 ? (
@@ -748,7 +828,11 @@ export function VocabReviewModal({
                 <div className="quiz-progress-row">
                   <span className="mono-text">
                     第 {quizIndex + 1} / {quizQuestions.length} 題
+                    {(quizIndex > 0 || selectedOptionId !== null) && ` · 答對 ${quizScore}`}
                   </span>
+                  <div className="quiz-progress-track" aria-hidden="true">
+                    <div className="quiz-progress-fill" style={{ width: `${quizProgressPct}%` }} />
+                  </div>
                   <span className="quiz-shortcut-hint">1–4 作答 · R 重聽 · Enter 下一題</span>
                 </div>
 
@@ -779,7 +863,11 @@ export function VocabReviewModal({
 
                   {currentQuestion.questionType === 'listening' && selectedOptionId === null ? (
                     <div className="quiz-listening-mask">
-                      點擊右上角喇叭或按 <kbd>R</kbd> 聽取日語並選出正確意思
+                      點擊右上角喇叭
+                      <span className="quiz-kbd-hint">
+                        或按 <kbd>R</kbd>{' '}
+                      </span>
+                      聽取日語並選出正確意思
                     </div>
                   ) : (
                     <p
@@ -826,7 +914,7 @@ export function VocabReviewModal({
                 </div>
 
                 {selectedOptionId !== null && (
-                  <div className="quiz-feedback-box">
+                  <div ref={quizFeedbackRef} className="quiz-feedback-box">
                     <div className="quiz-answer-line jp-text">
                       <strong>{currentQuestion.word}</strong>
                       {currentQuestion.reading && <span>（{currentQuestion.reading}）</span>}
@@ -846,13 +934,6 @@ export function VocabReviewModal({
                         />
                       </p>
                     )}
-                    <button
-                      type="button"
-                      className="btn-apply-drawer quiz-next-btn"
-                      onClick={handleNextQuestion}
-                    >
-                      {quizIndex + 1 >= quizQuestions.length ? '查看測驗成績' : '下一題 →'}
-                    </button>
                   </div>
                 )}
               </div>
@@ -1023,67 +1104,75 @@ export function VocabReviewModal({
           </div>
         </div>
 
-        <div className="drawer-footer">
-          {backupNotice && (
-            <div className={`backup-notice ${backupNotice.type === 'err' ? 'is-err' : 'is-ok'}`}>
-              {backupNotice.text}
-            </div>
-          )}
-          <div className="drawer-stats">
-            {drawerTab === 'quiz' ? (
-              <span>範圍：{activeScopeMeta.label}</span>
-            ) : (
-              <>
-                顯示 <strong>{filteredEntries.length}</strong> / {allEntries.length} 詞
-              </>
-            )}
-          </div>
-          <div className="drawer-footer-actions">
-            {onExportBackup && (
+        {drawerTab === 'quiz' ? (
+          currentQuestion && !quizFinished && selectedOptionId !== null ? (
+            <div className="drawer-footer quiz-action-footer">
               <button
                 type="button"
-                className="btn-secondary-drawer"
-                onClick={() => {
-                  onExportBackup();
-                  setBackupNotice({ type: 'ok', text: '已下載完整學習設定與生詞 JSON 備份。' });
-                }}
-                title="匯出成員權重、偏好設定與全部生詞 JSON（跨裝置備份）"
+                className="btn-apply-drawer quiz-next-btn-sticky"
+                onClick={handleNextQuestion}
               >
-                <HardDriveDownload size={14} />
-                <span>備份</span>
+                {quizIndex + 1 >= quizQuestions.length ? '查看測驗成績' : '下一題 →'}
               </button>
+            </div>
+          ) : null
+        ) : (
+          <div className="drawer-footer">
+            {backupNotice && (
+              <div className={`backup-notice ${backupNotice.type === 'err' ? 'is-err' : 'is-ok'}`}>
+                {backupNotice.text}
+              </div>
             )}
-            {onImportBackup && (
-              <>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="application/json,.json"
-                  style={{ display: 'none' }}
-                  onChange={handleFileChange}
-                />
+            <div className="drawer-stats">
+              顯示 <strong>{filteredEntries.length}</strong> / {allEntries.length} 詞
+            </div>
+            <div className="drawer-footer-actions">
+              {onExportBackup && (
                 <button
                   type="button"
                   className="btn-secondary-drawer"
-                  onClick={() => fileInputRef.current?.click()}
-                  title="匯入先前的 JSON 備份（合併生詞並還原權重）"
+                  onClick={() => {
+                    onExportBackup();
+                    setBackupNotice({ type: 'ok', text: '已下載完整學習設定與生詞 JSON 備份。' });
+                  }}
+                  title="匯出成員權重、偏好設定與全部生詞 JSON（跨裝置備份）"
                 >
-                  <Upload size={14} />
-                  <span>匯入</span>
+                  <HardDriveDownload size={14} />
+                  <span>備份</span>
                 </button>
-              </>
-            )}
-            <button
-              type="button"
-              className="btn-apply-drawer"
-              onClick={handleExportCsv}
-              disabled={allEntries.length === 0}
-            >
-              <Download size={15} />
-              <span>Anki CSV</span>
-            </button>
+              )}
+              {onImportBackup && (
+                <>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="application/json,.json"
+                    style={{ display: 'none' }}
+                    onChange={handleFileChange}
+                  />
+                  <button
+                    type="button"
+                    className="btn-secondary-drawer"
+                    onClick={() => fileInputRef.current?.click()}
+                    title="匯入先前的 JSON 備份（合併生詞並還原權重）"
+                  >
+                    <Upload size={14} />
+                    <span>匯入</span>
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                className="btn-apply-drawer"
+                onClick={handleExportCsv}
+                disabled={allEntries.length === 0}
+              >
+                <Download size={15} />
+                <span>Anki CSV</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
