@@ -1,7 +1,30 @@
 {
-  "updatedAt": "2026-12-21T04:25:48.848Z",
+  "updatedAt": "2026-12-22T04:01:23.266Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-22",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261222de95596",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95567",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95515",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95521"
+      ],
+      "newsTitles": [
+        "民改 野間健氏が離党届を提出 小沢氏グループの新党に参加へ",
+        "日経平均株価 小幅に値上がり アメリカ市場で上昇の流れ受け",
+        "雇用保険の保険料率 1.35％で据え置く方針 厚生労働省",
+        "「彦根城」世界遺産に推薦へ 2028年の登録目指す 政府"
+      ],
+      "videoIds": [
+        "Fz-2-UwWb2s",
+        "6dU2g8iFdTc",
+        "MuLIXPFXlpc",
+        "OqX_qXZ8oT8",
+        "6ZpUyWTgwbw",
+        "rEuKGf9yHAg"
+      ]
+    },
     {
       "date": "2026-12-21",
       "newsLinks": [
@@ -147,31 +170,6 @@
         "xAVknbCvLes",
         "2xNTbDRElZ4",
         "PAqw8T2anCY"
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261215de91607",
-        "https://news.web.nhk/newsweb/na/nd-20261215de91608",
-        "https://news.web.nhk/newsweb/na/nd-20261215de91576",
-        "https://news.web.nhk/newsweb/na/nd-20261215de91578"
-      ],
-      "newsTitles": [
-        "外国人材 病院などの給食業務で受け入れ再開へ 運用方針決定",
-        "全日空 不正アクセスで停止の会員向けサービスを再開",
-        "リード切れた犬が女性かみ大けが 飼い主逮捕 去年も通行人かむ",
-        "新潟市の神社全焼の火事は放火か 警察が防犯カメラ映像を公開"
-      ],
-      "videoIds": [
-        "W5_mHo5t1yM",
-        "xinLwvrf0H0",
-        "IusRTlW_pkY",
-        "rhPhIzMsmW8",
-        "RKDOLrpueTM",
-        "L22zMV57iDM",
-        "A7_6Rvw4omk",
-        "YIZiG71GDiw"
       ]
     }
   ]
