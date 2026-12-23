@@ -1,7 +1,28 @@
 {
-  "updatedAt": "2026-12-22T04:01:23.266Z",
+  "updatedAt": "2026-12-23T02:22:20.320Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-23",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261222de95588",
+        "https://news.web.nhk/newsweb/na/nd-20261223de96041",
+        "https://news.web.nhk/newsweb/na/nd-20261223de96046",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95973"
+      ],
+      "newsTitles": [
+        "ミャンマー アウン・サン・スー・チー氏対応に苦慮 日本政府",
+        "ナスダック株価指数下落 半導体規制やエヌビディア格下げで",
+        "【ライブ配信中】京成電鉄押上線 普通列車 脱線 5人けがの情報",
+        "上皇さま 93歳の誕生日"
+      ],
+      "videoIds": [
+        "JHuJ0rIAMIo",
+        "9kBOsP5Ef_I",
+        "DUjtzU-M9s0",
+        "CVg7xDF_TaY"
+      ]
+    },
     {
       "date": "2026-12-22",
       "newsLinks": [
@@ -145,31 +166,6 @@
         "AFlk6LGu26Q",
         "IFn_JumRPhQ",
         "c0IRIMV-D0s"
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261216de92208",
-        "https://news.web.nhk/newsweb/na/nd-20261216de92212",
-        "https://news.web.nhk/newsweb/na/nd-20261216de92177",
-        "https://news.web.nhk/newsweb/na/nd-20261215de92140"
-      ],
-      "newsTitles": [
-        "高市首相 日米首脳会談で\"国家安保戦略近く発表\"伝える",
-        "11月の貿易収支 1兆2166億円の赤字 赤字は7か月連続",
-        "陸自隊員死亡 もう1人の「受講者」にも むちのような多数の傷",
-        "宗教法人の不正利用 見極める判断項目をガイドライン案で明示"
-      ],
-      "videoIds": [
-        "WdHZQ5ZKefw",
-        "WUAN86qXvJo",
-        "vHB-5-6zyGM",
-        "ovgAeYkN-dQ",
-        "xuh85UQ3smg",
-        "xAVknbCvLes",
-        "2xNTbDRElZ4",
-        "PAqw8T2anCY"
       ]
     }
   ]
