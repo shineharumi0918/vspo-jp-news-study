@@ -5,11 +5,18 @@ import { VSPO_MEMBER_MAP } from '../src/data/vspoMembers.js';
 import { MOCK_DAILY_DATA } from '../src/data/mockDailyData.js';
 import { parseRssFeed, decodeHtmlEntities, formatJstTimestamp } from './lib/rssParser.mjs';
 import { matchVspoMembers, parseIsoDuration, formatSecondsDuration } from './lib/vspoMatcher.mjs';
-import { analyzeNewsBatch, analyzeVspoClipsBatch } from './lib/geminiClient.mjs';
 import {
-  clampTimestampToDuration,
+  analyzeNewsBatch,
+  analyzeVspoClipFromYouTube,
+  analyzeVspoClipsBatch,
+  DEFAULT_MAX_VIDEO_SECONDS,
+} from './lib/geminiClient.mjs';
+import {
+  extractDescriptionChapters,
   fetchYouTubeTranscriptData,
   isYouTubeShortClip,
+  parseTimestampSeconds,
+  sanitizeOptionalTimestamp,
 } from './lib/youtubeTranscript.mjs';
 import {
   buildUpdatedHistory,
@@ -444,29 +451,74 @@ async function main() {
     `  - ${analyzedNews.length} 篇新聞解析完成 [${newsModel}]；成功擷取 ${transcriptHits}/${clipPool.length} 部日文字幕`
   );
 
-  console.log(`[3/4] 使用 Gemini 批次生成 ${clipPool.length} 部切り抜き候選池的口語單字與文法解析...`);
-  const analyzedClips = [];
-  const chunkSize = 4;
-  for (let start = 0; start < clipPool.length; start += chunkSize) {
-    const slice = clipPool.slice(start, start + chunkSize).map((clip, offset) => ({
-      ...clip,
-      transcriptExcerpt: clipTranscripts[start + offset]?.excerpt || '',
-      transcriptLines: clipTranscripts[start + offset]?.lines || [],
-      memberNames: clip.memberIds.map((id) => VSPO_MEMBER_MAP[id]?.name || id),
-    }));
-    try {
-      const { data: clipBatch, model: clipModel } = await analyzeVspoClipsBatch(geminiKey, slice);
-      const clipByIndex = new Map((clipBatch.items || []).map((x) => [x.index, x]));
+  console.log(`[3/4] 使用 Gemini 生成 ${clipPool.length} 部切り抜き候選池的口語單字與文法解析（優先讀取前 8 分鐘逐字稿層）...`);
+  const enableVideoTranscript = process.env.DISABLE_GEMINI_VIDEO_TRANSCRIPT !== 'true';
+  const maxVideoSeconds = Number(process.env.GEMINI_VIDEO_MAX_SECONDS) || DEFAULT_MAX_VIDEO_SECONDS;
+  const videoDelayMs = 2500;
 
-      slice.forEach((clip, localIdx) => {
-        const analyzed = clipByIndex.get(localIdx) || clipBatch.items?.[localIdx];
-        if (!analyzed) return;
-        const sanitizedSlang = (analyzed.slangVocab || []).map((sv) => ({
-          ...sv,
-          timestamp: clampTimestampToDuration(sv.timestamp, clip.durationSeconds),
-        }));
-        analyzedClips.push({
-          id: `clip-${compactDate}-${String(analyzedClips.length + 1).padStart(2, '0')}`,
+  const enrichedPool = clipPool.map((clip, idx) => {
+    const chapters = extractDescriptionChapters(clip.description, clip.durationSeconds);
+    return {
+      ...clip,
+      poolIndex: idx,
+      transcriptExcerpt: clipTranscripts[idx]?.excerpt || '',
+      transcriptLines: clipTranscripts[idx]?.lines || [],
+      chapterExcerpt: chapters.excerpt,
+      chapterLines: chapters.lines,
+      memberNames: clip.memberIds.map((id) => VSPO_MEMBER_MAP[id]?.name || id),
+    };
+  });
+
+  const resolvedByPoolIndex = new Map();
+  const textFallbackQueue = [];
+  let videoTranscriptHits = 0;
+  let videoQuotaExhausted = false;
+
+  for (let i = 0; i < enrichedPool.length; i += 1) {
+    const clip = enrichedPool[i];
+    // 已有 YouTube 公開字幕時直接走低耗純文字批次，不額外消耗影片逐字稿配額
+    if (clip.transcriptExcerpt || !enableVideoTranscript || videoQuotaExhausted) {
+      textFallbackQueue.push(clip);
+      continue;
+    }
+
+    try {
+      const { data: analyzed, model: clipModel, endSeconds } = await analyzeVspoClipFromYouTube(
+        geminiKey,
+        clip,
+        { maxSeconds: maxVideoSeconds }
+      );
+      const validWindowSec = clip.durationSeconds > 0 ? Math.min(clip.durationSeconds, endSeconds) : endSeconds;
+      const stripInlineRuby = (text = '') => String(text || '').replace(/\[[^\]\s]+\]/g, '');
+      const sanitizedSlang = (analyzed.slangVocab || []).map((sv) => ({
+        ...sv,
+        exampleJa: stripInlineRuby(sv.exampleJa),
+        timestamp: analyzed.hasGroundedTranscript
+          ? sanitizeOptionalTimestamp(sv.timestamp, validWindowSec)
+          : '',
+      }));
+      const sanitizedGrammar = (analyzed.grammarPoints || []).map((gp) => ({
+        ...gp,
+        exampleJa: stripInlineRuby(gp.exampleJa),
+      }));
+      const sanitizedLines = analyzed.hasGroundedTranscript
+        ? (analyzed.transcriptLines || [])
+            .map((line) => {
+              const cleanTime = sanitizeOptionalTimestamp(line?.time, validWindowSec);
+              const sec = parseTimestampSeconds(cleanTime);
+              const text = String(line?.text || '').replace(/\s+/g, ' ').trim();
+              return cleanTime && sec !== null && text ? { sec, time: cleanTime, text } : null;
+            })
+            .filter(Boolean)
+            .sort((a, b) => a.sec - b.sec)
+        : [];
+      const hasVerifiedAnyTimestamp =
+        Boolean(analyzed.hasGroundedTranscript) &&
+        (sanitizedSlang.some((sv) => Boolean(sv.timestamp)) || sanitizedLines.length > 0);
+
+      if (hasVerifiedAnyTimestamp) {
+        videoTranscriptHits += 1;
+        resolvedByPoolIndex.set(clip.poolIndex, {
           youtubeId: clip.youtubeId,
           titleJa: clip.titleJa,
           titleZh: analyzed.titleZh,
@@ -475,28 +527,117 @@ async function main() {
           publishedHoursAgo: clip.publishedHoursAgo,
           duration: clip.duration,
           durationSeconds: clip.durationSeconds || 0,
-          hasTranscript: Boolean(clip.transcriptExcerpt),
-          transcriptLines: clip.transcriptLines,
+          hasTranscript: true,
+          timestampSource: 'video-transcript',
+          analyzedWindowSeconds: validWindowSec,
+          transcriptLines: sanitizedLines,
           memberIds: clip.memberIds,
           gameOrTopic: analyzed.gameOrTopic,
           contextSummaryZh: analyzed.contextSummaryZh,
           slangVocab: sanitizedSlang,
-          grammarPoints: analyzed.grammarPoints,
+          grammarPoints: sanitizedGrammar,
+        });
+        console.log(
+          `  - 剪輯 ${i + 1}/${enrichedPool.length} 已透過影片逐字稿層對齊時間軸（前 ${validWindowSec}s）[${clipModel}]`
+        );
+      } else {
+        console.warn(
+          `  - 剪輯 ${i + 1}/${enrichedPool.length} 影片無可用逐字稿層，改由純文字批次處理`
+        );
+        textFallbackQueue.push(clip);
+      }
+    } catch (err) {
+      if (err?.isRateLimited) {
+        videoQuotaExhausted = true;
+        console.warn(
+          `  - [額度保護] 影片逐字稿 API 觸及限流，其餘剪輯立即退回純文字批次: ${err.message}`
+        );
+      } else {
+        console.warn(
+          `  - 剪輯 ${i + 1}/${enrichedPool.length} 影片逐字稿讀取失敗，退回純文字批次: ${err.message}`
+        );
+      }
+      textFallbackQueue.push(clip);
+    }
+
+    if (i < enrichedPool.length - 1 && !videoQuotaExhausted) {
+      await new Promise((r) => setTimeout(r, videoDelayMs));
+    }
+  }
+
+  const chunkSize = 4;
+  for (let start = 0; start < textFallbackQueue.length; start += chunkSize) {
+    const slice = textFallbackQueue.slice(start, start + chunkSize);
+    try {
+      const { data: clipBatch, model: clipModel } = await analyzeVspoClipsBatch(geminiKey, slice);
+      const clipByIndex = new Map((clipBatch.items || []).map((x) => [x.index, x]));
+
+      slice.forEach((clip, localIdx) => {
+        const analyzed = clipByIndex.get(localIdx) || clipBatch.items?.[localIdx];
+        if (!analyzed) return;
+
+        const timestampSource = clip.transcriptExcerpt
+          ? 'transcript'
+          : clip.chapterExcerpt
+            ? 'chapters'
+            : 'none';
+        const sanitizedSlang = (analyzed.slangVocab || []).map((sv) => ({
+          ...sv,
+          timestamp:
+            timestampSource === 'none'
+              ? ''
+              : sanitizeOptionalTimestamp(sv.timestamp, clip.durationSeconds),
+        }));
+
+        resolvedByPoolIndex.set(clip.poolIndex, {
+          youtubeId: clip.youtubeId,
+          titleJa: clip.titleJa,
+          titleZh: analyzed.titleZh,
+          channelName: clip.channelName,
+          publishedAt: clip.publishedAt || '',
+          publishedHoursAgo: clip.publishedHoursAgo,
+          duration: clip.duration,
+          durationSeconds: clip.durationSeconds || 0,
+          hasTranscript: timestampSource === 'transcript',
+          timestampSource,
+          transcriptLines:
+            timestampSource === 'transcript'
+              ? clip.transcriptLines
+              : timestampSource === 'chapters'
+                ? clip.chapterLines
+                : [],
+          memberIds: clip.memberIds,
+          gameOrTopic: analyzed.gameOrTopic,
+          contextSummaryZh: analyzed.contextSummaryZh,
+          slangVocab: sanitizedSlang,
+          grammarPoints: sanitizedGrammar,
         });
       });
 
       console.log(
-        `  - 剪輯 ${start + 1}–${start + slice.length}/${clipPool.length} 解析完成 [${clipModel}]`
+        `  - 純文字備援批次 ${start + 1}–${start + slice.length}/${textFallbackQueue.length} 解析完成 [${clipModel}]`
       );
     } catch (err) {
       console.warn(
         `  - [部分容錯] 剪輯批次 ${start + 1}–${start + slice.length} 解析失敗，保留已成功批次: ${err.message}`
       );
     }
-    if (start + chunkSize < clipPool.length) {
+    if (start + chunkSize < textFallbackQueue.length) {
       await new Promise((r) => setTimeout(r, 800));
     }
   }
+
+  const analyzedClips = enrichedPool
+    .map((clip) => resolvedByPoolIndex.get(clip.poolIndex))
+    .filter(Boolean)
+    .map((clip, idx) => ({
+      id: `clip-${compactDate}-${String(idx + 1).padStart(2, '0')}`,
+      ...clip,
+    }));
+
+  console.log(
+    `  - 剪輯解析彙總：共 ${analyzedClips.length} 部（逐字稿層 ${videoTranscriptHits} 部、公開字幕 ${transcriptHits} 部）`
+  );
   if (analyzedClips.length === 0) {
     throw new Error('所有剪輯批次 Gemini 解析皆失敗');
   }

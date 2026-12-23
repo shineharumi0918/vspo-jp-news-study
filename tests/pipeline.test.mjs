@@ -15,10 +15,17 @@ import {
 } from '../scripts/lib/deduplicator.mjs';
 import {
   clampTimestampToDuration,
+  extractDescriptionChapters,
   formatTranscriptExcerpt,
   isYouTubeShortClip,
   parseTimedTextXml,
+  sanitizeOptionalTimestamp,
 } from '../scripts/lib/youtubeTranscript.mjs';
+import {
+  buildVideoClipAnalysisPayload,
+  extractInteractionText,
+  toJsonSchema,
+} from '../scripts/lib/geminiClient.mjs';
 
 test('parseRssFeed extracts RSS 2.0 items and decodes CDATA/entities', () => {
   const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -275,5 +282,76 @@ test('shouldSkipScheduledRun skips duplicate scheduled runs on the same live dat
       skipIfUpdated: true,
     }),
     false
+  );
+});
+
+test('extractDescriptionChapters parses real chapters and sanitizeOptionalTimestamp drops invalid/out-of-range times', () => {
+  const desc = `元配信はこちら
+00:00 オープニング
+03:51 - 爆笑クラッチシーン
+[10:26] 雑談タイム
+25:00 超出片長`;
+  const { excerpt, lines } = extractDescriptionChapters(desc, 720);
+  assert.equal(lines.length, 3);
+  assert.deepEqual(lines[0], { sec: 0, time: '00:00', text: 'オープニング' });
+  assert.deepEqual(lines[1], { sec: 231, time: '03:51', text: '爆笑クラッチシーン' });
+  assert.deepEqual(lines[2], { sec: 626, time: '10:26', text: '雑談タイム' });
+  assert.ok(excerpt.includes('[03:51] 爆笑クラッチシーン'));
+
+  assert.equal(sanitizeOptionalTimestamp('', 480), '');
+  assert.equal(sanitizeOptionalTimestamp('invalid', 480), '');
+  assert.equal(sanitizeOptionalTimestamp('09:00', 480), '');
+  assert.equal(sanitizeOptionalTimestamp('04:12', 480), '04:12');
+});
+
+test('geminiClient builds extreme-savings Interactions payload (transcript layer + 480s cap) and parses steps/outputs', () => {
+  const { endSeconds, body } = buildVideoClipAnalysisPayload(
+    {
+      youtubeId: 'abc123XYZ',
+      titleJa: 'テスト切り抜き',
+      channelName: 'テストch',
+      duration: '20:00',
+      durationSeconds: 1200,
+      memberNames: ['花芽すみれ'],
+      description: '説明',
+    },
+    { model: 'gemini-3.5-flash-lite' }
+  );
+
+  assert.equal(endSeconds, 480);
+  assert.equal(body.input[0].type, 'video');
+  assert.equal(body.input[0].uri, 'https://www.youtube.com/watch?v=abc123XYZ');
+  assert.deepEqual(body.input[0].processing, {
+    type: 'static',
+    start_offset: '0s',
+    end_offset: '480s',
+    content_layers: ['transcript'],
+  });
+  assert.equal(body.response_format.type, 'text');
+  assert.equal(body.response_format.mime_type, 'application/json');
+  assert.equal(body.response_format.schema.type, 'object');
+  assert.equal(body.response_format.schema.properties.hasGroundedTranscript.type, 'boolean');
+
+  const shortPayload = buildVideoClipAnalysisPayload(
+    { youtubeId: 'short1', titleJa: '短片', channelName: 'ch', duration: '01:20', durationSeconds: 80 },
+    { model: 'gemini-3.5-flash-lite' }
+  );
+  assert.equal(shortPayload.endSeconds, 80);
+  assert.equal(shortPayload.body.input[0].processing.end_offset, '80s');
+
+  assert.deepEqual(toJsonSchema({ type: 'OBJECT', properties: { a: { type: 'STRING' } } }), {
+    type: 'object',
+    properties: { a: { type: 'string' } },
+  });
+
+  assert.equal(
+    extractInteractionText({
+      steps: [{ type: 'model_output', content: [{ type: 'text', text: '{"ok":true}' }] }],
+    }),
+    '{"ok":true}'
+  );
+  assert.equal(
+    extractInteractionText({ outputs: [{ type: 'text', text: '{"legacy":true}' }] }),
+    '{"legacy":true}'
   );
 });

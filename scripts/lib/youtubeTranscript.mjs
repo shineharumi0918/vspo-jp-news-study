@@ -33,6 +33,75 @@ export function clampTimestampToDuration(timestamp = '', durationSeconds = 0) {
   return formatSecondsDuration(parsed);
 }
 
+/**
+ * 嚴格驗證可選時間戳記：空值或無效格式回傳空字串（不偽造 00:00），
+ * 若超出指定上限秒數（如片長或 480 秒分析視窗）則捨棄回傳空字串。
+ */
+export function sanitizeOptionalTimestamp(timestamp = '', maxSeconds = 0) {
+  const parsed = parseTimestampSeconds(timestamp);
+  const safeMax = Math.floor(Number(maxSeconds) || 0);
+  if (parsed === null || parsed < 0) {
+    return '';
+  }
+  if (safeMax > 0 && parsed >= safeMax) {
+    return '';
+  }
+  return formatSecondsDuration(parsed);
+}
+
+/**
+ * 從 YouTube 影片說明欄擷取創作者手寫的章節時間軸（例如 `03:51 爆笑シーン`）。
+ */
+export function extractDescriptionChapters(
+  description = '',
+  durationSeconds = 0,
+  { maxLines = 24, maxChars = 900 } = {}
+) {
+  if (!description || typeof description !== 'string') {
+    return { excerpt: '', lines: [] };
+  }
+  const safeDuration = Math.floor(Number(durationSeconds) || 0);
+  const rawLines = description.split(/\r?\n/);
+  const seenSec = new Set();
+  const chapters = [];
+
+  for (const rawLine of rawLines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const match = line.match(
+      /^(?:[\[\(（【・•▶▷●◆\-*]\s*)?(\d{1,2}:\d{2}(?::\d{2})?)(?:\s*[\]\)）】])?(?:\s*[-–—:：|｜]\s*|\s+)(.+)$/
+    );
+    if (!match) continue;
+    const sec = parseTimestampSeconds(match[1]);
+    const label = match[2].replace(/\s+/g, ' ').trim();
+    if (sec === null || !label) continue;
+    if (safeDuration > 0 && sec >= safeDuration) continue;
+    if (seenSec.has(sec)) continue;
+    seenSec.add(sec);
+    chapters.push({
+      sec,
+      time: formatSecondsDuration(sec),
+      text: label.slice(0, 80),
+    });
+  }
+
+  chapters.sort((a, b) => a.sec - b.sec);
+  const limited = chapters.slice(0, maxLines);
+  const excerptLines = [];
+  let total = 0;
+  for (const ch of limited) {
+    const entry = `[${ch.time}] ${ch.text}`;
+    const nextTotal = total + entry.length + (excerptLines.length > 0 ? 1 : 0);
+    if (nextTotal > maxChars) break;
+    excerptLines.push(entry);
+    total = nextTotal;
+  }
+  return {
+    excerpt: excerptLines.join('\n'),
+    lines: limited,
+  };
+}
+
 export function parseTimedTextXml(xml = '') {
   if (!xml || typeof xml !== 'string') return [];
   const segments = [];

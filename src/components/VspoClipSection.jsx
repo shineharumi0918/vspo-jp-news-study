@@ -102,6 +102,9 @@ export const VspoClipSection = memo(function VspoClipSection({
     scoredPool.findIndex((item) => item.clip.id === clip.id)
   );
   const maxDurationSec = clip.durationSeconds || parseTimestampToSeconds(clip.duration) || 0;
+  const timestampSource =
+    clip.timestampSource || (clip.hasTranscript ? 'transcript' : isLiveMode ? 'none' : 'mock');
+  const hasVerifiedTimestamps = timestampSource !== 'none';
 
   const scrollPlayerIntoViewIfNeeded = () => {
     const el = playerWrapRef.current;
@@ -368,7 +371,11 @@ export const VspoClipSection = memo(function VspoClipSection({
                     onClick={() => setTranscriptOpen((prev) => !prev)}
                   >
                     <FileText size={13} />
-                    <span>互動日文字幕（{clip.transcriptLines.length} 句）</span>
+                    <span>
+                      {timestampSource === 'chapters'
+                        ? `影片章節時間軸（${clip.transcriptLines.length} 段）`
+                        : `互動日文字幕（${clip.transcriptLines.length} 句）`}
+                    </span>
                     {transcriptOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
                   {transcriptOpen && (
@@ -408,9 +415,16 @@ export const VspoClipSection = memo(function VspoClipSection({
             <div className="mock-video-footnote">
               <span>
                 {isLiveMode
-                  ? clip.hasTranscript
-                    ? '資料來源：24h 日文切り抜き（已結合真實日文字幕時間軸解析）'
-                    : '資料來源：過去 24 小時內發布的 ぶいすぽっ！日文切り抜き候選池（依權重抽選）'
+                  ? timestampSource === 'video-transcript'
+                    ? `資料來源：24h 日文切り抜き（已透過 Gemini 讀取前 ${Math.max(
+                        1,
+                        Math.round((clip.analyzedWindowSeconds || 480) / 60)
+                      )} 分鐘逐字稿對齊時間軸）`
+                    : timestampSource === 'transcript'
+                      ? '資料來源：24h 日文切り抜き（已結合真實日文字幕時間軸解析）'
+                      : timestampSource === 'chapters'
+                        ? '資料來源：24h 日文切り抜き（已結合原片說明欄章節時間軸解析）'
+                        : '資料來源：過去 24 小時 ぶいすぽっ！日文切り抜き（本片無可用字幕時間軸，已隱藏時間跳轉）'
                   : '示範資料模式：目前內嵌官方公開示範影片，執行排程更新後將載入即時剪輯。'}
               </span>
               <a href={youtubeActionUrl} target="_blank" rel="noopener noreferrer">
@@ -456,8 +470,11 @@ export const VspoClipSection = memo(function VspoClipSection({
             </div>
             <div className="slang-list">
               {clip.slangVocab.map((item) => {
-                const seekSeconds = parseTimestampToSeconds(item.timestamp);
+                const seekSeconds = hasVerifiedTimestamps
+                  ? parseTimestampToSeconds(item.timestamp)
+                  : null;
                 const isWithinDuration =
+                  hasVerifiedTimestamps &&
                   seekSeconds !== null &&
                   seekSeconds >= 0 &&
                   (maxDurationSec <= 0 || seekSeconds < maxDurationSec);
