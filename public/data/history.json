@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-23T02:22:20.320Z",
+  "updatedAt": "2026-12-24T02:41:31.506Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-24",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261224de96598",
+        "https://news.web.nhk/newsweb/na/nd-20261224de96621",
+        "https://news.web.nhk/newsweb/na/nd-20261224de96686",
+        "https://news.web.nhk/newsweb/na/nd-20261224de96629"
+      ],
+      "newsTitles": [
+        "フランス大統領選挙 1週間前倒しへ デモによる混乱懸念背景か",
+        "全国の競輪が中止 不正アクセスで個人情報漏えいか",
+        "中国大使館侵入事件 元自衛官に猶予付き有罪判決",
+        "運転免許証の不適正流用は33道府県警に拡大 調査結果を公表"
+      ],
+      "videoIds": [
+        "fHZOTVRWx0w",
+        "l9sTKIQeO-M",
+        "4R1cvHnWTCI",
+        "ciokBoCjhEQ",
+        "1whPy95BcyU",
+        "O15-UYnZS-U",
+        "syPp3kHaz14",
+        "MWDsRzNwB2M"
+      ]
+    },
     {
       "date": "2026-12-23",
       "newsLinks": [
@@ -141,31 +166,6 @@
         "SKIQ4y_FMFQ",
         "x5ThibqfUwU",
         "PQuetu3p74I"
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261217de92770",
-        "https://news.web.nhk/newsweb/na/nd-20261217de92804",
-        "https://news.web.nhk/newsweb/na/nd-20261217de92788",
-        "https://news.web.nhk/newsweb/na/nd-20261217de92785"
-      ],
-      "newsTitles": [
-        "東京と地方の税収格差 高市首相と小池知事が会談 調整大詰め",
-        "日台の窓口機関が技術革新や防災など協力へ対話枠組みを設置",
-        "IHI 航空機エンジン部品試験で社内ルール違反 一部の製造停止",
-        "大阪 浪速区 多重事故で11人けが ひき逃げで捜査"
-      ],
-      "videoIds": [
-        "pXr3KLzxvLs",
-        "050t5kSB46Y",
-        "h71Z1OEkqxE",
-        "QIKdzEDnX8U",
-        "xMwDbCvtyd8",
-        "AFlk6LGu26Q",
-        "IFn_JumRPhQ",
-        "c0IRIMV-D0s"
       ]
     }
   ]
