@@ -332,6 +332,7 @@ export const NewsCard = memo(function NewsCard({
                           sentence={vocab.exampleJa}
                           rubyText={vocab.exampleRuby}
                           word={vocab.word}
+                          wordReading={vocab.reading}
                           showReadings={showReadings}
                         />
                       </p>

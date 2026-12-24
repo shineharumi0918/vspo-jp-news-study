@@ -930,6 +930,7 @@ export function VocabReviewModal({
                           sentence={currentQuestion.exampleJa}
                           rubyText={currentQuestion.exampleRuby}
                           word={currentQuestion.word}
+                          wordReading={currentQuestion.reading}
                           showReadings={showReadings}
                         />
                       </p>
@@ -1034,6 +1035,7 @@ export function VocabReviewModal({
                             sentence={entry.exampleJa}
                             rubyText={entry.exampleRuby}
                             word={entry.word}
+                            wordReading={entry.reading}
                             showReadings={showReadings}
                           />
                         </p>

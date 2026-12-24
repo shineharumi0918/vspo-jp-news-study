@@ -164,6 +164,43 @@ test('parseRubySegments, findHighlightMatches, and formatRelativeHours handle Ja
     { type: 'ruby', base: '動画', reading: 'どうが' },
   ]);
 
+  // 容錯「1か月前倒[まえだお]し」（量詞漏標 [げつ]）以及「切り抜[きりぬ]き」「酔っ払[よっぱら]い」（讀音放在末漢字後）
+  assert.deepEqual(parseRubySegments('予定[よてい]を1か月前倒[まえだお]しする。'), [
+    { type: 'ruby', base: '予定', reading: 'よてい' },
+    { type: 'text', value: 'を1か' },
+    { type: 'ruby', base: '月', reading: 'げつ' },
+    { type: 'ruby', base: '前倒', reading: 'まえだお' },
+    { type: 'text', value: 'しする。' },
+  ]);
+
+  assert.deepEqual(parseRubySegments('この切り抜[きりぬ]き動画[どうが]と酔っ払[よっぱら]い'), [
+    { type: 'text', value: 'この' },
+    { type: 'ruby', base: '切', reading: 'き' },
+    { type: 'text', value: 'り' },
+    { type: 'ruby', base: '抜', reading: 'ぬ' },
+    { type: 'text', value: 'き' },
+    { type: 'ruby', base: '動画', reading: 'どうが' },
+    { type: 'text', value: 'と' },
+    { type: 'ruby', base: '酔', reading: 'よ' },
+    { type: 'text', value: 'っ' },
+    { type: 'ruby', base: '払', reading: 'ぱら' },
+    { type: 'text', value: 'い' },
+  ]);
+
+  // 目標單字高亮時，若前一個未標音漢字被誤吞則依目標讀音拆開；但保留正常的複合詞（如無所属）
+  assert.deepEqual(findRubyHighlightSegments('3年前倒[まえだお]しする', '前倒し', 'まえだおし'), [
+    { type: 'text', value: '3', highlight: false },
+    { type: 'text', value: '年', highlight: false },
+    { type: 'ruby', base: '前倒', reading: 'まえだお', highlight: true },
+    { type: 'text', value: 'し', highlight: true },
+    { type: 'text', value: 'する', highlight: false },
+  ]);
+  assert.deepEqual(findRubyHighlightSegments('無所属[むしょぞく]の議員[ぎいん]', '所属', 'しょぞく'), [
+    { type: 'ruby', base: '無所属', reading: 'むしょぞく', highlight: true },
+    { type: 'text', value: 'の', highlight: false },
+    { type: 'ruby', base: '議員', reading: 'ぎいん', highlight: false },
+  ]);
+
   assert.deepEqual(parseRubySegments('私は話す[はなす]・お知らせ[おしらせ]・神エイム[かみえいむ]・いじめ[いじめ]・[01:23]'), [
     { type: 'text', value: '私は' },
     { type: 'ruby', base: '話', reading: 'はな' },

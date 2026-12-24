@@ -6,11 +6,31 @@ const RUBY_READING_RE = /^[\u3040-\u309F\u30A0-\u30FFー・]+$/;
 const TRAILING_KANJI_RE = /([\u4E00-\u9FFF々ヶ〆]+)$/;
 const TRAILING_KANA_RE = /([\u3040-\u309F\u30A0-\u30FFー]+)$/;
 const PREV_COMPOUND_RE = /([\u4E00-\u9FFF々ヶ〆]+)([\u3040-\u309F\u30A0-\u30FFー]+)$/;
+const COUNTER_GETSU_RE = /([0-9０-９一二三四五六七八九十]+(?:か|ヶ|ヵ|箇))月(?!\[)/g;
+const NON_COMPOUND_PARTICLES = new Set(['を', 'が', 'は', 'へ', 'で', 'も']);
 
 function toHiragana(text = '') {
   return String(text || '').replace(/[\u30A1-\u30F6]/g, (ch) =>
     String.fromCharCode(ch.charCodeAt(0) - 0x60)
   );
+}
+
+function normalizeCounterRuby(input = '') {
+  if (!input.includes('[')) return input;
+  return input.replace(COUNTER_GETSU_RE, '$1月[げつ]');
+}
+
+function getWordKanjiStemReading(word = '', wordReading = '') {
+  const cleanWord = String(word || '').trim();
+  const cleanReading = toHiragana(String(wordReading || '').trim());
+  if (!cleanWord || !cleanReading) return '';
+  const trailingKana = cleanWord.match(TRAILING_KANA_RE)?.[1] || '';
+  if (!trailingKana) return cleanReading;
+  const trailingHira = toHiragana(trailingKana);
+  if (cleanReading.endsWith(trailingHira) && cleanReading.length > trailingHira.length) {
+    return cleanReading.slice(0, -trailingHira.length);
+  }
+  return cleanReading;
 }
 
 function pushTextSegment(segments, value) {
@@ -29,7 +49,7 @@ function pushTextSegment(segments, value) {
  * （例如 漏えい[ろうえい] → 漏[ろう]+えい、切り抜き[きりぬき] → 切[き]+り+抜[ぬ]+き）。
  */
 export function parseRubySegments(rubyText = '') {
-  const input = String(rubyText || '');
+  const input = normalizeCounterRuby(String(rubyText || ''));
   if (!input) return [];
   const regex = /\[([^\[\]]+)\]/g;
   const segments = [];
@@ -48,9 +68,38 @@ export function parseRubySegments(rubyText = '') {
 
     const kanjiEnd = before.match(TRAILING_KANJI_RE);
     if (kanjiEnd) {
-      const base = kanjiEnd[1];
-      pushTextSegment(segments, before.slice(0, before.length - base.length));
-      segments.push({ type: 'ruby', base, reading });
+      let cursor = before.length - kanjiEnd[1].length;
+      let curKanji = kanjiEnd[1];
+      let remReading = reading;
+      const built = [];
+
+      // 容錯「切り抜[きりぬ]き」「酔っ払[よっぱら]い」這類讀音放在末漢字後的複合詞標記
+      while (cursor > 0) {
+        const prevCompound = before.slice(0, cursor).match(PREV_COMPOUND_RE);
+        if (!prevCompound) break;
+        const [, prevKanji, midKana] = prevCompound;
+        if (NON_COMPOUND_PARTICLES.has(midKana)) break;
+        const midHira = toHiragana(midKana);
+        const remHira = toHiragana(remReading);
+        const maxPos = remHira.length - curKanji.length - midHira.length;
+        if (maxPos < prevKanji.length) break;
+        const splitPos = remHira.lastIndexOf(midHira, maxPos);
+        if (splitPos < prevKanji.length) break;
+
+        const rightReading = remReading.slice(splitPos + midKana.length);
+        built.push({ type: 'ruby', base: curKanji, reading: rightReading });
+        built.push({ type: 'text', value: midKana });
+        remReading = remReading.slice(0, splitPos);
+        curKanji = prevKanji;
+        cursor -= prevKanji.length + midKana.length;
+      }
+
+      built.push({ type: 'ruby', base: curKanji, reading: remReading });
+      pushTextSegment(segments, before.slice(0, cursor));
+      for (let i = built.length - 1; i >= 0; i -= 1) {
+        if (built[i].type === 'text') pushTextSegment(segments, built[i].value);
+        else segments.push(built[i]);
+      }
       continue;
     }
 
@@ -214,7 +263,7 @@ function mapRubyToHighlightSpans(rubyText = '', word = '') {
  * 結合「漢字[かな]」振假名與目標單字高亮（含動詞／形容詞活用），
  * 回傳可直接渲染 <ruby> 並標示 highlight 的分段陣列。
  */
-export function findRubyHighlightSegments(rubyText = '', word = '') {
+export function findRubyHighlightSegments(rubyText = '', word = '', wordReading = '') {
   const { located = [], highlightSpans = [] } = mapRubyToHighlightSpans(rubyText, word);
   if (located.length === 0) return [];
   if (highlightSpans.length === 0) {
@@ -225,11 +274,29 @@ export function findRubyHighlightSegments(rubyText = '', word = '') {
     );
   }
 
+  const targetStemReading = getWordKanjiStemReading(word, wordReading);
   const out = [];
   for (const seg of located) {
     if (seg.type === 'ruby') {
-      const overlaps = highlightSpans.some((sp) => seg.start < sp.end && seg.end > sp.start);
-      out.push({ type: 'ruby', base: seg.base, reading: seg.reading, highlight: overlaps });
+      const matchingSpan = highlightSpans.find((sp) => seg.start < sp.end && seg.end > sp.start);
+      // 若前一個未標音漢字被後方 [讀音] 誤吞（例如「年見極[みきわ]」搭配 word=見極める），依目標讀音拆開前綴
+      if (
+        matchingSpan &&
+        matchingSpan.start > seg.start &&
+        targetStemReading &&
+        toHiragana(seg.reading) === targetStemReading
+      ) {
+        const splitOffset = matchingSpan.start - seg.start;
+        out.push({ type: 'text', value: seg.base.slice(0, splitOffset), highlight: false });
+        out.push({
+          type: 'ruby',
+          base: seg.base.slice(splitOffset),
+          reading: seg.reading,
+          highlight: true,
+        });
+        continue;
+      }
+      out.push({ type: 'ruby', base: seg.base, reading: seg.reading, highlight: Boolean(matchingSpan) });
       continue;
     }
 

@@ -13,9 +13,15 @@ function renderRubyUnit(seg, key, showReadings) {
   return <span key={key}>{seg.value}</span>;
 }
 
-export function HighlightedText({ sentence, word, rubyText = '', showReadings = true }) {
+export function HighlightedText({
+  sentence,
+  word,
+  wordReading = '',
+  rubyText = '',
+  showReadings = true,
+}) {
   if (rubyText && rubyText.includes('[')) {
-    const segments = findRubyHighlightSegments(rubyText, word);
+    const segments = findRubyHighlightSegments(rubyText, word, wordReading);
     if (segments.length > 0) {
       const groups = [];
       for (const seg of segments) {
