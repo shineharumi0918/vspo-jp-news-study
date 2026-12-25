@@ -201,6 +201,26 @@ test('parseRubySegments, findHighlightMatches, and formatRelativeHours handle Ja
     { type: 'ruby', base: '議員', reading: 'ぎいん', highlight: false },
   ]);
 
+  // 英文縮寫標音、重複整詞標音、孤立 [かな] 與誤寫漢字註解括號防漏
+  assert.deepEqual(parseRubySegments('やEV[いーぶい]税制[ぜいせい]・FF[エフエフ]'), [
+    { type: 'text', value: 'や' },
+    { type: 'ruby', base: 'EV', reading: 'いーぶい' },
+    { type: 'ruby', base: '税制', reading: 'ぜいせい' },
+    { type: 'text', value: '・' },
+    { type: 'ruby', base: 'FF', reading: 'エフエフ' },
+  ]);
+  assert.deepEqual(parseRubySegments('言[い]われた[いわれた]・知[し]った[しった]'), [
+    { type: 'ruby', base: '言', reading: 'い' },
+    { type: 'text', value: 'われた・' },
+    { type: 'ruby', base: '知', reading: 'し' },
+    { type: 'text', value: 'った' },
+  ]);
+  assert.deepEqual(parseRubySegments('の[なか]から空[そら][と]べたりマジ[真剣]やばい[危]'), [
+    { type: 'text', value: 'のなかから' },
+    { type: 'ruby', base: '空', reading: 'そら' },
+    { type: 'text', value: 'とべたりマジやばい' },
+  ]);
+
   assert.deepEqual(parseRubySegments('私は話す[はなす]・お知らせ[おしらせ]・神エイム[かみえいむ]・いじめ[いじめ]・[01:23]'), [
     { type: 'text', value: '私は' },
     { type: 'ruby', base: '話', reading: 'はな' },

@@ -3,7 +3,9 @@ function escapeRegex(text) {
 }
 
 const RUBY_READING_RE = /^[\u3040-\u309F\u30A0-\u30FFー・]+$/;
+const PURE_KANJI_GLOSS_RE = /^[\u4E00-\u9FFF々]{1,4}$/;
 const TRAILING_KANJI_RE = /([\u4E00-\u9FFF々ヶ〆]+)$/;
+const TRAILING_ALNUM_RE = /([A-Za-zＡ-Ｚａ-ｚ][A-Za-z0-9Ａ-Ｚａ-ｚ０-９]*)$/;
 const TRAILING_KANA_RE = /([\u3040-\u309F\u30A0-\u30FFー]+)$/;
 const PREV_COMPOUND_RE = /([\u4E00-\u9FFF々ヶ〆]+)([\u3040-\u309F\u30A0-\u30FFー]+)$/;
 const COUNTER_GETSU_RE = /([0-9０-９一二三四五六七八九十]+(?:か|ヶ|ヵ|箇))月(?!\[)/g;
@@ -62,7 +64,12 @@ export function parseRubySegments(rubyText = '') {
     lastIndex = regex.lastIndex;
 
     if (!RUBY_READING_RE.test(reading)) {
-      pushTextSegment(segments, before + match[0]);
+      // 清除模型誤寫的漢字注釋括號（例如 タレット[砲塔]、マジ[真剣]、やばい[危]），保留 [01:23] 等非純漢字標記
+      if (PURE_KANJI_GLOSS_RE.test(reading)) {
+        pushTextSegment(segments, before);
+      } else {
+        pushTextSegment(segments, before + match[0]);
+      }
       continue;
     }
 
@@ -100,6 +107,15 @@ export function parseRubySegments(rubyText = '') {
         if (built[i].type === 'text') pushTextSegment(segments, built[i].value);
         else segments.push(built[i]);
       }
+      continue;
+    }
+
+    // 支援英文縮寫標音（例如 EV[いーぶい]、CP[シーピー]、FF[エフエフ]）
+    const alnumEnd = before.match(TRAILING_ALNUM_RE);
+    if (alnumEnd) {
+      const base = alnumEnd[1];
+      pushTextSegment(segments, before.slice(0, before.length - base.length));
+      segments.push({ type: 'ruby', base, reading });
       continue;
     }
 
@@ -163,15 +179,35 @@ export function parseRubySegments(rubyText = '') {
         continue;
       }
 
+      // 去除已標音動詞後方的重複整詞讀音（例如 言[い]われた[いわれた]、知[し]った[しった]）
+      const prevSeg = segments[segments.length - 1];
+      if (
+        !beforeKana &&
+        prevSeg?.type === 'ruby' &&
+        readingHira.endsWith(toHiragana(prevSeg.reading) + trailingHira)
+      ) {
+        pushTextSegment(segments, before);
+        continue;
+      }
+
       if (kanjiBeforeKana && trailingKana.length <= 4) {
         const base = kanjiBeforeKana[1] + trailingKana;
         pushTextSegment(segments, before.slice(0, before.length - base.length));
         segments.push({ type: 'ruby', base, reading });
         continue;
       }
+
+      // 容錯模型漏寫漢字直接輸出 [かな]（例如 の[なか]から → のなかから）
+      pushTextSegment(segments, before + reading);
+      continue;
     }
 
-    pushTextSegment(segments, before + match[0]);
+    // 容錯緊接在標音後的孤立 [かな]（例如 空[そら][と]べたり → 空[そら]とべたり；重複讀音則略過）
+    const prevSeg = segments[segments.length - 1];
+    if (!before && prevSeg?.type === 'ruby' && toHiragana(prevSeg.reading) === toHiragana(reading)) {
+      continue;
+    }
+    pushTextSegment(segments, before + reading);
   }
 
   if (lastIndex < input.length) {
