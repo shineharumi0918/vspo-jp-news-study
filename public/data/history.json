@@ -1,7 +1,31 @@
 {
-  "updatedAt": "2026-12-24T02:41:31.506Z",
+  "updatedAt": "2026-12-25T02:37:03.802Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-25",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261225de97315",
+        "https://news.web.nhk/newsweb/na/nd-20261225de97288",
+        "https://news.web.nhk/newsweb/na/nd-20261225de97283",
+        "https://news.web.nhk/newsweb/na/nd-20261224de97166"
+      ],
+      "newsTitles": [
+        "今年度の第2次補正予算案を閣議決定 総額14兆1055億円",
+        "税制改正大綱を閣議決定 税収格差是正やEV税制など",
+        "完全失業率 11月は2.5％ 前月より0.1ポイント悪化 総務省",
+        "11月の有効求人倍率 全国平均1.20倍 前月を0.01ポイント上回る"
+      ],
+      "videoIds": [
+        "E4-6jyBcfys",
+        "X3PL_oGVP-U",
+        "EBlSMO7kQAE",
+        "m2KtYtewHm8",
+        "RWpYppOJUsQ",
+        "rSElEIyDRLc",
+        "62OzLicGJ7c"
+      ]
+    },
     {
       "date": "2026-12-24",
       "newsLinks": [
@@ -141,31 +165,6 @@
         "C0CgxXu0AXo",
         "aoTcjH7AtG8",
         "qYT-gY9XS-g"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261217de93401",
-        "https://news.web.nhk/newsweb/na/nd-20261218de93457",
-        "https://news.web.nhk/newsweb/na/nd-20261218de93462",
-        "https://news.web.nhk/newsweb/na/nd-20261218de93436"
-      ],
-      "newsTitles": [
-        "薬価改定 革新的新薬を高く設定できるよう見直しへ詰めの調整",
-        "トランプ大統領 FRBは利下げすべき ウォーシュ議長に失望",
-        "東関東道でバスと乗用車の事故 4人搬送 このうち2人意識なしか",
-        "「おせち」「おでん」にも影響？ 練り物に“緊急事態”"
-      ],
-      "videoIds": [
-        "BBP3OAKZF1w",
-        "X5WhGua1wJA",
-        "rWc02rwfUls",
-        "QBXrnM4KMKQ",
-        "y9z8BXTnCQQ",
-        "SKIQ4y_FMFQ",
-        "x5ThibqfUwU",
-        "PQuetu3p74I"
       ]
     }
   ]
