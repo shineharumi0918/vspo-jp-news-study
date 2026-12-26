@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-25T02:37:03.802Z",
+  "updatedAt": "2026-12-26T02:23:09.215Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-26",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261226de98022",
+        "https://news.web.nhk/newsweb/na/nd-20261225de97903",
+        "https://news.web.nhk/newsweb/na/nd-20261226de98011",
+        "https://news.web.nhk/newsweb/na/nd-20261225de97894"
+      ],
+      "newsTitles": [
+        "協会けんぽ 来年度の全国平均保険料率9.9％で据え置きへ",
+        "来年度予算案決定 成長実現できるか実効性が焦点に",
+        "京成電鉄押上線 一部区間で運転再開 脱線場所の復旧続く",
+        "きょうから年末年始の帰省ラッシュ 混雑の見通しは"
+      ],
+      "videoIds": [
+        "mDHvOXP-AVM",
+        "4gg2DfrCt6g",
+        "eAP9ASTa0D0",
+        "na5OHcMk-bM",
+        "YnIpjtjwMcA",
+        "bhBBVHKzuGY",
+        "vQjXrWNkxsY",
+        "siX3uNf5jr4"
+      ]
+    },
     {
       "date": "2026-12-25",
       "newsLinks": [
@@ -140,31 +165,6 @@
         "ESWkJDv_vg8",
         "8CRluTcNC0M",
         "to594stFtvs"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261219de94105",
-        "https://news.web.nhk/newsweb/na/nd-20261218de94093",
-        "https://news.web.nhk/newsweb/na/nd-20261219de94142",
-        "https://news.web.nhk/newsweb/na/nd-20261218de93831"
-      ],
-      "newsTitles": [
-        "政府 陸自「私的訓練」事件受け課題検証し対応策検討",
-        "日銀 ことし3回目の利上げ 今後の利上げは難しい判断",
-        "陸自隊員死亡 スタンガン押しつける動画 警察が押収",
-        "警視庁が67年ぶりに警察署再編へ"
-      ],
-      "videoIds": [
-        "EA13EVk2GNA",
-        "lTE47fyeWyU",
-        "gWKTYWNAtKM",
-        "Syyft7ndem8",
-        "ANzqrzKRD0Y",
-        "C0CgxXu0AXo",
-        "aoTcjH7AtG8",
-        "qYT-gY9XS-g"
       ]
     }
   ]
