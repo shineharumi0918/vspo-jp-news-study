@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-26T02:23:09.215Z",
+  "updatedAt": "2026-12-27T01:33:28.452Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-27",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261227de98336",
+        "https://news.web.nhk/newsweb/na/nd-20261226de98257",
+        "https://news.web.nhk/newsweb/na/nd-20261227de98430",
+        "https://news.web.nhk/newsweb/na/nd-20261226de98304"
+      ],
+      "newsTitles": [
+        "福岡県議会 原口議員と松本議員への辞職勧告決議案提出へ",
+        "旅行会社に予約システム提供の会社 個人情報約235万件漏えいか",
+        "北海道 住宅兼新聞販売店など5棟焼ける火事 5人と連絡取れず",
+        "オーバードーズ 当事者を長期的に支援 新たな取り組み始まる"
+      ],
+      "videoIds": [
+        "aDy9e4TDqnQ",
+        "BUqCBUZQB3Y",
+        "HyA0htmLVuk",
+        "WxGWogLvhZA",
+        "Ub8hU3_1ias",
+        "QW8kz7V70iY",
+        "2-96ifPLX0Q",
+        "_itPllW9wTk"
+      ]
+    },
     {
       "date": "2026-12-26",
       "newsLinks": [
@@ -142,29 +167,6 @@
         "bpx9OQW8fGY",
         "CeZFFi5C2vQ",
         "3d_rg5ZXJqU"
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261220de94455",
-        "https://news.web.nhk/newsweb/na/nd-20261219de94380",
-        "https://news.web.nhk/newsweb/na/nd-20261219de94414",
-        "https://news.web.nhk/newsweb/na/nd-20261219de94391"
-      ],
-      "newsTitles": [
-        "新たな安保3文書 アメリカ国務省が声明“前向きな一歩”",
-        "米商務省 AI関連日本企業3社などを輸出規制対象に追加",
-        "福島第一原発廃炉を地元経済発展に 政策パッケージ作成へ 政府",
-        "陸自隊員死亡事件「私的な訓練」口外禁止の誓約書も出させたか"
-      ],
-      "videoIds": [
-        "bXM__w7dJDI",
-        "71z3KmziW2E",
-        "thrDSX0TjIY",
-        "ESWkJDv_vg8",
-        "8CRluTcNC0M",
-        "to594stFtvs"
       ]
     }
   ]
