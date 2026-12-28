@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-27T01:33:28.452Z",
+  "updatedAt": "2026-12-28T02:11:27.268Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-28",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261228de98720",
+        "https://news.web.nhk/newsweb/na/nd-20261228de98712",
+        "https://news.web.nhk/newsweb/na/nd-20261228de98730",
+        "https://news.web.nhk/newsweb/na/nd-20261227de98664"
+      ],
+      "newsTitles": [
+        "【速報中】関文科相が辞表提出“通常国会への影響考え”",
+        "11月の鉱工業生産指数 前月を0.2％上回る",
+        "相模原殺傷事件の植松聖死刑囚ら2人 死刑執行【山下法相会見】",
+        "経済安全保障上 重要な技術の国外提供に事前届け出制を検討"
+      ],
+      "videoIds": [
+        "FBfb7bKIq2Q",
+        "GVhijFRTwGs",
+        "qn6xkd50mTo",
+        "iBNTpDtF7CA",
+        "n3KtyHpKHZ0"
+      ]
+    },
     {
       "date": "2026-12-27",
       "newsLinks": [
@@ -143,30 +165,6 @@
         "OqX_qXZ8oT8",
         "6ZpUyWTgwbw",
         "rEuKGf9yHAg"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261221de94977",
-        "https://news.web.nhk/newsweb/na/nd-20261221de94982",
-        "https://news.web.nhk/newsweb/na/nd-20261221de94898",
-        "https://news.web.nhk/newsweb/na/nd-20261221de94860"
-      ],
-      "newsTitles": [
-        "“クールジャパン機構教訓に適切な運営を” 中西官房副長官",
-        "ノジマ 不正アクセスで最大1800万件余りの会員情報漏えい",
-        "福島 双葉町「特定帰還居住区域」の一部 初の避難指示解除",
-        "各地で住宅火災相次ぐ"
-      ],
-      "videoIds": [
-        "DtL7JR3YBlo",
-        "JEq8QMLjKu8",
-        "WORfdRpYKGY",
-        "Ge1rtLIIePw",
-        "bpx9OQW8fGY",
-        "CeZFFi5C2vQ",
-        "3d_rg5ZXJqU"
       ]
     }
   ]
