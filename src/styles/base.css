@@ -131,6 +131,8 @@ a:focus-visible {
   font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .has-ruby {

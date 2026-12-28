@@ -26,6 +26,7 @@ import {
   getActiveSpeakingId,
   isJapaneseVoice,
   parseTimestampToSeconds,
+  sanitizeTtsText,
   selectJapaneseVoice,
   stopSpeaking,
   subscribeActiveSpeakingId,
@@ -108,6 +109,11 @@ test('parseTimestampToSeconds parses mm:ss and hh:mm:ss timestamps', () => {
   assert.equal(parseTimestampToSeconds('00:00'), 0);
   assert.equal(parseTimestampToSeconds('1:02:05'), 3725);
   assert.equal(parseTimestampToSeconds('invalid'), null);
+  assert.equal(
+    sanitizeTtsText('不祥事[ふしょうじ]が相次[あいつ]いで発覚[はっかく]した。'),
+    '不祥事が相次いで発覚した。'
+  );
+  assert.equal(sanitizeTtsText('マジ[真剣]でやばい[危]！'), 'マジでやばい！');
 });
 
 test('selectJapaneseVoice rejects Chinese/English voices and prioritizes Japanese voices', () => {

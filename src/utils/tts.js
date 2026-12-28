@@ -192,6 +192,19 @@ export function stopSpeaking() {
   }
 }
 
+const INLINE_RUBY_BRACKET_RE = /\[[\u3040-\u309F\u30A0-\u30FFー・\u4E00-\u9FFF々]+\]/g;
+
+/**
+ * 清除日文朗讀字串中誤混入的內嵌振假名括號（例如 不祥事[ふしょうじ] → 不祥事），
+ * 避免語音引擎把漢字與平假名重複唸兩次。
+ */
+export function sanitizeTtsText(text = '') {
+  return String(text || '')
+    .replace(INLINE_RUBY_BRACKET_RE, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function clampVolume(vol) {
   const num = Number(vol);
   if (Number.isNaN(num)) return 1.0;
@@ -202,7 +215,8 @@ export async function speakJapanese(
   text,
   { id = null, rate = 1.0, volume = 1.0, onStart, onEnd, onNoVoice } = {}
 ) {
-  if (!isTtsSupported() || !text) {
+  const cleanText = sanitizeTtsText(text);
+  if (!isTtsSupported() || !cleanText) {
     if (onEnd) onEnd();
     return { ok: false, reason: 'unsupported' };
   }
@@ -221,13 +235,13 @@ export async function speakJapanese(
   if (!jaVoice) {
     setActiveSpeakingId(null);
     if (onEnd) onEnd();
-    if (onNoVoice) onNoVoice(String(text));
+    if (onNoVoice) onNoVoice(cleanText);
     return { ok: false, reason: 'no-ja-voice' };
   }
 
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(String(text));
+    const utterance = new SpeechSynthesisUtterance(cleanText);
     utterance.voice = jaVoice;
     utterance.lang = jaVoice.lang || 'ja-JP';
     utterance.rate = rate;
@@ -260,7 +274,9 @@ export async function playTtsQueue(
   items = [],
   { rate = 1.0, volume = 1.0, onNoVoice } = {}
 ) {
-  const validItems = (items || []).filter((item) => item && String(item.text || '').trim());
+  const validItems = (items || [])
+    .map((item) => (item ? { ...item, text: sanitizeTtsText(item.text) } : null))
+    .filter((item) => item && item.text);
   if (!isTtsSupported() || validItems.length === 0) {
     return { ok: false, reason: 'empty' };
   }
@@ -327,7 +343,7 @@ export async function playTtsQueue(
 }
 
 export function buildGoogleTranslateAudioLink(text) {
-  return `https://translate.google.com/?sl=ja&tl=zh-TW&text=${encodeURIComponent(String(text || ''))}&op=translate`;
+  return `https://translate.google.com/?sl=ja&tl=zh-TW&text=${encodeURIComponent(sanitizeTtsText(text))}&op=translate`;
 }
 
 export function parseTimestampToSeconds(timestamp = '') {

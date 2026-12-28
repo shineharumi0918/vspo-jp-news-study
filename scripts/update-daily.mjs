@@ -422,6 +422,9 @@ async function main() {
     Promise.all(clipPool.map((clip) => fetchYouTubeTranscriptData(clip.youtubeId))),
   ]);
 
+  const stripInlineRuby = (text = '') =>
+    String(text || '').replace(/\[[\u3040-\u309F\u30A0-\u30FFー・\u4E00-\u9FFF々]+\]/g, '');
+
   const newsByIndex = new Map((newsBatch.items || []).map((x) => [x.index, x]));
   const analyzedNews = rawNews.map((item, i) => {
     const analyzed = newsByIndex.get(i) || newsBatch.items?.[i];
@@ -438,12 +441,15 @@ async function main() {
       titleReading: analyzed.titleReading,
       titleRuby: analyzed.titleRuby || '',
       titleZh: analyzed.titleZh,
-      keySentenceJa: analyzed.keySentenceJa || '',
+      keySentenceJa: stripInlineRuby(analyzed.keySentenceJa || ''),
       keySentenceRuby: analyzed.keySentenceRuby || '',
       keySentenceZh: analyzed.keySentenceZh || '',
       summaryZh: analyzed.summaryZh,
       sourceUrl: item.sourceUrl,
-      vocabulary: analyzed.vocabulary,
+      vocabulary: (analyzed.vocabulary || []).map((v) => ({
+        ...v,
+        exampleJa: stripInlineRuby(v.exampleJa || ''),
+      })),
     };
   });
   const transcriptHits = clipTranscripts.filter((t) => Boolean(t?.excerpt)).length;
@@ -489,7 +495,6 @@ async function main() {
         { maxSeconds: maxVideoSeconds }
       );
       const validWindowSec = clip.durationSeconds > 0 ? Math.min(clip.durationSeconds, endSeconds) : endSeconds;
-      const stripInlineRuby = (text = '') => String(text || '').replace(/\[[^\]\s]+\]/g, '');
       const sanitizedSlang = (analyzed.slangVocab || []).map((sv) => ({
         ...sv,
         exampleJa: stripInlineRuby(sv.exampleJa),
@@ -583,10 +588,15 @@ async function main() {
             : 'none';
         const sanitizedSlang = (analyzed.slangVocab || []).map((sv) => ({
           ...sv,
+          exampleJa: stripInlineRuby(sv.exampleJa),
           timestamp:
             timestampSource === 'none'
               ? ''
               : sanitizeOptionalTimestamp(sv.timestamp, clip.durationSeconds),
+        }));
+        const sanitizedGrammar = (analyzed.grammarPoints || []).map((gp) => ({
+          ...gp,
+          exampleJa: stripInlineRuby(gp.exampleJa),
         }));
 
         resolvedByPoolIndex.set(clip.poolIndex, {
