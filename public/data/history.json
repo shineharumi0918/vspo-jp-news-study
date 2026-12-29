@@ -1,7 +1,30 @@
 {
-  "updatedAt": "2026-12-28T02:11:27.268Z",
+  "updatedAt": "2026-12-29T04:15:06.240Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-29",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261229de99175",
+        "https://news.web.nhk/newsweb/na/nd-20261229de99210",
+        "https://news.web.nhk/newsweb/na/nd-20261229de99202",
+        "https://news.web.nhk/newsweb/na/nd-20261229de99179"
+      ],
+      "newsTitles": [
+        "キューバ滞在の日本人全員の安全を確認 茂木外相",
+        "株価 値上がり キューバ攻撃の影響は限定的との見方",
+        "新幹線下りが混雑のピーク 東京駅では家族連れなどが列作る",
+        "【速報中】JR予讃線 列車と車の衝突事故 運転士搬送 車は大破"
+      ],
+      "videoIds": [
+        "kkHwfa6GptQ",
+        "SjlcSOlhd2I",
+        "kmb9eDI2kyg",
+        "xSLy7qm_vl8",
+        "CSgOeM1swMw",
+        "sQu8KaqdqdY"
+      ]
+    },
     {
       "date": "2026-12-28",
       "newsLinks": [
@@ -142,29 +165,6 @@
         "9kBOsP5Ef_I",
         "DUjtzU-M9s0",
         "CVg7xDF_TaY"
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261222de95596",
-        "https://news.web.nhk/newsweb/na/nd-20261222de95567",
-        "https://news.web.nhk/newsweb/na/nd-20261222de95515",
-        "https://news.web.nhk/newsweb/na/nd-20261222de95521"
-      ],
-      "newsTitles": [
-        "民改 野間健氏が離党届を提出 小沢氏グループの新党に参加へ",
-        "日経平均株価 小幅に値上がり アメリカ市場で上昇の流れ受け",
-        "雇用保険の保険料率 1.35％で据え置く方針 厚生労働省",
-        "「彦根城」世界遺産に推薦へ 2028年の登録目指す 政府"
-      ],
-      "videoIds": [
-        "Fz-2-UwWb2s",
-        "6dU2g8iFdTc",
-        "MuLIXPFXlpc",
-        "OqX_qXZ8oT8",
-        "6ZpUyWTgwbw",
-        "rEuKGf9yHAg"
       ]
     }
   ]
