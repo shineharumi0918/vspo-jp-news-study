@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-29T04:15:06.240Z",
+  "updatedAt": "2026-12-30T02:44:26.442Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-30",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261230de99378",
+        "https://news.web.nhk/newsweb/na/nd-20261229de99318",
+        "https://news.web.nhk/newsweb/na/nd-20261230de99379",
+        "https://news.web.nhk/newsweb/na/nd-20261230de99352"
+      ],
+      "newsTitles": [
+        "野党勢力が分散化 政権との向き合い方問われる通常国会に",
+        "小学館 不正アクセスで約228万人分の個人情報漏えいか",
+        "JR西日本 広島と山口の在来線 運転再開 一部区間で大幅な遅れ",
+        "大阪 生野区の住宅で火事 家族3人と連絡取れず"
+      ],
+      "videoIds": [
+        "nmmrFluymzg",
+        "MgTpYb7dIu0",
+        "Mu6aOMrVQe4",
+        "oEH6E2m3Oaw",
+        "CcUjxr0rqEw"
+      ]
+    },
     {
       "date": "2026-12-29",
       "newsLinks": [
@@ -144,27 +166,6 @@
         "O15-UYnZS-U",
         "syPp3kHaz14",
         "MWDsRzNwB2M"
-      ]
-    },
-    {
-      "date": "2026-12-23",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261222de95588",
-        "https://news.web.nhk/newsweb/na/nd-20261223de96041",
-        "https://news.web.nhk/newsweb/na/nd-20261223de96046",
-        "https://news.web.nhk/newsweb/na/nd-20261222de95973"
-      ],
-      "newsTitles": [
-        "ミャンマー アウン・サン・スー・チー氏対応に苦慮 日本政府",
-        "ナスダック株価指数下落 半導体規制やエヌビディア格下げで",
-        "【ライブ配信中】京成電鉄押上線 普通列車 脱線 5人けがの情報",
-        "上皇さま 93歳の誕生日"
-      ],
-      "videoIds": [
-        "JHuJ0rIAMIo",
-        "9kBOsP5Ef_I",
-        "DUjtzU-M9s0",
-        "CVg7xDF_TaY"
       ]
     }
   ]
