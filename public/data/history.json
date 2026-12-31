@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-30T02:44:26.442Z",
+  "updatedAt": "2026-12-31T02:44:42.847Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2026-12-31",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20261231de99619",
+        "https://news.web.nhk/newsweb/na/nd-20261231de99628",
+        "https://news.web.nhk/newsweb/na/nd-20261230de99548",
+        "https://news.web.nhk/newsweb/na/nd-20261231de99578"
+      ],
+      "newsTitles": [
+        "出産無償化へ 2028年2月に新たな仕組み開始 妊婦に現金給付",
+        "「こどもNISA」 1月から開始へ",
+        "障害者への虐待 昨年度4088件 統計開始以降最多 厚労省",
+        "東北・上越新幹線など 元日～2日 強風で遅れや運休の可能性"
+      ],
+      "videoIds": [
+        "vJ9jFv60jYk",
+        "AVOKWS1yvX8",
+        "uHrNoqG6JVE",
+        "aYPinTZ6FdE",
+        "jMPiM2MajnI",
+        "gDbhYBEF3u0",
+        "fzbQLPdxkpM",
+        "AZub9OsBlFM"
+      ]
+    },
     {
       "date": "2026-12-30",
       "newsLinks": [
@@ -141,31 +166,6 @@
         "RWpYppOJUsQ",
         "rSElEIyDRLc",
         "62OzLicGJ7c"
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261224de96598",
-        "https://news.web.nhk/newsweb/na/nd-20261224de96621",
-        "https://news.web.nhk/newsweb/na/nd-20261224de96686",
-        "https://news.web.nhk/newsweb/na/nd-20261224de96629"
-      ],
-      "newsTitles": [
-        "フランス大統領選挙 1週間前倒しへ デモによる混乱懸念背景か",
-        "全国の競輪が中止 不正アクセスで個人情報漏えいか",
-        "中国大使館侵入事件 元自衛官に猶予付き有罪判決",
-        "運転免許証の不適正流用は33道府県警に拡大 調査結果を公表"
-      ],
-      "videoIds": [
-        "fHZOTVRWx0w",
-        "l9sTKIQeO-M",
-        "4R1cvHnWTCI",
-        "ciokBoCjhEQ",
-        "1whPy95BcyU",
-        "O15-UYnZS-U",
-        "syPp3kHaz14",
-        "MWDsRzNwB2M"
       ]
     }
   ]
