@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2027-01-01T02:45:43.101Z",
+  "updatedAt": "2027-01-02T02:44:22.739Z",
   "retentionDays": 7,
   "entries": [
+    {
+      "date": "2027-01-02",
+      "newsLinks": [
+        "https://news.web.nhk/newsweb/na/nd-20270101de00192",
+        "https://news.web.nhk/newsweb/na/nd-20270101de00168",
+        "https://news.web.nhk/newsweb/na/nd-20270102de00258",
+        "https://news.web.nhk/newsweb/na/nd-20261228de98869"
+      ],
+      "newsTitles": [
+        "ことしは4月に統一地方選 与野党とも準備本格化へ",
+        "ことしの日本経済 緩やかな成長見通し 個人消費は見方分かれる",
+        "餅をのどに詰まらせ7人搬送 東京都内 詰まらせた場合の対応は",
+        "復興シンボル 輪島「朝市通り」再生へ にぎわい戻るか課題"
+      ],
+      "videoIds": [
+        "4yiH3W0cwmk",
+        "Hc8OUi95AOc",
+        "riCGaza-TyQ",
+        "P7_FBR7hc6E",
+        "6MUOa4WB2TY",
+        "Gy6xJeL_6Eg",
+        "lHJHKfho0co",
+        "2rdwxb59wZk"
+      ]
+    },
     {
       "date": "2027-01-01",
       "newsLinks": [
@@ -137,31 +162,6 @@
         "QW8kz7V70iY",
         "2-96ifPLX0Q",
         "_itPllW9wTk"
-      ]
-    },
-    {
-      "date": "2026-12-26",
-      "newsLinks": [
-        "https://news.web.nhk/newsweb/na/nd-20261226de98022",
-        "https://news.web.nhk/newsweb/na/nd-20261225de97903",
-        "https://news.web.nhk/newsweb/na/nd-20261226de98011",
-        "https://news.web.nhk/newsweb/na/nd-20261225de97894"
-      ],
-      "newsTitles": [
-        "協会けんぽ 来年度の全国平均保険料率9.9％で据え置きへ",
-        "来年度予算案決定 成長実現できるか実効性が焦点に",
-        "京成電鉄押上線 一部区間で運転再開 脱線場所の復旧続く",
-        "きょうから年末年始の帰省ラッシュ 混雑の見通しは"
-      ],
-      "videoIds": [
-        "mDHvOXP-AVM",
-        "4gg2DfrCt6g",
-        "eAP9ASTa0D0",
-        "na5OHcMk-bM",
-        "YnIpjtjwMcA",
-        "bhBBVHKzuGY",
-        "vQjXrWNkxsY",
-        "siX3uNf5jr4"
       ]
     }
   ]
