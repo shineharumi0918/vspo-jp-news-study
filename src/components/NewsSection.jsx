@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Newspaper, Brain } from 'lucide-react';
+import { Newspaper, Brain, Headphones, Square } from 'lucide-react';
 import { NewsCard } from './NewsCard';
+import { useTtsPlayer } from '../hooks/useTtsPlayer';
 
 const CATEGORY_FILTERS = [
   { key: 'all', label: '全部' },
@@ -22,6 +23,15 @@ export function NewsSection({
   onTtsUnavailable,
 }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const { activeQueueId, ttsAvailable, toggleQueue } = useTtsPlayer({
+    rate: ttsRate,
+    volume: ttsVolume,
+    scopeToken: `${currentDate}:${selectedCategory}`,
+    onNoVoice: onTtsUnavailable,
+  });
+
+  const commuteQueueId = `news-commute:${currentDate}:${selectedCategory}`;
+  const isCommutePlaying = activeQueueId === commuteQueueId;
 
   const counts = useMemo(() => {
     const map = { all: articles.length, politics: 0, economy: 0, society: 0 };
@@ -60,6 +70,26 @@ export function NewsSection({
     });
   };
 
+  const handleToggleCommuteAudio = () => {
+    if (filteredVocab.length === 0) return;
+    const items = [];
+    for (const vocab of filteredVocab) {
+      items.push({
+        id: `commute-word:${vocab.word}`,
+        text: vocab.reading || vocab.word,
+        pauseAfterMs: 950,
+      });
+      if (vocab.exampleJa) {
+        items.push({
+          id: `commute-ex:${vocab.word}`,
+          text: vocab.exampleJa,
+          pauseAfterMs: 850,
+        });
+      }
+    }
+    toggleQueue(commuteQueueId, items);
+  };
+
   return (
     <section id="news-section" aria-labelledby="news-heading">
       <div className="section-header">
@@ -93,16 +123,30 @@ export function NewsSection({
           ))}
         </div>
 
-        {onStartQuiz && filteredVocab.length > 0 && (
-          <button
-            type="button"
-            className="btn-section-quiz"
-            onClick={handleQuizFilteredNews}
-          >
-            <Brain size={14} />
-            <span>測驗目前 {filteredVocab.length} 詞</span>
-          </button>
-        )}
+        <div className="toolbar-actions">
+          {ttsAvailable && filteredVocab.length > 0 && (
+            <button
+              type="button"
+              className={`btn-commute-audio ${isCommutePlaying ? 'is-playing' : ''}`}
+              onClick={handleToggleCommuteAudio}
+              aria-pressed={isCommutePlaying}
+              title="依序朗讀目前篩選範圍的所有生詞與日文例句，適合通勤盲聽"
+            >
+              {isCommutePlaying ? <Square size={13} /> : <Headphones size={14} />}
+              <span>{isCommutePlaying ? '停止連播' : `通勤連播 (${filteredVocab.length})`}</span>
+            </button>
+          )}
+          {onStartQuiz && filteredVocab.length > 0 && (
+            <button
+              type="button"
+              className="btn-section-quiz"
+              onClick={handleQuizFilteredNews}
+            >
+              <Brain size={14} />
+              <span>測驗目前 {filteredVocab.length} 詞</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="news-grid">

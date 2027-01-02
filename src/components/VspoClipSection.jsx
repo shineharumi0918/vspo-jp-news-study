@@ -85,6 +85,7 @@ export const VspoClipSection = memo(function VspoClipSection({
     preferredRate: preferredVideoRate,
     volume,
     enabled: playerActivated,
+    trackTime: transcriptOpen,
   });
   const recorder = useShadowRecorder(currentClipId, volume);
 
@@ -113,6 +114,41 @@ export const VspoClipSection = memo(function VspoClipSection({
     if (rect.top < 72 || rect.bottom > window.innerHeight) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+  };
+
+  const activeTranscriptIdx = (() => {
+    if (!transcriptOpen || !playerActivated || !player.ready) return -1;
+    const lines = clip.transcriptLines;
+    if (!Array.isArray(lines) || lines.length === 0) return -1;
+    let found = -1;
+    for (let i = 0; i < lines.length; i += 1) {
+      if (lines[i].sec <= player.currentTimeSec) found = i;
+      else break;
+    }
+    return found;
+  })();
+
+  const getLineLoopEnd = (lines, idx) => {
+    const startSec = lines[idx]?.sec ?? 0;
+    const nextLineSec = lines[idx + 1]?.sec;
+    if (typeof nextLineSec === 'number' && nextLineSec > startSec + 1) {
+      return Math.min(nextLineSec, startSec + 14);
+    }
+    const fallbackEnd = startSec + 8;
+    return maxDurationSec > startSec + 2 ? Math.min(maxDurationSec, fallbackEnd) : fallbackEnd;
+  };
+
+  const handleToggleLineLoop = (lines, idx) => {
+    const startSec = lines[idx]?.sec ?? 0;
+    const endSec = getLineLoopEnd(lines, idx);
+    if (player.loopA === startSec && player.loopB === endSec) {
+      player.clearLoop();
+      return;
+    }
+    setPlayerActivated(true);
+    scrollPlayerIntoViewIfNeeded();
+    player.setLoopRange(startSec, endSec);
+    onStudyActivity?.('vspo');
   };
 
   const handleSpeak = (id, text) => toggleSpeak(id, text);
@@ -391,22 +427,66 @@ export const VspoClipSection = memo(function VspoClipSection({
                 </div>
                 {transcriptOpen && (
                   <div className="transcript-list">
-                    {clip.transcriptLines.map((line, idx) => (
-                      <button
-                        key={`${line.sec}-${idx}`}
-                        type="button"
-                        className={`transcript-line ${blindTranscript ? 'is-blind' : ''}`}
-                        onClick={() => {
-                          setPlayerActivated(true);
-                          scrollPlayerIntoViewIfNeeded();
-                          player.seekTo(line.sec, true);
-                          onStudyActivity?.('vspo');
-                        }}
-                      >
-                        <span className="transcript-time mono-text">{line.time}</span>
-                        <span className="transcript-text jp-text">{line.text}</span>
-                      </button>
-                    ))}
+                    {clip.transcriptLines.map((line, idx) => {
+                      const loopEnd = getLineLoopEnd(clip.transcriptLines, idx);
+                      const isLineLooping = player.loopA === line.sec && player.loopB === loopEnd;
+                      const isActive = idx === activeTranscriptIdx;
+                      return (
+                        <div
+                          key={`${line.sec}-${idx}`}
+                          className={`transcript-line-row ${isActive ? 'is-active' : ''} ${
+                            isLineLooping ? 'is-looping' : ''
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            className={`transcript-line ${blindTranscript ? 'is-blind' : ''}`}
+                            onClick={() => {
+                              setPlayerActivated(true);
+                              scrollPlayerIntoViewIfNeeded();
+                              player.seekTo(line.sec, true);
+                              onStudyActivity?.('vspo');
+                            }}
+                          >
+                            <span className="transcript-time mono-text">{line.time}</span>
+                            <span className="transcript-content">
+                              <span
+                                className={`transcript-text jp-text ${
+                                  line.textRuby && showReadings ? 'has-ruby' : ''
+                                }`}
+                              >
+                                {line.textRuby && line.textRuby.includes('[') ? (
+                                  <RubyText text={line.textRuby} showReadings={showReadings} />
+                                ) : (
+                                  line.text
+                                )}
+                              </span>
+                              {line.zh && !hideMeanings && (
+                                <span className="transcript-zh">{line.zh}</span>
+                              )}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`transcript-loop-btn ${isLineLooping ? 'is-active' : ''}`}
+                            onClick={() => handleToggleLineLoop(clip.transcriptLines, idx)}
+                            aria-label={
+                              isLineLooping
+                                ? `停止單句循環 ${line.time}`
+                                : `單句循環跟讀 ${line.time} 至 ${formatLoopClock(loopEnd)}`
+                            }
+                            aria-pressed={isLineLooping}
+                            title={
+                              isLineLooping
+                                ? '停止單句循環'
+                                : `單句循環跟讀（${line.time}–${formatLoopClock(loopEnd)}）`
+                            }
+                          >
+                            <Repeat size={12} />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>

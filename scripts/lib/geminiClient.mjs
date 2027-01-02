@@ -350,8 +350,10 @@ const CLIP_VIDEO_ITEM_SCHEMA = {
         properties: {
           time: { type: 'STRING' },
           text: { type: 'STRING' },
+          textRuby: { type: 'STRING' },
+          zh: { type: 'STRING' },
         },
-        required: ['time', 'text'],
+        required: ['time', 'text', 'textRuby', 'zh'],
       },
     },
     slangVocab: CLIP_ITEM_SCHEMA.properties.slangVocab,
@@ -395,7 +397,7 @@ export function buildVideoClipAnalysisPayload(clip, { model, maxSeconds = DEFAUL
 2. titleZh：將影片日文標題自然翻譯為台灣實況觀眾看得懂的繁體中文標題。
 3. gameOrTopic：辨識影片主題（如 VALORANT、Apex Legends、Street Fighter 6、LoL、Overwatch 2、雑談・コラボ 等）。
 4. contextSummaryZh：用 70～110 字繁體中文介紹該剪輯的情境看點與對話氛圍（語氣生動自然，忠於實際對話內容）。
-5. transcriptLines：若 hasGroundedTranscript 為 true，從逐字稿中直接擷取 6～10 句實際聽到的日文台詞，依時間排序，每句填真實 "MM:SS" 與貼近原音的日文（僅可微調明顯的語音辨識錯字如成員人名，單句不超過 60 字；**嚴禁依標題自行腦補未說過的話**）；若為 false 則回傳空陣列 []。
+5. transcriptLines：若 hasGroundedTranscript 為 true，從逐字稿中直接擷取 6～10 句實際聽到的日文台詞，依時間排序，每句填真實 "MM:SS"、純日文 text（**不可包含 [...] 讀音括號**，單句不超過 60 字；僅可微調明顯的語音辨識錯字如成員人名，**嚴禁依標題自行腦補未說過的話**）、振假名標記版 textRuby（漢字[平假名]）與自然簡潔的繁體中文翻譯 zh（約 15～35 字）；若為 false 則回傳空陣列 []。
 6. slangVocab：列出 **剛好 5 個** 出現在本片逐字稿對話中的「口語單字 / VTuber 常用語」（優先挑選逐字稿裡真實說出口的詞彙，例如 マジ、やばい、ごめん 等實際發言）。
    - tag 可選：FPS術語、格鬥遊戲術語、MOBA術語、遊戲用語、VTuber常用語、日常口語、網路略語、擬態詞。
    - timestamp：僅在 hasGroundedTranscript 為 true 且該詞（或其語境句）確實出現在逐字稿該秒數時，填入真實 "MM:SS"（必須嚴格小於 ${endLabel}，不可填無關秒數）；若該詞未直接出現在逐字稿中，請填空字串 ""，嚴禁猜測。

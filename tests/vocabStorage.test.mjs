@@ -20,7 +20,18 @@ import {
   maskTargetInRubySentence,
   parseRubySegments,
 } from '../src/utils/jpText.js';
-import { buildQuizQuestions, maskTargetInSentence } from '../src/utils/quizEngine.js';
+import {
+  buildQuizQuestions,
+  buildRetryQuestion,
+  maskTargetInSentence,
+  prioritizeQuizTargets,
+} from '../src/utils/quizEngine.js';
+import {
+  buildSyncUrl,
+  decodeSyncPayload,
+  encodeSyncPayload,
+  extractSyncTokenFromHash,
+} from '../src/utils/syncCodec.js';
 import { computeStreakSummary, recordStudyAction } from '../src/utils/studyActivity.js';
 import {
   getActiveSpeakingId,
@@ -395,4 +406,57 @@ test('studyActivity computes consecutive daily streak and 7-day history', () => 
   assert.equal(summary.todayActive, true);
   assert.equal(summary.last7Days.length, 7);
   assert.equal(summary.last7Days.filter((d) => d.active).length, 3);
+});
+
+test('prioritizeQuizTargets orders due -> weak -> steady and buildRetryQuestion marks retry with options', () => {
+  const entries = [
+    { word: 'steady', meaningZh: '穩固', srsLevel: 3, nextReviewAt: '2027-02-01' },
+    { word: 'weak', meaningZh: '待加強', srsLevel: 0, nextReviewAt: '2027-01-10' },
+    { word: 'due', meaningZh: '已到期', srsLevel: 2, nextReviewAt: '2027-01-01' },
+  ];
+  const ordered = prioritizeQuizTargets(entries, { todayStr: '2027-01-02', rng: () => 0.5 });
+  assert.deepEqual(
+    ordered.map((e) => e.word),
+    ['due', 'weak', 'steady']
+  );
+
+  const retry = buildRetryQuestion(
+    {
+      id: 'q-0-due',
+      word: 'due',
+      isRetry: false,
+      options: [
+        { id: 'a', label: 'A', isCorrect: true },
+        { id: 'b', label: 'B', isCorrect: false },
+      ],
+    },
+    1,
+    () => 0.1
+  );
+  assert.equal(retry.isRetry, true);
+  assert.equal(retry.id, 'q-0-due-retry-1');
+  assert.equal(retry.options.length, 2);
+});
+
+test('syncCodec compresses, embeds in URL hash, and decodes backup payloads losslessly', async () => {
+  const payload = buildBackupPayload({
+    memberWeights: { 'kaga-sumire': 10, 'tachibana-hinano': 7 },
+    masteredVocab: {
+      '懸念:けねん': { word: '懸念', reading: 'けねん', meaningZh: '憂慮', srsLevel: 1 },
+    },
+    studyPrefs: { darkMode: true, slowSpeech: false, volume: 85 },
+  });
+
+  const token = await encodeSyncPayload(payload);
+  assert.ok(token.startsWith('v1z:') || token.startsWith('v1:'));
+
+  const url = buildSyncUrl('https://example.com/vspo-jp-news-study/', token);
+  const extracted = extractSyncTokenFromHash(new URL(url).hash);
+  assert.equal(extracted, token);
+
+  const restored = await decodeSyncPayload(url);
+  assert.equal(restored.memberWeights['kaga-sumire'], 10);
+  assert.equal(restored.masteredVocab['懸念:けねん'].meaningZh, '憂慮');
+  assert.equal(restored.studyPrefs.darkMode, true);
+  assert.equal(restored.studyPrefs.volume, 85);
 });

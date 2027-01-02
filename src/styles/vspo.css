@@ -320,8 +320,28 @@
   gap: 4px;
 }
 
+.transcript-line-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.transcript-line-row.is-active {
+  background: rgba(108, 99, 255, 0.22);
+  border-color: rgba(140, 180, 255, 0.42);
+}
+
+.transcript-line-row.is-looping {
+  background: rgba(110, 231, 183, 0.14);
+  border-color: rgba(110, 231, 183, 0.45);
+}
+
 .transcript-line {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -336,13 +356,29 @@
   transition: background-color 140ms ease;
 }
 
-.transcript-line.is-blind .transcript-text {
+.transcript-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.transcript-zh {
+  font-size: 0.74rem;
+  color: var(--text-on-dark-muted);
+  line-height: 1.4;
+}
+
+.transcript-line.is-blind .transcript-text,
+.transcript-line.is-blind .transcript-zh {
   filter: blur(5px);
   transition: filter 180ms ease;
 }
 
 .transcript-line.is-blind:active .transcript-text,
-.transcript-line.is-blind:focus-visible .transcript-text {
+.transcript-line.is-blind:active .transcript-zh,
+.transcript-line.is-blind:focus-visible .transcript-text,
+.transcript-line.is-blind:focus-visible .transcript-zh {
   filter: none;
 }
 
@@ -352,13 +388,49 @@
   flex-shrink: 0;
 }
 
+.transcript-loop-btn {
+  flex-shrink: 0;
+  margin: 4px 4px 0 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-on-dark-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.transcript-loop-btn:active {
+  transform: scale(0.94);
+}
+
+.transcript-loop-btn.is-active {
+  background: rgba(110, 231, 183, 0.22);
+  border-color: rgba(110, 231, 183, 0.65);
+  color: #9be7c4;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .transcript-line:hover {
     background: rgba(108, 99, 255, 0.16);
   }
 
-  .transcript-line.is-blind:hover .transcript-text {
+  .transcript-line.is-blind:hover .transcript-text,
+  .transcript-line.is-blind:hover .transcript-zh {
     filter: none;
+  }
+
+  .transcript-loop-btn:hover {
+    border-color: rgba(155, 231, 196, 0.5);
+    color: #9be7c4;
+    background: rgba(155, 231, 196, 0.14);
   }
 }
 

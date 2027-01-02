@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f2eb" />
+    <script>
+      try {
+        var p = JSON.parse(localStorage.getItem('jp_study_prefs_v1') || 'null');
+        if (p && p.darkMode) {
+          document.documentElement.dataset.theme = 'dark';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#121622');
+        }
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="結合日本每日時事新聞（JLPT N3–N1 生詞解析）與ぶいすぽっ！（VSPO!）24 小時切り抜き聽力訓練的個人日語學習誌。"

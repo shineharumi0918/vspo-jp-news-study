@@ -56,7 +56,13 @@ function applyPlayerVolume(player, volume) {
   }
 }
 
-export function useYouTubePlayer({ videoId, preferredRate = 1.0, volume = 1.0, enabled = false }) {
+export function useYouTubePlayer({
+  videoId,
+  preferredRate = 1.0,
+  volume = 1.0,
+  enabled = false,
+  trackTime = false,
+}) {
   const containerRef = useRef(null);
   const playerRef = useRef(null);
   const loadedVideoIdRef = useRef(null);
@@ -71,12 +77,14 @@ export function useYouTubePlayer({ videoId, preferredRate = 1.0, volume = 1.0, e
   const [playbackRate, setPlaybackRateState] = useState(preferredRate);
   const [loopA, setLoopA] = useState(null);
   const [loopB, setLoopB] = useState(null);
+  const [currentTimeSec, setCurrentTimeSec] = useState(0);
   const [fallbackSeek, setFallbackSeek] = useState(null);
 
-  // 切換影片時重置 A-B 循環與 fallback seek
+  // 切換影片時重置 A-B 循環、進度秒數與 fallback seek
   useEffect(() => {
     setLoopA(null);
     setLoopB(null);
+    setCurrentTimeSec(0);
     setFallbackSeek(null);
   }, [videoId]);
 
@@ -184,6 +192,22 @@ export function useYouTubePlayer({ videoId, preferredRate = 1.0, volume = 1.0, e
     };
   }, []);
 
+  // 僅在展開互動字幕且播放器就緒時追蹤播放秒數，整數秒變動才更新 state，平時零輪詢開銷
+  useEffect(() => {
+    if (!trackTime || !ready) return undefined;
+    const interval = setInterval(() => {
+      const player = playerRef.current;
+      if (!player?.getCurrentTime) return;
+      try {
+        const now = Math.max(0, Math.floor(Number(player.getCurrentTime()) || 0));
+        setCurrentTimeSec((prev) => (prev === now ? prev : now));
+      } catch {
+        // ignore
+      }
+    }, 350);
+    return () => clearInterval(interval);
+  }, [trackTime, ready]);
+
   // A–B 區間循環監控
   useEffect(() => {
     if (loopA === null || loopB === null || loopB <= loopA) return undefined;
@@ -271,6 +295,17 @@ export function useYouTubePlayer({ videoId, preferredRate = 1.0, volume = 1.0, e
     }
   }, [loopA, loopB]);
 
+  const setLoopRange = useCallback(
+    (startSec, endSec) => {
+      const safeStart = Math.max(0, Math.floor(Number(startSec) || 0));
+      const safeEnd = Math.max(safeStart + 2, Math.floor(Number(endSec) || safeStart + 6));
+      setLoopA(safeStart);
+      setLoopB(safeEnd);
+      seekTo(safeStart, true);
+    },
+    [seekTo]
+  );
+
   const clearLoop = useCallback(() => {
     setLoopA(null);
     setLoopB(null);
@@ -284,10 +319,12 @@ export function useYouTubePlayer({ videoId, preferredRate = 1.0, volume = 1.0, e
     playbackRate,
     loopA,
     loopB,
+    currentTimeSec,
     seekTo,
     seekRelative,
     setRate,
     markLoopPoint,
+    setLoopRange,
     clearLoop,
   };
 }

@@ -48,6 +48,50 @@
   font-weight: 600;
 }
 
+.toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-commute-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(28, 124, 84, 0.28);
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.btn-commute-audio:active {
+  transform: scale(0.97);
+}
+
+.btn-commute-audio.is-playing {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-commute-audio:hover {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    color: #fff;
+  }
+}
+
 .btn-section-quiz {
   display: inline-flex;
   align-items: center;
@@ -773,8 +817,17 @@
     margin-left: auto;
   }
 
+  .toolbar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .btn-commute-audio,
   .btn-section-quiz {
     justify-content: center;
+    padding: 8px 10px;
   }
 
   .vocab-title-desktop,

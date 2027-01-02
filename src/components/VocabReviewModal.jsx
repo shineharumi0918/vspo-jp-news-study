@@ -10,6 +10,7 @@ import {
   ListMusic,
   Square,
   HardDriveDownload,
+  Link2,
   Brain,
   BookOpen,
   Plus,
@@ -26,7 +27,7 @@ import {
   getSrsNextReviewDate,
   isVocabDue,
 } from '../utils/vocabStorage';
-import { buildQuizQuestions } from '../utils/quizEngine';
+import { buildQuizQuestions, buildRetryQuestion } from '../utils/quizEngine';
 import { useTtsPlayer } from '../hooks/useTtsPlayer';
 import { useDrawerDialog } from '../hooks/useDrawerDialog';
 import { HighlightedText } from './HighlightedText';
@@ -62,6 +63,7 @@ export function VocabReviewModal({
   onStudyActivity,
   onExportBackup,
   onImportBackup,
+  onCopySyncLink,
   onTtsUnavailable,
 }) {
   const [drawerTab, setDrawerTab] = useState('list'); // 'list' | 'quiz'
@@ -81,9 +83,12 @@ export function VocabReviewModal({
   const [quizMode, setQuizMode] = useState('cloze'); // 'cloze' | 'listening'
   const [quizScopeKey, setQuizScopeKey] = useState('auto'); // 'custom' | 'due' | 'saved' | 'today'
   const [quizQuestions, setQuizQuestions] = useState([]);
+  const [quizInitialCount, setQuizInitialCount] = useState(0);
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState(null);
   const [quizScore, setQuizScore] = useState(0);
+  const [quizMissedList, setQuizMissedList] = useState([]);
+  const [missedSavedCount, setMissedSavedCount] = useState(0);
   const [quizConfigOpen, setQuizConfigOpen] = useState(false);
 
   const closeBtnRef = useRef(null);
@@ -232,9 +237,12 @@ export function VocabReviewModal({
       });
       setQuizScopeKey(resolvedKey);
       setQuizQuestions(questions);
+      setQuizInitialCount(questions.length);
       setQuizIndex(0);
       setSelectedOptionId(null);
       setQuizScore(0);
+      setQuizMissedList([]);
+      setMissedSavedCount(0);
       setDrawerTab('quiz');
       if (nextMode === 'listening' && questions[0]?.speakText && ttsAvailable) {
         toggleSpeak(`quiz:${questions[0].id}`, questions[0].speakText);
@@ -305,7 +313,22 @@ export function VocabReviewModal({
       if (!currentQuestion || selectedOptionId !== null) return;
       setSelectedOptionId(opt.id);
       if (opt.isCorrect) {
-        setQuizScore((prev) => prev + 1);
+        if (!currentQuestion.isRetry) {
+          setQuizScore((prev) => prev + 1);
+        }
+      } else {
+        setQuizMissedList((prev) =>
+          prev.some((q) => q.word === currentQuestion.word && q.sourceType === currentQuestion.sourceType)
+            ? prev
+            : [...prev, currentQuestion]
+        );
+        // 首次答錯自動排回本輪尾端重考一次，強化主動回憶
+        if (!currentQuestion.isRetry) {
+          const retryQ = buildRetryQuestion(currentQuestion, 1);
+          if (retryQ) {
+            setQuizQuestions((prev) => [...prev, retryQ]);
+          }
+        }
       }
       if (currentQuestion.entryKey && onReviewVocab) {
         onReviewVocab(currentQuestion.entryKey, opt.isCorrect ? 'good' : 'again');
@@ -314,6 +337,37 @@ export function VocabReviewModal({
     },
     [currentQuestion, selectedOptionId, onReviewVocab, onStudyActivity]
   );
+
+  const unsavedMissedQuestions = useMemo(
+    () =>
+      quizMissedList.filter((q) => {
+        const key = `${q.word}:${q.reading || ''}`;
+        return !masteredMap?.[key] && !masteredMap?.[q.word] && !masteredMap?.[`${q.sourceType}:${key}`];
+      }),
+    [quizMissedList, masteredMap]
+  );
+
+  const handleSaveAllMissed = () => {
+    if (!onAddCustomVocab || unsavedMissedQuestions.length === 0) return;
+    let added = 0;
+    for (const q of unsavedMissedQuestions) {
+      onAddCustomVocab({
+        sourceType: q.sourceType || 'news',
+        word: q.word,
+        reading: q.reading || '',
+        jlpt: q.jlpt || '',
+        pos: q.pos || '',
+        tag: q.tag || (q.sourceType === 'slang' ? 'VSPO 口語' : ''),
+        meaningZh: q.meaningZh || '',
+        exampleJa: q.exampleJa || '',
+        exampleRuby: q.exampleRuby || '',
+        exampleZh: q.exampleZh || '',
+        usageNote: q.usageNote || '測驗錯題自動收錄',
+      });
+      added += 1;
+    }
+    setMissedSavedCount((prev) => prev + added);
+  };
 
   const handleNextQuestion = useCallback(() => {
     const nextIdx = quizIndex + 1;
@@ -799,12 +853,31 @@ export function VocabReviewModal({
                 <CheckCircle2 size={36} className="quiz-summary-icon" />
                 <h3>本輪測驗完成！</h3>
                 <p className="quiz-summary-score">
-                  答對 <strong>{quizScore}</strong> / {quizQuestions.length} 題（
-                  {Math.round((quizScore / quizQuestions.length) * 100)}%）
+                  首次答對 <strong>{quizScore}</strong> / {quizInitialCount || quizQuestions.length} 題（
+                  {Math.round((quizScore / (quizInitialCount || quizQuestions.length)) * 100)}%）
                 </p>
                 <p className="quiz-summary-note">
-                  出題範圍：{activeScopeMeta.label}；已收錄單字的作答已同步更新 SRS 排程。
+                  出題範圍：{activeScopeMeta.label}
+                  {quizMissedList.length > 0
+                    ? `；含 ${quizMissedList.length} 題錯題已自動排入尾端重考完成`
+                    : '；全題一次答對'}
+                  ，已收錄單字的 SRS 排程已同步更新。
                 </p>
+                {onAddCustomVocab && unsavedMissedQuestions.length > 0 && (
+                  <button
+                    type="button"
+                    className="btn-save-missed-batch"
+                    onClick={handleSaveAllMissed}
+                  >
+                    <Plus size={14} />
+                    <span>一鍵收錄 {unsavedMissedQuestions.length} 個錯題進複習本</span>
+                  </button>
+                )}
+                {missedSavedCount > 0 && unsavedMissedQuestions.length === 0 && (
+                  <p className="quiz-missed-saved-pill">
+                    已將 {missedSavedCount} 個錯題加入跨日 SRS 複習本
+                  </p>
+                )}
                 <div className="quiz-summary-actions">
                   <button
                     type="button"
@@ -839,6 +912,7 @@ export function VocabReviewModal({
                 <div className="quiz-prompt-box">
                   <div className="quiz-prompt-head">
                     <span className="quiz-type-pill">
+                      {currentQuestion.isRetry && <span className="quiz-retry-badge">錯題重考</span>}
                       {currentQuestion.questionType === 'cloze'
                         ? '例句克漏字填空'
                         : currentQuestion.questionType === 'listening'
@@ -1129,6 +1203,27 @@ export function VocabReviewModal({
               顯示 <strong>{filteredEntries.length}</strong> / {allEntries.length} 詞
             </div>
             <div className="drawer-footer-actions">
+              {onCopySyncLink && (
+                <button
+                  type="button"
+                  className="btn-secondary-drawer"
+                  onClick={async () => {
+                    try {
+                      const msg = await onCopySyncLink();
+                      setBackupNotice({ type: 'ok', text: msg });
+                    } catch (err) {
+                      setBackupNotice({
+                        type: 'err',
+                        text: `產生同步連結失敗：${err?.message || '請改用 JSON 備份'}`,
+                      });
+                    }
+                  }}
+                  title="產生壓縮同步連結並複製，在手機或電腦開啟即可免登入合併複習本與權重"
+                >
+                  <Link2 size={14} />
+                  <span>同步連結</span>
+                </button>
+              )}
               {onExportBackup && (
                 <button
                   type="button"

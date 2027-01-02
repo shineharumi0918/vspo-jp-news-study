@@ -827,6 +827,46 @@
   color: var(--text-muted);
 }
 
+.quiz-retry-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.btn-save-missed-batch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 105, 14, 0.35);
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition:
+    background-color 140ms ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.btn-save-missed-batch:active {
+  transform: scale(0.97);
+}
+
+.quiz-missed-saved-pill {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-emerald);
+}
+
 .quiz-summary-actions {
   display: flex;
   gap: 8px;

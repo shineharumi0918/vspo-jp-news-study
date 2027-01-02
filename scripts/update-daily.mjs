@@ -18,6 +18,7 @@ import {
   parseTimestampSeconds,
   sanitizeOptionalTimestamp,
 } from './lib/youtubeTranscript.mjs';
+import { sanitizeAndAuditDailyOutput, stripInlineRuby } from './lib/contentValidator.mjs';
 import {
   buildUpdatedHistory,
   extractHistorySeenIds,
@@ -401,11 +402,25 @@ async function main() {
     throw new Error('無法從 RSS 取得任何日本新聞');
   }
 
-  const {
-    pool: clipPool,
-    filteredOutCount,
-    usedFallback,
-  } = selectDiverseClipPool([...holodexClips, ...youtubeClips], 8, previousSeen.videoIds);
+  let rawClipCandidates = [...holodexClips, ...youtubeClips];
+  let selection = selectDiverseClipPool(rawClipCandidates, 8, previousSeen.videoIds);
+
+  // 冷門或連假期間 24h 內候選不足 5 部時，自動放寬補抓 48h 內未出現過的剪輯
+  if (selection.pool.length < 5) {
+    const cutoff48Ms = Date.now() - 48 * 60 * 60 * 1000;
+    const cutoff48Iso = new Date(cutoff48Ms).toISOString();
+    console.log(
+      `  - [VSPO 剪輯補抓] 24h 內僅得 ${selection.pool.length} 部（低於 5 部），自動放寬至 48h 補齊候選池...`
+    );
+    const [holodex48, youtube48] = await Promise.all([
+      fetchHolodexVspoClips(holodexKey, cutoff48Ms).catch(() => []),
+      fetchYouTubeVspoClips(youtubeKey, cutoff48Iso, cutoff48Ms).catch(() => []),
+    ]);
+    rawClipCandidates = [...rawClipCandidates, ...holodex48, ...youtube48];
+    selection = selectDiverseClipPool(rawClipCandidates, 8, previousSeen.videoIds);
+  }
+
+  const { pool: clipPool, filteredOutCount, usedFallback } = selection;
   if (filteredOutCount > 0) {
     console.log(`  - [VSPO 剪輯] 已過濾 ${filteredOutCount} 部前次出現過的影片`);
   }
@@ -421,9 +436,6 @@ async function main() {
     analyzeNewsBatch(geminiKey, rawNews),
     Promise.all(clipPool.map((clip) => fetchYouTubeTranscriptData(clip.youtubeId))),
   ]);
-
-  const stripInlineRuby = (text = '') =>
-    String(text || '').replace(/\[[\u3040-\u309F\u30A0-\u30FFー・\u4E00-\u9FFF々]+\]/g, '');
 
   const newsByIndex = new Map((newsBatch.items || []).map((x) => [x.index, x]));
   const analyzedNews = rawNews.map((item, i) => {
@@ -511,8 +523,14 @@ async function main() {
             .map((line) => {
               const cleanTime = sanitizeOptionalTimestamp(line?.time, validWindowSec);
               const sec = parseTimestampSeconds(cleanTime);
-              const text = String(line?.text || '').replace(/\s+/g, ' ').trim();
-              return cleanTime && sec !== null && text ? { sec, time: cleanTime, text } : null;
+              const text = stripInlineRuby(String(line?.text || ''))
+                .replace(/\s+/g, ' ')
+                .trim();
+              const textRuby = String(line?.textRuby || '').replace(/\s+/g, ' ').trim();
+              const zh = String(line?.zh || '').replace(/\s+/g, ' ').trim();
+              return cleanTime && sec !== null && text
+                ? { sec, time: cleanTime, text, ...(textRuby ? { textRuby } : {}), ...(zh ? { zh } : {}) }
+                : null;
             })
             .filter(Boolean)
             .sort((a, b) => a.sec - b.sec)
@@ -653,7 +671,7 @@ async function main() {
   }
 
   console.log('[4/4] 寫入 daily-content.json、history.json 與近 7 日歷史存檔...');
-  const output = {
+  const rawOutput = {
     meta: {
       date: todayJst,
       generatedAt: new Date().toISOString(),
@@ -663,6 +681,15 @@ async function main() {
     news: analyzedNews,
     clipCandidates: analyzedClips,
   };
+  const { output, stats: auditStats, warnings: auditWarnings } = sanitizeAndAuditDailyOutput(rawOutput);
+  if (auditStats.strippedCount > 0 || auditStats.warningCount > 0) {
+    console.log(
+      `  - [品質驗證] 清除內嵌括號 ${auditStats.strippedCount} 處、提示 ${auditStats.warningCount} 項`
+    );
+    for (const w of auditWarnings.slice(0, 6)) {
+      console.warn(`    · ${w}`);
+    }
+  }
 
   const updatedHistory = buildUpdatedHistory(historyData, {
     date: todayJst,

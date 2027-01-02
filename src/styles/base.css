@@ -710,6 +710,30 @@ a:focus-visible {
   color: #0a1711;
 }
 
+:root[data-theme='dark'] .btn-commute-audio {
+  background: var(--accent-emerald-soft);
+  border-color: rgba(110, 231, 183, 0.32);
+  color: var(--accent-emerald);
+}
+
+:root[data-theme='dark'] .btn-commute-audio.is-playing {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #0a1711;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='dark'] .btn-commute-audio:hover {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    color: #0a1711;
+  }
+}
+
+.tts-toast.is-sync-toast {
+  border-color: rgba(110, 231, 183, 0.45);
+}
+
 :root[data-theme='dark'] .drawer-controls,
 :root[data-theme='dark'] .drawer-footer,
 :root[data-theme='dark'] .member-weight-row.is-zero {

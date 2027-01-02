@@ -20,6 +20,12 @@ import {
   loadStudyActivity,
   recordStudyAction,
 } from './utils/studyActivity';
+import {
+  buildSyncUrl,
+  decodeSyncPayload,
+  encodeSyncPayload,
+  extractSyncTokenFromHash,
+} from './utils/syncCodec';
 import { Header } from './components/Header';
 import { NewsSection } from './components/NewsSection';
 import { VspoClipSection } from './components/VspoClipSection';
@@ -123,6 +129,8 @@ export default function App() {
     nonce: 0,
   });
   const [ttsNoticeText, setTtsNoticeText] = useState(null);
+  const [syncNoticeText, setSyncNoticeText] = useState(null);
+  const archiveCacheRef = useRef(new Map());
 
   const [memberWeights, setMemberWeights] = useState(getInitialWeights);
   const weightsRef = useRef(memberWeights);
@@ -165,6 +173,9 @@ export default function App() {
           json.news.length > 0 &&
           json.clipCandidates.length > 0
         ) {
+          if (json.meta?.date) {
+            archiveCacheRef.current.set(json.meta.date, json);
+          }
           setDailyData(json);
           setPickState(resolveInitialPick(json, weightsRef.current, weightModeRef.current));
           return;
@@ -332,8 +343,58 @@ export default function App() {
     [memberWeights]
   );
 
+  // 偵測網址 #sync=... 跨裝置同步連結，自動解壓縮合併並清理網址列
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const token = extractSyncTokenFromHash(window.location.hash);
+    if (!token) return undefined;
+    let cancelled = false;
+
+    decodeSyncPayload(token)
+      .then((restored) => {
+        if (cancelled) return;
+        const importedParts = [];
+        if (restored.masteredVocab) {
+          const count = Object.keys(restored.masteredVocab).length;
+          setMasteredVocab((prev) => ({ ...prev, ...restored.masteredVocab }));
+          importedParts.push(`合併 ${count} 筆生詞`);
+        }
+        if (restored.memberWeights) {
+          setMemberWeights((prev) => ({ ...prev, ...restored.memberWeights }));
+          importedParts.push('還原成員權重');
+        }
+        if (restored.studyPrefs) {
+          setStudyPrefs((prev) => ({ ...prev, ...restored.studyPrefs }));
+          importedParts.push('還原顯示偏好');
+        }
+        setSyncNoticeText(`跨裝置同步完成：${importedParts.join('、') || '已更新設定'}。`);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setSyncNoticeText(`同步連結無效或已損毀：${err?.message || '請重新產生連結'}`);
+        }
+      })
+      .finally(() => {
+        try {
+          window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+        } catch {
+          // ignore
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const handleSelectDate = async (targetDate) => {
     if (!targetDate || targetDate === dailyData?.meta?.date) return;
+    const cached = archiveCacheRef.current.get(targetDate);
+    if (cached) {
+      setDailyData(cached);
+      setPickState(resolveInitialPick(cached, weightsRef.current, weightModeRef.current));
+      return;
+    }
     const url =
       targetDate === latestArchiveDate
         ? './data/daily-content.json'
@@ -343,6 +404,7 @@ export default function App() {
       if (!res.ok) return;
       const json = await res.json();
       if (json && Array.isArray(json.news) && Array.isArray(json.clipCandidates)) {
+        archiveCacheRef.current.set(targetDate, json);
         setDailyData(json);
         setPickState(resolveInitialPick(json, weightsRef.current, weightModeRef.current));
       }
@@ -387,6 +449,22 @@ export default function App() {
       return next;
     });
   }, []);
+
+  const handleCopySyncLink = async () => {
+    const payload = buildBackupPayload({ memberWeights, masteredVocab, studyPrefs });
+    const token = await encodeSyncPayload(payload);
+    const baseHref = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+    const syncUrl = buildSyncUrl(baseHref, token);
+    if (syncUrl.length > 16000) {
+      throw new Error('生詞量較大，同步網址過長，請改用 JSON 備份檔');
+    }
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(syncUrl);
+      return `已複製跨裝置同步連結（約 ${Math.round(syncUrl.length / 100) / 10} KB），在手機開啟即可自動合併！`;
+    }
+    window.prompt('請複製以下跨裝置同步連結：', syncUrl);
+    return '已產生跨裝置同步連結，貼到其他裝置瀏覽器開啟即可自動合併。';
+  };
 
   const handleExportBackup = () => {
     const payload = buildBackupPayload({ memberWeights, masteredVocab, studyPrefs });
@@ -660,6 +738,7 @@ export default function App() {
             onStudyActivity={handleStudyActivity}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            onCopySyncLink={handleCopySyncLink}
             onTtsUnavailable={setTtsNoticeText}
           />
         </Suspense>
@@ -672,6 +751,23 @@ export default function App() {
         onAddCustomVocab={handleAddCustomVocab}
         onTtsUnavailable={setTtsNoticeText}
       />
+
+      {syncNoticeText && (
+        <div className="tts-toast is-sync-toast" role="status">
+          <div className="tts-toast-body">
+            <div className="tts-toast-title">跨裝置學習資料同步</div>
+            <div>{syncNoticeText}</div>
+          </div>
+          <button
+            type="button"
+            className="tts-toast-close"
+            onClick={() => setSyncNoticeText(null)}
+            aria-label="關閉同步提示"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
 
       {ttsNoticeText && (
         <div className="tts-toast" role="alert">

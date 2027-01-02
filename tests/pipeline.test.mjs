@@ -26,6 +26,7 @@ import {
   extractInteractionText,
   toJsonSchema,
 } from '../scripts/lib/geminiClient.mjs';
+import { sanitizeAndAuditDailyOutput } from '../scripts/lib/contentValidator.mjs';
 
 test('parseRssFeed extracts RSS 2.0 items and decodes CDATA/entities', () => {
   const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -354,4 +355,36 @@ test('geminiClient builds extreme-savings Interactions payload (transcript layer
     extractInteractionText({ outputs: [{ type: 'text', text: '{"legacy":true}' }] }),
     '{"legacy":true}'
   );
+});
+
+test('sanitizeAndAuditDailyOutput strips inline ruby from pure-Japanese fields and clears unverified timestamps', () => {
+  const { output, stats } = sanitizeAndAuditDailyOutput({
+    news: [
+      {
+        keySentenceJa: '物価[ぶっか]が上昇[じょうしょう]した。',
+        vocabulary: [
+          { word: '上昇', exampleJa: '物価[ぶっか]が上昇[じょうしょう]した。' },
+          { word: '懸念', exampleJa: '天気[てんき]がいい。' },
+        ],
+      },
+    ],
+    clipCandidates: [
+      {
+        timestampSource: 'none',
+        transcriptLines: [{ sec: 5, time: '00:05', text: '本気[ほんき]でやばい', textRuby: '本気[ほんき]でやばい', zh: '真的超扯' }],
+        slangVocab: [{ term: 'やばい', timestamp: '00:12', exampleJa: 'マジ[真剣]やばい' }],
+        grammarPoints: [{ pattern: '〜じゃん', exampleJa: '凄[すご]いじゃん' }],
+      },
+    ],
+  });
+
+  assert.equal(output.news[0].keySentenceJa, '物価が上昇した。');
+  assert.equal(output.news[0].vocabulary[0].exampleJa, '物価が上昇した。');
+  assert.equal(output.clipCandidates[0].transcriptLines[0].text, '本気でやばい');
+  assert.equal(output.clipCandidates[0].transcriptLines[0].zh, '真的超扯');
+  assert.equal(output.clipCandidates[0].slangVocab[0].timestamp, '');
+  assert.equal(output.clipCandidates[0].slangVocab[0].exampleJa, 'マジやばい');
+  assert.equal(output.clipCandidates[0].grammarPoints[0].exampleJa, '凄いじゃん');
+  assert.ok(stats.strippedCount >= 5);
+  assert.ok(stats.warningCount >= 1);
 });

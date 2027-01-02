@@ -1,4 +1,5 @@
 import { findHighlightMatches, maskTargetInRubySentence } from './jpText.js';
+import { getLocalDateString, isVocabDue } from './vocabStorage.js';
 
 function shuffleArray(list, rng = Math.random) {
   const arr = [...list];
@@ -7,6 +8,45 @@ function shuffleArray(list, rng = Math.random) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+/**
+ * 依 SRS 急迫度分桶排序（到期優先 → 低熟練度／新收錄 → 已熟練），同桶內隨機洗牌。
+ */
+export function prioritizeQuizTargets(entries = [], { todayStr = getLocalDateString(), rng = Math.random } = {}) {
+  const dueBucket = [];
+  const weakBucket = [];
+  const steadyBucket = [];
+
+  for (const entry of entries) {
+    if (!entry) continue;
+    if (isVocabDue(entry, todayStr)) {
+      dueBucket.push(entry);
+    } else if ((Number(entry.srsLevel) || 0) === 0) {
+      weakBucket.push(entry);
+    } else {
+      steadyBucket.push(entry);
+    }
+  }
+
+  return [
+    ...shuffleArray(dueBucket, rng),
+    ...shuffleArray(weakBucket, rng),
+    ...shuffleArray(steadyBucket, rng),
+  ];
+}
+
+/**
+ * 將答錯題目重新洗牌選項並標記為本輪錯題重考題。
+ */
+export function buildRetryQuestion(question, retrySeq = 1, rng = Math.random) {
+  if (!question) return null;
+  return {
+    ...question,
+    id: `${question.id}-retry-${retrySeq}`,
+    isRetry: true,
+    options: shuffleArray(question.options || [], rng),
+  };
 }
 
 /**
@@ -26,7 +66,7 @@ export function maskTargetInSentence(sentence = '', word = '') {
 export function buildQuizQuestions(
   targetEntries = [],
   distractorPool = [],
-  { mode = 'cloze', maxCount = 8, rng = Math.random } = {}
+  { mode = 'cloze', maxCount = 8, rng = Math.random, todayStr = getLocalDateString() } = {}
 ) {
   const validTargets = (targetEntries || []).filter((e) => e && e.word && e.meaningZh);
   if (validTargets.length === 0) return [];
@@ -41,7 +81,7 @@ export function buildQuizQuestions(
     allPool.push(item);
   }
 
-  const selected = shuffleArray(validTargets, rng).slice(0, maxCount);
+  const selected = prioritizeQuizTargets(validTargets, { todayStr, rng }).slice(0, maxCount);
 
   return selected.map((entry, idx) => {
     const others = shuffleArray(
@@ -90,8 +130,13 @@ export function buildQuizQuestions(
     return {
       id: `q-${idx}-${entry.key || entry.word}`,
       entryKey: entry.key || null,
+      isRetry: false,
       word: entry.word,
       reading: entry.reading || '',
+      jlpt: entry.jlpt || '',
+      pos: entry.pos || '',
+      tag: entry.tag || '',
+      usageNote: entry.usageNote || '',
       meaningZh: entry.meaningZh,
       exampleJa: entry.exampleJa || '',
       exampleRuby: entry.exampleRuby || '',
